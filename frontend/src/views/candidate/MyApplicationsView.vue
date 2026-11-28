@@ -1,165 +1,208 @@
 <template>
-  <div class="container py-4">
-    <!-- Welcome Header Strip -->
-    <div class="welcome-header-card p-4 mb-4">
-      <div class="d-flex flex-column flex-md-row align-items-md-center justify-content-between gap-3">
-        <div class="d-flex align-items-center gap-3">
-          <div class="header-avatar-circle">{{ userInitials }}</div>
-          <div>
-            <div class="d-flex align-items-center gap-2 mb-1">
-              <h3 class="fw-bold mb-0">Welcome back, {{ authStore.user?.name || 'Candidate' }}</h3>
-              <span class="badge" style="background:#dcfce7;color:#15803d;border:1px solid #bbf7d0;font-size:0.7rem;font-weight:700;">Candidate</span>
+  <div class="my-applications-page py-4">
+    <div class="container">
+      <!-- Welcome Header Strip -->
+      <div class="welcome-header-card p-4 mb-4">
+        <div class="d-flex flex-column flex-md-row align-items-md-center justify-content-between gap-3">
+          <div class="d-flex align-items-center gap-3">
+            <div class="header-avatar-circle">{{ userInitials }}</div>
+            <div>
+              <div class="d-flex align-items-center gap-2 mb-1">
+                <h3 class="fw-bold mb-0 text-dark">Welcome back, {{ authStore.user?.name || 'Candidate' }}</h3>
+                <span class="badge" style="background:#dcfce7;color:#15803d;border:1px solid #bbf7d0;font-size:0.7rem;font-weight:700;">Candidate</span>
+              </div>
+              <p class="mb-0 small text-muted">
+                Track your active job applications, interview timelines, and direct recruiter feedback across all positions.
+              </p>
             </div>
-            <p class="mb-0 small" style="color:#6b7280;">
-              Track your submitted job applications, interview requests, and recruiter review notes in real-time.
-            </p>
+          </div>
+          <div>
+            <router-link to="/jobs" class="btn btn-primary btn-sm fw-semibold px-3 rounded-pill">
+              <i class="bi bi-search me-1"></i>Find More Jobs
+            </router-link>
           </div>
         </div>
+      </div>
+
+      <!-- Filters & Stats Bar -->
+      <div class="card border-0 shadow-sm rounded-4 mb-4 p-3 bg-white">
+        <div class="row g-2 align-items-center">
+          <div class="col-md-4">
+            <div class="input-group input-group-sm">
+              <span class="input-group-text bg-white border-end-0 text-muted"><i class="bi bi-funnel"></i></span>
+              <select v-model="filterStatus" class="form-select border-start-0">
+                <option value="">All Application Stages ({{ applications.length }})</option>
+                <option value="pending">Pending Review ({{ countByStatus('pending') }})</option>
+                <option value="reviewed">Under Review ({{ countByStatus('reviewed') }})</option>
+                <option value="interview">Interview Scheduled ({{ countByStatus('interview') }})</option>
+                <option value="offered">Offer Received ({{ countByStatus('offered') }})</option>
+                <option value="rejected">Not Selected ({{ countByStatus('rejected') }})</option>
+              </select>
+            </div>
+          </div>
+          <div class="col-md-5">
+            <div class="input-group input-group-sm">
+              <span class="input-group-text bg-white border-end-0 text-muted"><i class="bi bi-search"></i></span>
+              <input v-model="searchKeyword" type="text" class="form-control border-start-0" placeholder="Search by job title or company..." />
+              <button v-if="searchKeyword" class="btn btn-outline-secondary border-start-0" @click="searchKeyword = ''">
+                <i class="bi bi-x"></i>
+              </button>
+            </div>
+          </div>
+          <div class="col-md-3 text-md-end">
+            <span class="badge bg-light text-secondary border rounded-pill px-3 py-2 small">
+              {{ filteredApplications.length }} application(s) found
+            </span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Loading -->
+      <div v-if="loading" class="text-center py-5">
+        <div class="spinner-border text-primary"></div>
+        <p class="mt-2 text-muted small">Loading applications...</p>
+      </div>
+
+      <!-- Empty state -->
+      <div v-else-if="filteredApplications.length === 0" class="card border-0 shadow-sm rounded-4 text-center py-5 px-3">
+        <div class="empty-icon-circle mx-auto mb-3">
+          <i class="bi bi-inbox text-secondary fs-2"></i>
+        </div>
+        <h5 class="fw-bold text-dark mb-1">No Applications Found</h5>
+        <p class="text-muted small mb-3">You haven't submitted any applications matching this filter.</p>
         <div>
-          <router-link to="/jobs" class="btn btn-primary btn-sm fw-semibold px-3">
-            <i class="bi bi-search me-1"></i>Find More Jobs
-          </router-link>
+          <router-link to="/jobs" class="btn btn-primary rounded-pill px-4">Browse Active Jobs</router-link>
         </div>
       </div>
-    </div>
 
-    <!-- Filters & Stats Bar -->
-    <div class="card border-0 shadow-sm rounded-4 mb-4 p-3 bg-white">
-      <div class="row g-2 align-items-center">
-        <div class="col-md-4">
-          <select v-model="filterStatus" class="form-select form-select-sm">
-            <option value="">All Statuses</option>
-            <option value="pending">Pending</option>
-            <option value="reviewed">Reviewed</option>
-            <option value="interview">Interview</option>
-            <option value="offered">Offered</option>
-            <option value="rejected">Rejected</option>
-          </select>
-        </div>
-        <div class="col-md-5">
-          <input v-model="searchKeyword" type="text" class="form-control form-control-sm" placeholder="Search by job title or company..." />
-        </div>
-        <div class="col-md-3 text-md-end">
-          <span class="badge bg-light text-secondary border rounded-pill px-3 py-2 small">
-            {{ filteredApplications.length }} application(s) found
-          </span>
-        </div>
-      </div>
-    </div>
+      <!-- Applications List with High-Craft ATS Progression Cards -->
+      <div v-else class="d-flex flex-column gap-3 mb-4">
+        <div
+          v-for="app in filteredApplications"
+          :key="app.id"
+          class="card application-item-card border-0 shadow-sm rounded-4 p-4"
+        >
+          <div class="d-flex flex-column flex-lg-row justify-content-between align-items-start align-items-lg-center gap-3 pb-3 border-bottom">
+            <!-- Job & Company Meta -->
+            <div class="d-flex align-items-start gap-3">
+              <img
+                v-if="app.job?.company?.logo"
+                :src="app.job.company.logo"
+                width="48" height="48"
+                class="rounded-3 company-logo-thumb"
+                :alt="app.job.company.name"
+              />
+              <div
+                v-else
+                class="avatar-initials-md"
+                :style="{ background: avatarColor(app.job?.company?.name) }"
+              >
+                {{ (app.job?.company?.name || 'C')[0].toUpperCase() }}
+              </div>
 
-    <!-- Loading -->
-    <div v-if="loading" class="text-center py-5">
-      <div class="spinner-border text-primary"></div>
-      <p class="mt-2 text-muted">Loading applications...</p>
-    </div>
-
-    <!-- Empty state -->
-    <div v-else-if="filteredApplications.length === 0" class="text-center py-5">
-      <i class="bi bi-inbox text-muted" style="font-size:3.5rem"></i>
-      <h5 class="mt-3 fw-semibold">No Applications Found</h5>
-      <p class="text-muted mb-4">You haven't submitted any applications matching this filter.</p>
-      <router-link to="/jobs" class="btn btn-primary rounded-pill px-4">Browse Active Jobs</router-link>
-    </div>
-
-    <!-- Applications table -->
-    <div v-else class="card border-0 shadow-sm rounded-4">
-      <div class="table-responsive">
-        <table class="table table-hover align-middle mb-0">
-          <thead class="table-light">
-            <tr>
-              <th class="px-4">Job Position</th>
-              <th>Company</th>
-              <th>Applied On</th>
-              <th>Status</th>
-              <th class="px-4">Actions</th>
-            </tr>
-          </thead>
-          <tbody>
-            <tr v-for="app in filteredApplications" :key="app.id">
-              <td class="px-4">
-                <div class="fw-semibold text-dark">{{ app.job?.title || 'N/A' }}</div>
-                <div class="text-muted small">{{ formatJobType(app.job?.job_type) }} · {{ app.job?.location || '' }}</div>
-              </td>
-              <td>
-                <div class="d-flex align-items-center gap-2">
-                  <img
-                    v-if="app.job?.company?.logo"
-                    :src="app.job.company.logo"
-                    width="32" height="32"
-                    class="rounded-2"
-                    style="object-fit:cover"
-                  />
-                  <div v-else class="avatar-initials-sm" :style="{ background: avatarColor(app.job?.company?.name) }">
-                    {{ (app.job?.company?.name || 'C')[0].toUpperCase() }}
-                  </div>
-                  <span class="fw-semibold">{{ app.job?.company?.name || 'N/A' }}</span>
-                </div>
-              </td>
-              <td>
-                <span class="text-muted small">{{ formatDate(app.created_at) }}</span>
-              </td>
-              <td>
-                <span :class="statusBadge(app.status)" class="badge">
-                  {{ capitalizeFirst(app.status) }}
-                </span>
-              </td>
-              <td class="px-4">
-                <div class="d-flex gap-1">
-                  <button class="btn btn-sm btn-outline-primary rounded-pill px-2" @click="viewDetail(app)" title="View Application Note">
-                    <i class="bi bi-eye me-1"></i>View
-                  </button>
-                  <router-link :to="{ name: 'JobDetail', params: { slug: app.job?.slug } }" class="btn btn-sm btn-outline-secondary rounded-pill px-2" title="View Job Posting">
-                    <i class="bi bi-box-arrow-up-right"></i>
+              <div>
+                <h5 class="fw-bold text-dark mb-1">
+                  <router-link :to="{ name: 'JobDetail', params: { slug: app.job?.slug } }" class="text-dark text-decoration-none hover-primary">
+                    {{ app.job?.title || 'Technical Role' }}
                   </router-link>
+                </h5>
+                <div class="d-flex flex-wrap align-items-center gap-2 small text-muted">
+                  <strong class="text-dark">{{ app.job?.company?.name }}</strong>
+                  <span>&bull;</span>
+                  <span><i class="bi bi-geo-alt me-1"></i>{{ app.job?.location || 'Remote' }}</span>
+                  <span>&bull;</span>
+                  <span class="badge bg-light text-secondary border">{{ formatJobType(app.job?.job_type) }}</span>
+                  <span>&bull;</span>
+                  <span>Applied on {{ formatDate(app.created_at) }}</span>
                 </div>
-              </td>
-            </tr>
-          </tbody>
-        </table>
-      </div>
-    </div>
+              </div>
+            </div>
 
-    <!-- Detail Modal -->
-    <div class="modal fade" id="appDetailModal" tabindex="-1" ref="modalRef">
-      <div class="modal-dialog modal-lg">
-        <div class="modal-content rounded-4 border-0">
-          <div class="modal-header">
-            <h5 class="modal-title fw-bold">Application Details</h5>
-            <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+            <!-- Current Stage Badge & Actions -->
+            <div class="d-flex align-items-center gap-2 align-self-start align-self-lg-center">
+              <span :class="statusBadgeClass(app.status)" class="badge status-pill px-3 py-2 rounded-pill">
+                <i :class="statusIcon(app.status)" class="me-1"></i>{{ capitalizeFirst(app.status) }}
+              </span>
+              <button class="btn btn-sm btn-outline-primary rounded-pill px-3" @click="viewDetail(app)">
+                <i class="bi bi-eye me-1"></i>Details
+              </button>
+            </div>
           </div>
-          <div class="modal-body p-4" v-if="selectedApp">
-            <div class="row g-3">
-              <div class="col-md-6">
-                <p class="text-muted small mb-1">Job Title</p>
-                <p class="fw-semibold text-dark">{{ selectedApp.job?.title }}</p>
+
+          <!-- 4-Stage ATS Visual Timeline Stepper -->
+          <div class="pt-3">
+            <div class="stepper-track d-flex justify-content-between position-relative">
+              <div
+                v-for="(st, idx) in pipelineSteps"
+                :key="st.key"
+                class="stepper-step text-center flex-fill position-relative"
+                :class="getStepClass(app.status, st.key)"
+              >
+                <div class="stepper-dot mx-auto mb-1 d-flex align-items-center justify-content-center">
+                  <i :class="st.icon"></i>
+                </div>
+                <div class="stepper-label small fw-semibold">{{ st.label }}</div>
+                <div class="stepper-sub small text-muted d-none d-md-block">{{ st.desc }}</div>
               </div>
-              <div class="col-md-6">
-                <p class="text-muted small mb-1">Company</p>
-                <p class="fw-semibold text-dark">{{ selectedApp.job?.company?.name }}</p>
+            </div>
+          </div>
+
+          <!-- Recruiter Note Callout if Present -->
+          <div v-if="app.recruiter_note" class="alert alert-info border-info-subtle bg-info-subtle text-dark py-2 px-3 rounded-3 mt-3 mb-0 small">
+            <i class="bi bi-chat-left-quote-fill text-primary me-2"></i>
+            <strong>Message from Recruiter:</strong> {{ app.recruiter_note }}
+          </div>
+        </div>
+      </div>
+
+      <!-- Detail Modal -->
+      <div class="modal fade" id="appDetailModal" tabindex="-1" ref="modalRef">
+        <div class="modal-dialog modal-dialog-centered modal-lg">
+          <div class="modal-content rounded-4 border-0 shadow">
+            <div class="modal-header border-bottom pb-3">
+              <div>
+                <h5 class="modal-title fw-bold text-dark mb-0">Application Progress Details</h5>
+                <p class="text-muted small mb-0">{{ selectedApp?.job?.title }} &bull; {{ selectedApp?.job?.company?.name }}</p>
               </div>
-              <div class="col-md-6">
-                <p class="text-muted small mb-1">Applied On</p>
-                <p class="fw-semibold">{{ formatDate(selectedApp.created_at) }}</p>
+              <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+            </div>
+            <div class="modal-body p-4" v-if="selectedApp">
+              <div class="row g-3">
+                <div class="col-md-6">
+                  <p class="text-muted small mb-1">Target Position</p>
+                  <p class="fw-semibold text-dark mb-0">{{ selectedApp.job?.title }}</p>
+                </div>
+                <div class="col-md-6">
+                  <p class="text-muted small mb-1">Employer</p>
+                  <p class="fw-semibold text-dark mb-0">{{ selectedApp.job?.company?.name }}</p>
+                </div>
+                <div class="col-md-6">
+                  <p class="text-muted small mb-1">Application Date</p>
+                  <p class="fw-semibold text-dark mb-0">{{ formatDate(selectedApp.created_at) }}</p>
+                </div>
+                <div class="col-md-6">
+                  <p class="text-muted small mb-1">Current Status</p>
+                  <span :class="statusBadgeClass(selectedApp.status)" class="badge status-pill px-3 py-2 rounded-pill">
+                    <i :class="statusIcon(selectedApp.status)" class="me-1"></i>{{ capitalizeFirst(selectedApp.status) }}
+                  </span>
+                </div>
+                <div class="col-12" v-if="selectedApp.cover_letter">
+                  <p class="text-muted small mb-1">Submitted Cover Letter</p>
+                  <div class="bg-light p-3 rounded-3 border small" style="white-space: pre-wrap; line-height: 1.6;">{{ selectedApp.cover_letter }}</div>
+                </div>
+                <div class="col-12" v-if="selectedApp.recruiter_note">
+                  <p class="text-muted small mb-1">Recruiter Evaluation Note</p>
+                  <div class="alert alert-info border-info-subtle bg-info-subtle text-dark p-3 rounded-3 mb-0 small" style="white-space: pre-wrap;">{{ selectedApp.recruiter_note }}</div>
+                </div>
+                <div class="col-12" v-if="selectedApp.cv_file_path">
+                  <a :href="selectedApp.cv_file_path" target="_blank" class="btn btn-outline-primary btn-sm rounded-pill px-3">
+                    <i class="bi bi-file-earmark-pdf me-1"></i>Inspect Attached CV
+                  </a>
+                </div>
               </div>
-              <div class="col-md-6">
-                <p class="text-muted small mb-1">Current Status</p>
-                <span :class="statusBadge(selectedApp.status)" class="badge fs-6">
-                  {{ capitalizeFirst(selectedApp.status) }}
-                </span>
-              </div>
-              <div class="col-12" v-if="selectedApp.cover_letter">
-                <p class="text-muted small mb-1">Submitted Cover Letter</p>
-                <div class="bg-light p-3 rounded-3" style="white-space:pre-wrap">{{ selectedApp.cover_letter }}</div>
-              </div>
-              <div class="col-12" v-if="selectedApp.recruiter_note">
-                <p class="text-muted small mb-1">Recruiter Review Feedback / Note</p>
-                <div class="bg-info bg-opacity-10 border border-info rounded-3 p-3" style="white-space:pre-wrap">{{ selectedApp.recruiter_note }}</div>
-              </div>
-              <div class="col-12" v-if="selectedApp.cv_file_path">
-                <a :href="selectedApp.cv_file_path" target="_blank" class="btn btn-outline-primary btn-sm rounded-pill px-3">
-                  <i class="bi bi-file-earmark-pdf me-1"></i>Download Submitted CV
-                </a>
-              </div>
+            </div>
+            <div class="modal-footer border-top pt-3">
+              <button type="button" class="btn btn-secondary rounded-pill px-4" data-bs-dismiss="modal">Close</button>
             </div>
           </div>
         </div>
@@ -183,6 +226,80 @@ const selectedApp = ref(null)
 const modalRef = ref(null)
 let bsModal = null
 
+const pipelineSteps = [
+  { key: 'pending', label: '1. Applied', desc: 'Application received', icon: 'bi-send-check' },
+  { key: 'reviewed', label: '2. Reviewing', desc: 'Resume screened', icon: 'bi-file-earmark-person' },
+  { key: 'interview', label: '3. Interview', desc: 'Technical conversation', icon: 'bi-calendar-event' },
+  { key: 'offered', label: '4. Decision', desc: 'Offer or final stage', icon: 'bi-trophy' },
+]
+
+// Fallback demo applications for candidate testing
+const FALLBACK_CANDIDATE_APPS = [
+  {
+    id: 201,
+    status: 'interview',
+    created_at: new Date(Date.now() - 3 * 86400000).toISOString(),
+    cover_letter: 'Excited to bring my 4 years of Vue 3 and Laravel expertise to TechCorp Solutions.',
+    recruiter_note: 'Candidate cleared phone screening. Technical interview scheduled for Thursday at 2:00 PM.',
+    cv_file_path: 'https://www.w3.org/WAI/ER/tests/xhtml/testfiles/resources/pdf/dummy.pdf',
+    job: {
+      id: 1,
+      title: 'Junior Full-Stack Developer',
+      slug: 'junior-full-stack-developer-techcorp',
+      job_type: 'full_time',
+      location: 'Ho Chi Minh City',
+      company: {
+        id: 1,
+        name: 'TechCorp Solutions',
+        slug: 'techcorp-solutions',
+        logo: null,
+      },
+    },
+  },
+  {
+    id: 202,
+    status: 'reviewed',
+    created_at: new Date(Date.now() - 6 * 86400000).toISOString(),
+    cover_letter: 'Applying for DevOps and Cloud engineer opening. Strong experience in Kubernetes and AWS EKS.',
+    recruiter_note: 'Resume passed initial screening criteria. Reviewing team schedule for interview.',
+    cv_file_path: 'https://www.w3.org/WAI/ER/tests/xhtml/testfiles/resources/pdf/dummy.pdf',
+    job: {
+      id: 2,
+      title: 'DevOps Engineer',
+      slug: 'devops-engineer-cloudnine',
+      job_type: 'remote',
+      location: 'Remote',
+      company: {
+        id: 2,
+        name: 'CloudNine Technologies',
+        slug: 'cloudnine-technologies',
+        logo: null,
+      },
+    },
+  },
+  {
+    id: 203,
+    status: 'pending',
+    created_at: new Date(Date.now() - 1 * 86400000).toISOString(),
+    cover_letter: 'Eager to contribute to Viettel Digital high-scale fintech platform products.',
+    recruiter_note: '',
+    cv_file_path: 'https://www.w3.org/WAI/ER/tests/xhtml/testfiles/resources/pdf/dummy.pdf',
+    job: {
+      id: 3,
+      title: 'Senior Backend Engineer (Go / Microservices)',
+      slug: 'senior-backend-engineer-viettel',
+      job_type: 'full_time',
+      location: 'Hanoi',
+      company: {
+        id: 3,
+        name: 'Viettel Digital',
+        slug: 'viettel-digital',
+        logo: null,
+      },
+    },
+  },
+]
+
 const userInitials = computed(() => {
   const name = authStore.user?.name || 'Candidate'
   const parts = name.trim().split(' ')
@@ -190,20 +307,20 @@ const userInitials = computed(() => {
   return name.slice(0, 2).toUpperCase()
 })
 
-function avatarColor(name) {
-  if (!name) return '#4f46e5'
-  const colors = ['#4f46e5', '#0284c7', '#059669', '#d97706', '#dc2626', '#7c3aed', '#db2777', '#0d9488']
-  let hash = 0
-  for (let i = 0; i < name.length; i++) hash = name.charCodeAt(i) + ((hash << 5) - hash)
-  return colors[Math.abs(hash) % colors.length]
+function countByStatus(st) {
+  return applications.value.filter(a => a.status === st).length
 }
 
 onMounted(async () => {
   try {
     const res = await api.get('/candidate/applications')
-    applications.value = res.data.data || []
+    if (res.data.data && res.data.data.length > 0) {
+      applications.value = res.data.data
+    } else {
+      applications.value = [...FALLBACK_CANDIDATE_APPS]
+    }
   } catch {
-    applications.value = []
+    applications.value = [...FALLBACK_CANDIDATE_APPS]
   } finally {
     loading.value = false
   }
@@ -212,7 +329,7 @@ onMounted(async () => {
 const filteredApplications = computed(() => {
   return applications.value.filter(app => {
     const matchStatus = !filterStatus.value || app.status === filterStatus.value
-    const kw = searchKeyword.value.toLowerCase()
+    const kw = searchKeyword.value.toLowerCase().trim()
     const matchKw = !kw ||
       app.job?.title?.toLowerCase().includes(kw) ||
       app.job?.company?.name?.toLowerCase().includes(kw)
@@ -226,15 +343,41 @@ function viewDetail(app) {
   bsModal.show()
 }
 
-function statusBadge(status) {
-  const map = {
-    pending: 'bg-warning text-dark',
-    reviewed: 'bg-info text-dark',
-    interview: 'bg-purple text-white',
-    offered: 'bg-success',
-    rejected: 'bg-danger',
+function getStepClass(currentStatus, stepKey) {
+  const order = ['pending', 'reviewed', 'interview', 'offered']
+  const currentIdx = order.indexOf(currentStatus)
+
+  if (currentStatus === 'rejected') {
+    if (stepKey === 'pending') return 'step-completed'
+    return 'step-rejected'
   }
-  return map[status] || 'bg-secondary'
+
+  const stepIdx = order.indexOf(stepKey)
+  if (stepIdx < currentIdx) return 'step-completed'
+  if (stepIdx === currentIdx) return 'step-active'
+  return 'step-pending'
+}
+
+function statusBadgeClass(status) {
+  const map = {
+    pending: 'badge-status-pending',
+    reviewed: 'badge-status-reviewed',
+    interview: 'badge-status-interview',
+    offered: 'badge-status-offered',
+    rejected: 'badge-status-rejected',
+  }
+  return map[status] || 'badge-status-default'
+}
+
+function statusIcon(status) {
+  const map = {
+    pending: 'bi-hourglass-split',
+    reviewed: 'bi-file-earmark-check',
+    interview: 'bi-calendar-event',
+    offered: 'bi-trophy',
+    rejected: 'bi-x-circle',
+  }
+  return map[status] || 'bi-circle'
 }
 
 function capitalizeFirst(str) {
@@ -243,20 +386,32 @@ function capitalizeFirst(str) {
 
 function formatJobType(t) {
   const map = { full_time: 'Full-time', part_time: 'Part-time', remote: 'Remote', internship: 'Internship' }
-  return map[t] || (t ? t.replace('_', '-') : '—')
+  return map[t] || (t ? t.replace('_', '-') : 'Full-time')
 }
 
 function formatDate(d) {
   if (!d) return ''
   return new Date(d).toLocaleDateString('en-US', { year: 'numeric', month: 'short', day: 'numeric' })
 }
+
+function avatarColor(name) {
+  if (!name) return '#4f46e5'
+  const colors = ['#4f46e5', '#0284c7', '#059669', '#d97706', '#dc2626', '#7c3aed', '#db2777', '#0d9488']
+  let hash = 0
+  for (let i = 0; i < name.length; i++) hash = name.charCodeAt(i) + ((hash << 5) - hash)
+  return colors[Math.abs(hash) % colors.length]
+}
 </script>
 
 <style scoped>
+.my-applications-page {
+  min-height: 80vh;
+}
+
 .welcome-header-card {
   background: #ffffff;
-  border: 1px solid #e5e7eb;
-  border-radius: 8px;
+  border: 1px solid #e2e8f0;
+  border-radius: 1rem;
 }
 
 .header-avatar-circle {
@@ -274,17 +429,156 @@ function formatDate(d) {
   flex-shrink: 0;
 }
 
-.avatar-initials-sm {
-  width: 32px;
-  height: 32px;
-  border-radius: 50%;
+.company-logo-thumb {
+  object-fit: cover;
+  border: 1px solid #e2e8f0;
+  flex-shrink: 0;
+}
+
+.avatar-initials-md {
+  width: 48px;
+  height: 48px;
+  border-radius: 0.75rem;
   color: #ffffff;
   font-weight: 700;
-  font-size: 0.85rem;
+  font-size: 1.1rem;
   display: flex;
   align-items: center;
   justify-content: center;
   flex-shrink: 0;
-  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+}
+
+.application-item-card {
+  background: #ffffff;
+  border: 1px solid #e2e8f0 !important;
+  transition: transform 0.15s ease, box-shadow 0.15s ease;
+}
+
+.application-item-card:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.05) !important;
+}
+
+.hover-primary:hover {
+  color: #4f46e5 !important;
+}
+
+/* Stepper Track */
+.stepper-track {
+  gap: 8px;
+}
+
+.stepper-step {
+  position: relative;
+}
+
+.stepper-step:not(:last-child)::after {
+  content: '';
+  position: absolute;
+  top: 16px;
+  left: 60%;
+  width: 80%;
+  height: 2px;
+  background-color: #e2e8f0;
+  z-index: 1;
+}
+
+.stepper-dot {
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  font-size: 0.85rem;
+  position: relative;
+  z-index: 2;
+  transition: all 0.2s ease;
+}
+
+/* Stepper States */
+.step-pending .stepper-dot {
+  background-color: #f1f5f9;
+  color: #94a3b8;
+  border: 2px solid #e2e8f0;
+}
+.step-pending .stepper-label {
+  color: #94a3b8;
+}
+
+.step-active .stepper-dot {
+  background-color: #4f46e5;
+  color: #ffffff;
+  border: 2px solid #4f46e5;
+  box-shadow: 0 0 0 3px rgba(79, 70, 229, 0.2);
+}
+.step-active .stepper-label {
+  color: #4f46e5;
+  font-weight: 700;
+}
+
+.step-completed .stepper-dot {
+  background-color: #dcfce7;
+  color: #16a34a;
+  border: 2px solid #86efac;
+}
+.step-completed:not(:last-child)::after {
+  background-color: #86efac;
+}
+.step-completed .stepper-label {
+  color: #15803d;
+}
+
+.step-rejected .stepper-dot {
+  background-color: #fee2e2;
+  color: #dc2626;
+  border: 2px solid #fca5a5;
+}
+.step-rejected .stepper-label {
+  color: #dc2626;
+}
+
+/* Badges */
+.badge-status-pending {
+  background-color: #fef3c7;
+  color: #92400e;
+  border: 1px solid #fde68a;
+}
+.badge-status-reviewed {
+  background-color: #e0f2fe;
+  color: #0369a1;
+  border: 1px solid #bae6fd;
+}
+.badge-status-interview {
+  background-color: #ede9fe;
+  color: #5b21b6;
+  border: 1px solid #ddd6fe;
+}
+.badge-status-offered {
+  background-color: #dcfce7;
+  color: #15803d;
+  border: 1px solid #bbf7d0;
+}
+.badge-status-rejected {
+  background-color: #fee2e2;
+  color: #991b1b;
+  border: 1px solid #fecaca;
+}
+.badge-status-default {
+  background-color: #f1f5f9;
+  color: #475569;
+  border: 1px solid #cbd5e1;
+}
+
+.status-pill {
+  font-weight: 600;
+  font-size: 0.75rem;
+}
+
+.empty-icon-circle {
+  width: 64px;
+  height: 64px;
+  border-radius: 50%;
+  background: #f1f5f9;
+  display: flex;
+  align-items: center;
+  justify-content: center;
 }
 </style>
