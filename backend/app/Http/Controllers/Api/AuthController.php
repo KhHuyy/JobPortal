@@ -136,31 +136,39 @@ class AuthController extends Controller
             return $this->error('Admin accounts cannot be deleted.', null, 403);
         }
 
-        DB::transaction(function () use ($user) {
-            // 1. Delete avatar from public disk
+        // Clean up files first (outside transaction — storage failures should not block deletion)
+        try {
             if ($user->avatar) {
                 Storage::disk('public')->delete($user->avatar);
             }
+        } catch (\Throwable $e) {
+            // File cleanup failure is non-fatal
+        }
 
-            // 2. Delete default CV from local/public disks
+        try {
             if ($user->candidateProfile && $user->candidateProfile->default_cv_path) {
                 $cvPath = $user->candidateProfile->default_cv_path;
                 Storage::disk('local')->delete($cvPath);
                 Storage::disk('public')->delete($cvPath);
             }
+        } catch (\Throwable $e) {
+            // File cleanup failure is non-fatal
+        }
 
-            // 3. Delete all application-specific CVs
+        try {
             foreach ($user->applications as $application) {
                 if ($application->cv_file_path) {
                     Storage::disk('local')->delete($application->cv_file_path);
                     Storage::disk('public')->delete($application->cv_file_path);
                 }
             }
+        } catch (\Throwable $e) {
+            // File cleanup failure is non-fatal
+        }
 
-            // 4. Revoke all Sanctum tokens
+        // Delete user record and tokens inside a transaction
+        DB::transaction(function () use ($user) {
             $user->tokens()->delete();
-
-            // 5. Delete the user (cascades: candidate_profile, saved_jobs, applications)
             $user->delete();
         });
 
