@@ -252,15 +252,15 @@ function formatSalary(j) {
 
               <div>
                 <div class="d-flex align-items-center gap-2 flex-wrap">
-                  <h1 class="h3 fw-bold mb-0 text-light">{{ company.name }}</h1>
+                  <h1 class="h3 fw-bold mb-0 text-dark">{{ company.name }}</h1>
                   <span v-if="company.is_verified" class="badge bg-success-subtle text-success border border-success-subtle small">
                     <i class="bi bi-patch-check-fill me-1"></i>Verified Employer
                   </span>
                 </div>
                 <div class="d-flex flex-wrap gap-3 text-muted small mt-2">
-                  <span v-if="company.city"><i class="bi bi-geo-alt text-primary"></i> {{ company.city }}</span>
-                  <span v-if="company.company_size"><i class="bi bi-people text-primary"></i> {{ company.company_size }}</span>
-                  <a v-if="company.website" :href="company.website" target="_blank" class="text-decoration-none text-primary">
+                  <span v-if="company.city"><i class="bi bi-geo-alt text-dark"></i> {{ company.city }}</span>
+                  <span v-if="company.company_size"><i class="bi bi-people text-dark"></i> {{ company.company_size }}</span>
+                  <a v-if="company.website" :href="company.website" target="_blank" class="text-decoration-none text-dark fw-semibold">
                     <i class="bi bi-globe me-1"></i> {{ company.website.replace('https://', '').replace('http://', '') }}
                   </a>
                 </div>
@@ -268,7 +268,7 @@ function formatSalary(j) {
             </div>
 
             <div>
-              <span class="badge bg-primary-subtle text-primary border border-primary-subtle px-3 py-2 fs-6 rounded-pill">
+              <span class="badge badge-lime px-3 py-2 fs-6">
                 {{ jobs.length }} Open Position{{ jobs.length !== 1 ? 's' : '' }}
               </span>
             </div>
@@ -279,35 +279,35 @@ function formatSalary(j) {
           <!-- Left Column (68%): About + Open Jobs -->
           <main class="col-lg-8">
             <!-- About Section -->
-            <div class="card p-4 mb-4 rounded-4" v-if="company.description">
-              <h5 class="fw-bold mb-3 d-flex align-items-center gap-2 text-light">
-                <i class="bi bi-info-circle text-primary"></i> About {{ company.name }}
+            <div class="card p-4 mb-4" v-if="company.description">
+              <h5 class="fw-bold mb-3 d-flex align-items-center gap-2 text-dark">
+                <i class="bi bi-info-circle text-dark"></i> About {{ company.name }}
               </h5>
               <div class="company-prose">{{ company.description }}</div>
             </div>
 
             <!-- Open Positions List -->
             <div class="d-flex justify-content-between align-items-center mb-3">
-              <h5 class="fw-bold mb-0 text-light">Open Technical Roles</h5>
+              <h5 class="fw-bold mb-0 text-dark">Open Technical Roles</h5>
               <span class="text-muted small">Updated in real-time</span>
             </div>
 
-            <div v-if="jobs.length === 0" class="card text-center p-5 text-muted rounded-4">
+            <div v-if="jobs.length === 0" class="card text-center p-5 text-muted">
               <i class="bi bi-inbox display-4 d-block mb-2 text-secondary"></i>
               <p class="mb-0">No active job openings right now. Check back soon!</p>
             </div>
 
             <div v-else class="d-flex flex-column gap-3">
-              <div v-for="job in jobs" :key="job.id" class="card company-job-card p-4 rounded-4">
+              <div v-for="job in jobs" :key="job.id" class="card company-job-card p-4">
                 <div class="d-flex flex-column flex-md-row justify-content-between align-items-start align-items-md-center gap-2">
                   <div>
                     <h5 class="fw-bold mb-1">
-                      <router-link :to="{ name: 'JobDetail', params: { slug: job.slug } }" class="text-light text-decoration-none hover-primary">
+                      <router-link :to="{ name: 'JobDetail', params: { slug: job.slug } }" class="text-dark text-decoration-none hover-primary">
                         {{ job.title }}
                       </router-link>
                     </h5>
                     <div class="d-flex flex-wrap gap-2 small">
-                      <span class="badge bg-primary-subtle text-primary border border-primary-subtle">{{ formatJobType(job.job_type) }}</span>
+                      <span class="badge badge-lime">{{ formatJobType(job.job_type) }}</span>
                       <span class="badge detail-pill"><i class="bi bi-geo-alt"></i> {{ job.location }}</span>
                       <span class="badge detail-pill" v-if="job.experience_level">{{ job.experience_level }}</span>
                     </div>
@@ -315,7 +315,7 @@ function formatSalary(j) {
 
                   <div class="text-md-end pt-2 pt-md-0 border-top border-md-0 w-100 w-md-auto d-flex justify-content-between align-items-center flex-md-column align-items-md-end">
                     <div class="salary-highlight mb-md-1" v-html="formatSalary(job)"></div>
-                    <router-link :to="{ name: 'JobDetail', params: { slug: job.slug } }" class="btn btn-sm btn-outline-primary px-3 rounded-pill">
+                    <router-link :to="{ name: 'JobDetail', params: { slug: job.slug } }" class="btn btn-sm btn-white-card px-3">
                       View Position &rarr;
                     </router-link>
                   </div>
@@ -326,29 +326,29 @@ function formatSalary(j) {
 
           <!-- Right Sidebar (32%): Quick Metadata -->
           <aside class="col-lg-4">
-            <div class="card p-4 rounded-4">
+            <div class="card p-4">
               <h6 class="fw-bold text-uppercase text-muted small mb-3" style="letter-spacing:0.05em;">Company Profile</h6>
               <ul class="list-unstyled d-flex flex-column gap-3 mb-0 small">
                 <li v-if="company.address">
                   <div class="text-muted">Headquarters</div>
-                  <div class="fw-semibold text-light mt-1">{{ company.address }}</div>
+                  <div class="fw-semibold text-dark mt-1">{{ company.address }}</div>
                 </li>
                 <li v-if="company.city">
                   <div class="text-muted">Primary City</div>
-                  <div class="fw-semibold text-light mt-1">{{ company.city }}</div>
+                  <div class="fw-semibold text-dark mt-1">{{ company.city }}</div>
                 </li>
                 <li v-if="company.company_size">
                   <div class="text-muted">Company Size</div>
-                  <div class="fw-semibold text-light mt-1">{{ company.company_size }}</div>
+                  <div class="fw-semibold text-dark mt-1">{{ company.company_size }}</div>
                 </li>
                 <li v-if="company.tax_code">
                   <div class="text-muted">Tax Identification</div>
-                  <div class="fw-semibold text-light mt-1">{{ company.tax_code }}</div>
+                  <div class="fw-semibold text-dark mt-1">{{ company.tax_code }}</div>
                 </li>
                 <li v-if="company.website">
                   <div class="text-muted">Official Website</div>
                   <div class="mt-1">
-                    <a :href="company.website" target="_blank" class="text-primary fw-semibold text-decoration-none">
+                    <a :href="company.website" target="_blank" class="text-dark fw-semibold text-decoration-underline">
                       {{ company.website }} <i class="bi bi-box-arrow-up-right small"></i>
                     </a>
                   </div>
@@ -365,8 +365,9 @@ function formatSalary(j) {
 
 <style scoped>
 .company-detail-page {
-  min-height: 80vh;
-  background-color: #09090f;
+  min-height: 85vh;
+  background-color: #ffffff;
+  color: #000000;
 }
 
 .company-header-card {

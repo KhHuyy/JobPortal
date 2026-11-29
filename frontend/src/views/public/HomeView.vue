@@ -167,8 +167,11 @@ function searchJobs() {
 }
 
 function quickSearch(tag) {
-  keyword.value = tag
-  searchJobs()
+  if (tag === 'Remote') {
+    router.push({ name: 'Jobs', query: { job_type: 'remote' } })
+  } else {
+    router.push({ name: 'Jobs', query: { keyword: tag } })
+  }
 }
 
 function formatJobType(type) {
@@ -254,8 +257,8 @@ function formatSalary(job) {
           <div class="hero-tags d-flex justify-content-center flex-wrap gap-2">
             <button @click="quickSearch('Frontend')" class="hero-tag-pill">Frontend</button>
             <button @click="quickSearch('Backend')" class="hero-tag-pill">Backend</button>
-            <button @click="quickSearch('Product Designer')" class="hero-tag-pill">Design</button>
-            <button @click="quickSearch('Remote')" class="hero-tag-pill hero-tag-pill--lime">
+            <button @click="quickSearch('Design')" class="hero-tag-pill">Design</button>
+            <button @click="quickSearch('Remote')" class="hero-tag-pill">
               <i class="bi bi-arrow-up-right me-1"></i> Remote
             </button>
             <button @click="quickSearch('Operations')" class="hero-tag-pill">Operations</button>

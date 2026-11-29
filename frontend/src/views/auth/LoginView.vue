@@ -54,26 +54,10 @@
 
         <!-- Offline / Mixed Content / Backend Notice -->
         <div v-if="errorMsg" class="auth-error-box">
-          <div class="d-flex align-items-start gap-2">
+          <div class="d-flex align-items-center gap-2">
             <i class="bi bi-exclamation-triangle-fill text-warning fs-5"></i>
             <div class="flex-grow-1">
-              <div class="fw-bold text-dark small mb-1">{{ errorMsg }}</div>
-              <div v-if="isNetworkError" class="demo-prompt mt-2 pt-2 border-top">
-                <p class="small text-muted mb-2">
-                  Trang Vercel (HTTPS) không kết nối được Backend local (HTTP). Bạn có thể thử nghiệm ngay các tính năng bằng chế độ Demo:
-                </p>
-                <div class="d-flex gap-2 flex-wrap">
-                  <button type="button" class="btn btn-sm btn-lime py-1 px-3" @click="handleQuickDemo('candidate')">
-                    <i class="bi bi-person-fill me-1"></i> Demo Ứng viên
-                  </button>
-                  <button type="button" class="btn btn-sm btn-white-card py-1 px-3" @click="handleQuickDemo('recruiter')">
-                    <i class="bi bi-building me-1"></i> Demo Nhà tuyển dụng
-                  </button>
-                  <button type="button" class="btn btn-sm btn-white-card py-1 px-3" @click="handleQuickDemo('admin')">
-                    <i class="bi bi-shield-lock me-1"></i> Demo Admin
-                  </button>
-                </div>
-              </div>
+              <div class="fw-bold text-dark small">{{ errorMsg }}</div>
             </div>
             <button type="button" class="auth-error-close" @click="errorMsg = ''">&times;</button>
           </div>
@@ -128,28 +112,6 @@
             {{ loading ? 'Signing in…' : 'Sign in &rarr;' }}
           </button>
         </form>
-
-        <!-- Quick Demo Access Box for Vercel / Examiners -->
-        <div class="quick-demo-card mt-4">
-          <div class="d-flex align-items-center justify-content-between mb-2">
-            <span class="badge-demo">ONE-CLICK DEMO ACCESS</span>
-            <span class="small text-muted">Bypass server setup</span>
-          </div>
-          <p class="small text-muted mb-2">
-            Đăng nhập nhanh 1 chạm để trải nghiệm toàn bộ giao diện và chức năng trên Vercel:
-          </p>
-          <div class="d-grid gap-2 d-sm-flex">
-            <button type="button" class="btn btn-sm btn-white-card flex-fill" @click="handleQuickDemo('candidate')">
-              <i class="bi bi-person me-1"></i> Ứng viên
-            </button>
-            <button type="button" class="btn btn-sm btn-white-card flex-fill" @click="handleQuickDemo('recruiter')">
-              <i class="bi bi-building me-1"></i> Nhà tuyển dụng
-            </button>
-            <button type="button" class="btn btn-sm btn-white-card flex-fill" @click="handleQuickDemo('admin')">
-              <i class="bi bi-shield-check me-1"></i> Admin
-            </button>
-          </div>
-        </div>
 
       </div>
     </div>

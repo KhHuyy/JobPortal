@@ -54,23 +54,10 @@
 
         <!-- Offline / Mixed Content / Backend Notice -->
         <div v-if="errorMsg" class="auth-error-box">
-          <div class="d-flex align-items-start gap-2">
+          <div class="d-flex align-items-center gap-2">
             <i class="bi bi-exclamation-triangle-fill text-warning fs-5"></i>
             <div class="flex-grow-1">
-              <div class="fw-bold text-dark small mb-1">{{ errorMsg }}</div>
-              <div v-if="isNetworkError" class="demo-prompt mt-2 pt-2 border-top">
-                <p class="small text-muted mb-2">
-                  Trang Vercel (HTTPS) không kết nối được Backend local (HTTP). Bạn có thể thử nghiệm ngay các tính năng bằng chế độ Demo:
-                </p>
-                <div class="d-flex gap-2 flex-wrap">
-                  <button type="button" class="btn btn-sm btn-lime py-1 px-3" @click="handleQuickDemo('candidate')">
-                    <i class="bi bi-person-fill me-1"></i> Demo Ứng viên
-                  </button>
-                  <button type="button" class="btn btn-sm btn-white-card py-1 px-3" @click="handleQuickDemo('recruiter')">
-                    <i class="bi bi-building me-1"></i> Demo Nhà tuyển dụng
-                  </button>
-                </div>
-              </div>
+              <div class="fw-bold text-dark small">{{ errorMsg }}</div>
             </div>
             <button type="button" class="auth-error-close" @click="errorMsg = ''">&times;</button>
           </div>
@@ -171,25 +158,6 @@
             {{ loading ? 'Creating your account…' : 'Create account &rarr;' }}
           </button>
         </form>
-
-        <!-- Quick Demo Mode Box -->
-        <div class="quick-demo-card mt-4">
-          <div class="d-flex align-items-center justify-content-between mb-2">
-            <span class="badge-demo">PRO / VERIFIED DEMO</span>
-            <span class="small text-muted">No server needed</span>
-          </div>
-          <p class="small text-muted mb-2">
-            Đang duyệt thử trên Vercel? Bấm 1 chạm để đăng nhập ngay mà không cần khởi động backend:
-          </p>
-          <div class="d-grid gap-2 d-sm-flex">
-            <button type="button" class="btn btn-sm btn-white-card flex-fill" @click="handleQuickDemo('candidate')">
-              <i class="bi bi-person me-1"></i> Trải nghiệm Ứng viên
-            </button>
-            <button type="button" class="btn btn-sm btn-white-card flex-fill" @click="handleQuickDemo('recruiter')">
-              <i class="bi bi-briefcase me-1"></i> Trải nghiệm Tuyển dụng
-            </button>
-          </div>
-        </div>
 
       </div>
     </div>

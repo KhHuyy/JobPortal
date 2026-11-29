@@ -151,33 +151,27 @@ const filteredCompanies = computed(() => {
 
 <style scoped>
 .companies-page {
-  background-color: #09090f;
-  min-height: 80vh;
+  background-color: #ffffff;
+  min-height: 85vh;
+  color: #000000;
 }
 
-.companies-eyebrow {
-  font-size: 0.72rem;
-  font-weight: 700;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-  color: #7c3aed;
-  margin-bottom: 0.35rem;
-}
 .companies-title-lg {
-  font-size: clamp(1.5rem, 2.8vw, 2rem);
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-size: clamp(1.5rem, 2.8vw, 2.2rem);
   font-weight: 800;
   letter-spacing: -0.03em;
-  color: #f4f4f8;
+  color: #000000;
 }
 .companies-subtitle {
-  color: #8b8b9e;
+  color: #555555;
   font-size: 0.95rem;
 }
 
 .filter-addon {
-  background-color: var(--jc-surface-2);
-  border-color: var(--jc-border);
-  color: var(--jc-text-secondary);
+  background-color: #f4f4f5;
+  border: 1.5px solid #000000;
+  color: #000000;
 }
 
 .company-item-card {

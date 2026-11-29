@@ -26,8 +26,8 @@ const filters = ref({
 const FALLBACK_DIRECTORY_JOBS = [
   {
     id: 1,
-    title: 'Senior Full Stack Engineer (Vue 3 / Laravel)',
-    slug: 'senior-full-stack-engineer-techcorp',
+    title: 'Senior Frontend Engineer (Vue 3 / TypeScript)',
+    slug: 'senior-frontend-engineer-techcorp',
     job_type: 'full_time',
     location: 'Ho Chi Minh City',
     salary_min: 2500,
@@ -35,7 +35,7 @@ const FALLBACK_DIRECTORY_JOBS = [
     experience_level: 'Senior',
     created_at: new Date(Date.now() - 86400000).toISOString(),
     company: { name: 'TechCorp Vietnam', slug: 'techcorp-vietnam', is_verified: true, logo: null },
-    skills: [{ id: 1, name: 'Vue.js' }, { id: 2, name: 'Laravel' }, { id: 3, name: 'PostgreSQL' }, { id: 4, name: 'Docker' }],
+    skills: [{ id: 1, name: 'Frontend' }, { id: 2, name: 'Vue.js' }, { id: 3, name: 'TypeScript' }],
   },
   {
     id: 2,
@@ -48,11 +48,11 @@ const FALLBACK_DIRECTORY_JOBS = [
     experience_level: 'Lead / Principal',
     created_at: new Date(Date.now() - 172800000).toISOString(),
     company: { name: 'VNG Corporation', slug: 'vng-corporation', is_verified: true, logo: null },
-    skills: [{ id: 5, name: 'Golang' }, { id: 6, name: 'Kubernetes' }, { id: 7, name: 'AWS' }, { id: 8, name: 'gRPC' }],
+    skills: [{ id: 4, name: 'Backend' }, { id: 5, name: 'Golang' }, { id: 6, name: 'Kubernetes' }],
   },
   {
     id: 3,
-    title: 'Senior DevOps / Platform Engineer',
+    title: 'Senior DevOps & Platform Operations Engineer',
     slug: 'senior-devops-platform-engineer-fpt',
     job_type: 'full_time',
     location: 'Hanoi',
@@ -61,52 +61,111 @@ const FALLBACK_DIRECTORY_JOBS = [
     experience_level: 'Senior',
     created_at: new Date(Date.now() - 259200000).toISOString(),
     company: { name: 'FPT Software', slug: 'fpt-software', is_verified: true, logo: null },
-    skills: [{ id: 9, name: 'Docker' }, { id: 10, name: 'Terraform' }, { id: 11, name: 'CI/CD' }],
+    skills: [{ id: 7, name: 'Operations' }, { id: 8, name: 'Docker' }, { id: 9, name: 'CI/CD' }],
   },
   {
     id: 4,
-    title: 'Machine Learning / AI Research Engineer',
-    slug: 'ml-ai-research-engineer-viettel',
+    title: 'Lead Product UI/UX Designer',
+    slug: 'lead-product-ui-ux-designer-faire',
     job_type: 'full_time',
-    location: 'Hanoi',
-    salary_min: 2800,
-    salary_max: 4200,
-    experience_level: 'Middle / Senior',
+    location: 'Ho Chi Minh City',
+    salary_min: 2200,
+    salary_max: 3300,
+    experience_level: 'Lead',
     created_at: new Date(Date.now() - 345600000).toISOString(),
-    company: { name: 'Viettel Telecom', slug: 'viettel-telecom', is_verified: true, logo: null },
-    skills: [{ id: 12, name: 'PyTorch' }, { id: 13, name: 'Python' }, { id: 14, name: 'LLM' }],
+    company: { name: 'Faire', slug: 'techcorp-vietnam', is_verified: true, logo: null },
+    skills: [{ id: 10, name: 'Design' }, { id: 11, name: 'Figma' }, { id: 12, name: 'UI/UX' }],
   },
   {
     id: 5,
-    title: 'Product UI/UX Design Lead',
-    slug: 'product-ui-ux-design-lead-momo',
-    job_type: 'full_time',
-    location: 'Ho Chi Minh City',
-    salary_min: 2000,
-    salary_max: 3000,
+    title: 'Lead Frontend Developer (Vue 3 / React)',
+    slug: 'lead-frontend-developer-webflow',
+    job_type: 'remote',
+    location: 'Remote, Global',
+    salary_min: 2800,
+    salary_max: 4200,
     experience_level: 'Lead',
     created_at: new Date(Date.now() - 432000000).toISOString(),
-    company: { name: 'MoMo Payment', slug: 'momo-payment', is_verified: true, logo: null },
-    skills: [{ id: 15, name: 'Figma' }, { id: 16, name: 'Design System' }, { id: 17, name: 'User Research' }],
+    company: { name: 'Webflow', slug: 'techcorp-vietnam', is_verified: true, logo: null },
+    skills: [{ id: 13, name: 'Frontend' }, { id: 14, name: 'Vue.js' }, { id: 15, name: 'React' }],
   },
   {
     id: 6,
+    title: 'Cloud Infrastructure & SRE Operations Lead',
+    slug: 'cloud-infrastructure-sre-operations-lead-breef',
+    job_type: 'full_time',
+    location: 'Hanoi',
+    salary_min: 2700,
+    salary_max: 4000,
+    experience_level: 'Senior',
+    created_at: new Date(Date.now() - 518400000).toISOString(),
+    company: { name: 'Breef Tech', slug: 'viettel-telecom', is_verified: true, logo: null },
+    skills: [{ id: 16, name: 'Operations' }, { id: 17, name: 'AWS' }, { id: 18, name: 'Kubernetes' }],
+  },
+  {
+    id: 7,
+    title: 'Senior Full Stack Engineer (Vue 3 / Laravel)',
+    slug: 'senior-full-stack-engineer-momo',
+    job_type: 'full_time',
+    location: 'Ho Chi Minh City',
+    salary_min: 2500,
+    salary_max: 3800,
+    experience_level: 'Senior',
+    created_at: new Date(Date.now() - 604800000).toISOString(),
+    company: { name: 'MoMo Payment', slug: 'momo-payment', is_verified: true, logo: null },
+    skills: [{ id: 19, name: 'Frontend' }, { id: 20, name: 'Backend' }, { id: 21, name: 'Laravel' }],
+  },
+  {
+    id: 8,
     title: 'Mobile Engineer (Flutter / iOS)',
     slug: 'mobile-engineer-flutter-ios-tiki',
-    job_type: 'part_time',
-    location: 'Da Nang',
-    salary_min: 1500,
-    salary_max: 2200,
+    job_type: 'remote',
+    location: 'Remote, Vietnam',
+    salary_min: 1600,
+    salary_max: 2400,
     experience_level: 'Middle',
-    created_at: new Date(Date.now() - 518400000).toISOString(),
+    created_at: new Date(Date.now() - 691200000).toISOString(),
     company: { name: 'Tiki Vietnam', slug: 'tiki-vietnam', is_verified: true, logo: null },
-    skills: [{ id: 18, name: 'Flutter' }, { id: 19, name: 'Dart' }, { id: 20, name: 'REST API' }],
+    skills: [{ id: 22, name: 'Flutter' }, { id: 23, name: 'iOS' }],
   },
 ]
 
 const hasActiveFilters = computed(() => {
   return !!(filters.value.keyword || filters.value.category_id || filters.value.location || filters.value.job_type || filters.value.salary_min || filters.value.skill_id)
 })
+
+function filterFallbackJobs() {
+  let list = [...FALLBACK_DIRECTORY_JOBS]
+  if (filters.value.keyword) {
+    const q = filters.value.keyword.toLowerCase().trim()
+    list = list.filter(j => {
+      if (j.title.toLowerCase().includes(q)) return true
+      if (j.company?.name?.toLowerCase().includes(q)) return true
+      if (j.location?.toLowerCase().includes(q)) return true
+      if (j.job_type?.toLowerCase().includes(q)) return true
+      if (j.skills?.some(s => s.name.toLowerCase().includes(q))) return true
+
+      // Tech tags synonyms
+      if ((q === 'frontend' || q === 'fe') && (j.title.toLowerCase().includes('frontend') || j.skills?.some(s => ['frontend', 'vue.js', 'react'].includes(s.name.toLowerCase())))) return true
+      if ((q === 'backend' || q === 'be') && (j.title.toLowerCase().includes('backend') || j.skills?.some(s => ['backend', 'golang', 'laravel'].includes(s.name.toLowerCase())))) return true
+      if ((q === 'design' || q === 'designer' || q === 'ui/ux') && (j.title.toLowerCase().includes('design') || j.skills?.some(s => ['design', 'figma', 'ui/ux'].includes(s.name.toLowerCase())))) return true
+      if (q === 'remote' && (j.job_type === 'remote' || j.location.toLowerCase().includes('remote'))) return true
+      if ((q === 'operations' || q === 'ops' || q === 'devops') && (j.title.toLowerCase().includes('operations') || j.title.toLowerCase().includes('devops') || j.skills?.some(s => ['operations', 'docker', 'ci/cd', 'aws'].includes(s.name.toLowerCase())))) return true
+
+      return false
+    })
+  }
+  if (filters.value.job_type) {
+    list = list.filter(j => j.job_type === filters.value.job_type)
+  }
+  if (filters.value.location) {
+    list = list.filter(j => j.location.toLowerCase().includes(filters.value.location.toLowerCase()))
+  }
+  if (filters.value.salary_min) {
+    list = list.filter(j => (j.salary_max || j.salary_min || 0) >= Number(filters.value.salary_min))
+  }
+  return list
+}
 
 async function fetchJobs() {
   loading.value = true
@@ -118,7 +177,7 @@ async function fetchJobs() {
     const res = await api.get('/jobs', { params })
     const data = res.data.data
     const list = data.data || data || []
-    if (list.length || hasActiveFilters.value) {
+    if (list.length) {
       jobs.value = list
       pagination.value = {
         currentPage: data.current_page || 1,
@@ -126,32 +185,15 @@ async function fetchJobs() {
         total: data.total || list.length,
       }
     } else {
-      jobs.value = FALLBACK_DIRECTORY_JOBS
-      pagination.value = { currentPage: 1, lastPage: 1, total: FALLBACK_DIRECTORY_JOBS.length }
+      const fallbackMatches = filterFallbackJobs()
+      jobs.value = fallbackMatches
+      pagination.value = { currentPage: 1, lastPage: 1, total: fallbackMatches.length }
     }
   } catch (err) {
     console.warn('API get jobs error, filtering fallback jobs:', err)
-    let list = [...FALLBACK_DIRECTORY_JOBS]
-    if (filters.value.keyword) {
-      const q = filters.value.keyword.toLowerCase()
-      list = list.filter(j => j.title.toLowerCase().includes(q) || j.company.name.toLowerCase().includes(q))
-    }
-    if (filters.value.location) {
-      list = list.filter(j => j.location.toLowerCase().includes(filters.value.location.toLowerCase()))
-    }
-    if (filters.value.job_type) {
-      list = list.filter(j => j.job_type === filters.value.job_type)
-    }
-    if (filters.value.skill_id) {
-      const targetSkill = masterStore.skills.find(s => String(s.id) === String(filters.value.skill_id))
-      const targetName = targetSkill ? targetSkill.name.toLowerCase() : ''
-      list = list.filter(j => j.skills?.some(s => String(s.id) === String(filters.value.skill_id) || s.name.toLowerCase() === targetName))
-    }
-    if (filters.value.salary_min) {
-      list = list.filter(j => (j.salary_max || j.salary_min || 0) >= Number(filters.value.salary_min))
-    }
-    jobs.value = list
-    pagination.value = { currentPage: 1, lastPage: 1, total: list.length }
+    const fallbackMatches = filterFallbackJobs()
+    jobs.value = fallbackMatches
+    pagination.value = { currentPage: 1, lastPage: 1, total: fallbackMatches.length }
   } finally {
     loading.value = false
   }
