@@ -235,44 +235,13 @@ onMounted(async () => {
   if (!masterStore.categories.length) masterStore.fetchMasterData()
 })
 
-const FALLBACK_RECRUITER_JOBS = [
-  {
-    id: 1,
-    title: 'Senior Frontend Engineer (Vue 3 / TypeScript)',
-    job_type: 'full_time',
-    location: 'Ho Chi Minh City',
-    status: 'active',
-    applications_count: 7,
-    deadline: '2026-12-31',
-  },
-  {
-    id: 2,
-    title: 'Staff Backend Architect (Go / Cloud Native)',
-    job_type: 'remote',
-    location: 'Remote',
-    status: 'active',
-    applications_count: 12,
-    deadline: '2026-12-31',
-  },
-  {
-    id: 3,
-    title: 'Senior DevOps & Platform Operations Engineer',
-    job_type: 'full_time',
-    location: 'Hanoi',
-    status: 'active',
-    applications_count: 5,
-    deadline: '2026-12-31',
-  },
-]
-
 async function fetchJobs() {
   loading.value = true
   try {
     const res = await api.get('/recruiter/jobs')
-    const list = res.data.data || []
-    jobs.value = list.length ? list : FALLBACK_RECRUITER_JOBS
+    jobs.value = res.data.data || []
   } catch {
-    jobs.value = FALLBACK_RECRUITER_JOBS
+    jobs.value = []
   } finally {
     loading.value = false
   }

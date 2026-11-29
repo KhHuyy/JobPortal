@@ -587,7 +587,7 @@ async function fetchTabData(tab) {
     if (tab === 'jobs') {
       const res = await api.get('/admin/jobs', { params: { status: 'pending' } })
       const list = res.data.data?.data || res.data.data || []
-      pendingJobs.value = list.length ? list : FALLBACK_PENDING_JOBS
+      pendingJobs.value = list
     } else if (tab === 'users') {
       await fetchUsers()
     } else if (tab === 'categories') {
@@ -616,7 +616,7 @@ async function fetchUsers() {
     const res = await api.get('/admin/users', { params })
     const payload = res.data.data
     const list = payload?.data || payload || []
-    users.value = list.length ? list : FALLBACK_USERS
+    users.value = list
   } catch {
     users.value = FALLBACK_USERS
   } finally {

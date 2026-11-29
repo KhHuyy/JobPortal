@@ -569,14 +569,10 @@ onMounted(async () => {
     const res = await api.get(`/recruiter/jobs/${jobId}/applications`)
     const data = res.data.data || {}
     jobTitle.value = data.job?.title || `Technical Role #${jobId}`
-    if (data.applications && data.applications.length > 0) {
-      applications.value = data.applications
-    } else {
-      applications.value = [...FALLBACK_APPLICATIONS]
-    }
+    applications.value = data.applications || []
   } catch {
-    jobTitle.value = `Senior Full-Stack Engineer (#${jobId})`
-    applications.value = [...FALLBACK_APPLICATIONS]
+    jobTitle.value = `Technical Role #${jobId}`
+    applications.value = []
   } finally {
     loading.value = false
   }

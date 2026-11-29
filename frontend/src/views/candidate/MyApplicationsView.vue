@@ -233,73 +233,6 @@ const pipelineSteps = [
   { key: 'offered', label: '4. Decision', desc: 'Offer or final stage', icon: 'bi-trophy' },
 ]
 
-// Fallback demo applications for candidate testing
-const FALLBACK_CANDIDATE_APPS = [
-  {
-    id: 201,
-    status: 'interview',
-    created_at: new Date(Date.now() - 3 * 86400000).toISOString(),
-    cover_letter: 'Excited to bring my 4 years of Vue 3 and Laravel expertise to TechCorp Solutions.',
-    recruiter_note: 'Candidate cleared phone screening. Technical interview scheduled for Thursday at 2:00 PM.',
-    cv_file_path: 'https://www.w3.org/WAI/ER/tests/xhtml/testfiles/resources/pdf/dummy.pdf',
-    job: {
-      id: 1,
-      title: 'Junior Full-Stack Developer',
-      slug: 'junior-full-stack-developer-techcorp',
-      job_type: 'full_time',
-      location: 'Ho Chi Minh City',
-      company: {
-        id: 1,
-        name: 'TechCorp Solutions',
-        slug: 'techcorp-solutions',
-        logo: null,
-      },
-    },
-  },
-  {
-    id: 202,
-    status: 'reviewed',
-    created_at: new Date(Date.now() - 6 * 86400000).toISOString(),
-    cover_letter: 'Applying for DevOps and Cloud engineer opening. Strong experience in Kubernetes and AWS EKS.',
-    recruiter_note: 'Resume passed initial screening criteria. Reviewing team schedule for interview.',
-    cv_file_path: 'https://www.w3.org/WAI/ER/tests/xhtml/testfiles/resources/pdf/dummy.pdf',
-    job: {
-      id: 2,
-      title: 'DevOps Engineer',
-      slug: 'devops-engineer-cloudnine',
-      job_type: 'remote',
-      location: 'Remote',
-      company: {
-        id: 2,
-        name: 'CloudNine Technologies',
-        slug: 'cloudnine-technologies',
-        logo: null,
-      },
-    },
-  },
-  {
-    id: 203,
-    status: 'pending',
-    created_at: new Date(Date.now() - 1 * 86400000).toISOString(),
-    cover_letter: 'Eager to contribute to Viettel Digital high-scale fintech platform products.',
-    recruiter_note: '',
-    cv_file_path: 'https://www.w3.org/WAI/ER/tests/xhtml/testfiles/resources/pdf/dummy.pdf',
-    job: {
-      id: 3,
-      title: 'Senior Backend Engineer (Go / Microservices)',
-      slug: 'senior-backend-engineer-viettel',
-      job_type: 'full_time',
-      location: 'Hanoi',
-      company: {
-        id: 3,
-        name: 'Viettel Digital',
-        slug: 'viettel-digital',
-        logo: null,
-      },
-    },
-  },
-]
-
 const userInitials = computed(() => {
   const name = authStore.user?.name || 'Candidate'
   const parts = name.trim().split(' ')
@@ -316,7 +249,7 @@ onMounted(async () => {
     const res = await api.get('/candidate/applications')
     applications.value = res.data.data || []
   } catch {
-    applications.value = [...FALLBACK_CANDIDATE_APPS]
+    applications.value = []
   } finally {
     loading.value = false
   }
