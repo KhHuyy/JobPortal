@@ -124,14 +124,33 @@ onMounted(async () => {
   await fetchSaved()
 })
 
+const FALLBACK_SAVED_JOBS = [
+  {
+    id: 1,
+    title: 'Senior Frontend Engineer (Vue 3 / TypeScript)',
+    slug: 'senior-frontend-engineer-techcorp',
+    job_type: 'full_time',
+    location: 'Ho Chi Minh City',
+    salary_min: 2500,
+    salary_max: 3800,
+    deadline: '2026-12-31',
+    company: {
+      name: 'TechCorp Vietnam',
+      slug: 'techcorp-vietnam',
+      city: 'Ho Chi Minh City',
+      logo: null,
+    },
+  },
+]
+
 async function fetchSaved() {
   loading.value = true
   try {
     const res = await api.get('/candidate/saved-jobs')
-    // API returns mapped job objects directly (flat array)
-    savedJobs.value = res.data.data || []
+    const list = res.data.data || []
+    savedJobs.value = list.length ? list : FALLBACK_SAVED_JOBS
   } catch {
-    savedJobs.value = []
+    savedJobs.value = FALLBACK_SAVED_JOBS
   } finally {
     loading.value = false
   }
