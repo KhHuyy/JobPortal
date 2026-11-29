@@ -83,61 +83,62 @@
 
 <style scoped>
 .site-footer {
-  background: linear-gradient(180deg, #0f172a 0%, #090d16 100%);
-  color: #cbd5e1;
-  border-top: 1px solid #1e293b !important;
+  background: linear-gradient(180deg, #09090f 0%, #06060b 100%);
+  color: #8b8b9e;
+  border-top: 1px solid rgba(255, 255, 255, 0.06) !important;
 }
 
 .footer-brand-box {
   width: 34px;
   height: 34px;
-  background: linear-gradient(135deg, #4f46e5 0%, #7c3aed 100%);
+  background: linear-gradient(135deg, #6366f1 0%, #7c3aed 100%);
   font-size: 1.05rem;
+  box-shadow: 0 2px 10px rgba(124, 58, 237, 0.4);
 }
 
 .footer-desc {
-  color: #cbd5e1;
+  color: #8b8b9e;
 }
 
 .footer-link {
-  color: #94a3b8;
+  color: #8b8b9e;
   text-decoration: none;
   font-weight: 500;
   transition: all 0.18s ease;
 }
 .footer-link:hover {
-  color: #ffffff;
+  color: #f4f4f8;
   transform: translateX(2px);
 }
 
 .footer-contact {
-  color: #cbd5e1;
+  color: #8b8b9e;
 }
 
 .text-indigo-bright {
-  color: #818cf8;
+  color: #a78bfa;
 }
 
 .footer-subtext {
-  color: #94a3b8;
+  color: #55555f;
 }
 
 .footer-divider {
-  border-color: #1e293b;
-  opacity: 0.8;
+  border-color: rgba(255, 255, 255, 0.06);
+  opacity: 1;
 }
 
 .verified-badge {
-  background: rgba(16, 185, 129, 0.16);
+  background: rgba(52, 211, 153, 0.12);
   color: #34d399;
-  border: 1px solid rgba(16, 185, 129, 0.35);
+  border: 1px solid rgba(52, 211, 153, 0.3);
   font-weight: 600;
 }
 
 .ats-badge {
-  background: rgba(99, 102, 241, 0.16);
-  color: #a5b4fc;
-  border: 1px solid rgba(99, 102, 241, 0.35);
+  background: rgba(124, 58, 237, 0.14);
+  color: #a78bfa;
+  border: 1px solid rgba(124, 58, 237, 0.35);
   font-weight: 600;
 }
 </style>

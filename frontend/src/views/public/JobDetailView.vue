@@ -247,8 +247,8 @@ const deadlineFormatted = computed(() => {
 
                 <div class="d-flex flex-wrap gap-2">
                   <span class="job-type-pill" :class="'type-' + (job.job_type || 'full_time')">{{ formatJobType(job.job_type) }}</span>
-                  <span class="badge bg-light text-dark border" v-if="job.experience_level">{{ job.experience_level }}</span>
-                  <span class="badge bg-light text-dark border" v-if="job.category?.name">{{ job.category.name }}</span>
+                  <span class="badge detail-pill" v-if="job.experience_level">{{ job.experience_level }}</span>
+                  <span class="badge detail-pill" v-if="job.category?.name">{{ job.category.name }}</span>
                   <span class="badge bg-success-subtle text-success border border-success-subtle" v-if="job.vacancies > 1">
                     {{ job.vacancies }} Openings
                   </span>
@@ -264,15 +264,15 @@ const deadlineFormatted = computed(() => {
               </div>
               <div class="metric-cell">
                 <div class="metric-label">Deadline</div>
-                <div class="metric-val text-dark">{{ deadlineFormatted }}</div>
+                <div class="metric-val text-light">{{ deadlineFormatted }}</div>
               </div>
               <div class="metric-cell">
                 <div class="metric-label">Work Mode</div>
-                <div class="metric-val text-dark">{{ job.job_type === 'remote' ? '100% Remote' : job.location }}</div>
+                <div class="metric-val text-light">{{ job.job_type === 'remote' ? '100% Remote' : job.location }}</div>
               </div>
               <div class="metric-cell">
                 <div class="metric-label">Activity</div>
-                <div class="metric-val text-dark">{{ job.views_count || 0 }} views</div>
+                <div class="metric-val text-light">{{ job.views_count || 0 }} views</div>
               </div>
             </div>
           </div>
@@ -307,7 +307,7 @@ const deadlineFormatted = computed(() => {
               <i class="bi bi-tags text-primary"></i> Required Tech Stack
             </h5>
             <div class="d-flex flex-wrap gap-2">
-              <span v-for="skill in job.skills" :key="skill.id" class="badge bg-light text-dark border px-3 py-2 fs-6 fw-semibold">
+              <span v-for="skill in job.skills" :key="skill.id" class="badge detail-pill px-3 py-2 fs-6 fw-semibold">
                 {{ skill.name }}
               </span>
             </div>
@@ -318,7 +318,7 @@ const deadlineFormatted = computed(() => {
         <aside class="col-lg-4">
           <!-- Sticky Apply Box -->
           <div class="apply-widget-card p-4 mb-4">
-            <h5 class="fw-bold mb-1 text-dark">Ready to Apply?</h5>
+            <h5 class="fw-bold mb-1 text-light">Ready to Apply?</h5>
             <p class="text-muted small mb-3">Send your application directly to the hiring manager.</p>
 
             <div class="d-grid gap-2 mb-3">
@@ -370,7 +370,7 @@ const deadlineFormatted = computed(() => {
               <div v-else class="company-sidebar-fallback mx-auto mb-2">
                 {{ (job.company?.name || 'C')[0] }}
               </div>
-              <h6 class="fw-bold mb-1 text-dark">{{ job.company?.name }}</h6>
+              <h6 class="fw-bold mb-1 text-light">{{ job.company?.name }}</h6>
               <span v-if="job.company?.is_verified" class="badge bg-success-subtle text-success border border-success-subtle small">
                 <i class="bi bi-patch-check-fill me-1"></i>Verified Company
               </span>
@@ -401,7 +401,7 @@ const deadlineFormatted = computed(() => {
             <h6 class="fw-bold text-uppercase text-muted small mb-3" style="letter-spacing:0.06em; font-size: 0.72rem;">Similar Opportunities</h6>
             <div class="d-flex flex-column gap-3">
               <div v-for="rj in relatedJobs" :key="rj.id" class="related-job-item pb-2 border-bottom">
-                <router-link :to="{ name: 'JobDetail', params: { slug: rj.slug } }" class="fw-semibold text-dark text-decoration-none d-block">
+                <router-link :to="{ name: 'JobDetail', params: { slug: rj.slug } }" class="fw-semibold text-light text-decoration-none d-block">
                   {{ rj.title }}
                 </router-link>
                 <div class="d-flex justify-content-between align-items-center small text-muted mt-1">
@@ -488,14 +488,15 @@ const deadlineFormatted = computed(() => {
 
 <style scoped>
 .job-detail-page {
-  background-color: #f1f5f9;
+  background-color: #09090f;
   min-height: 80vh;
 }
 
 .job-header-card {
-  border: 1px solid #e2e8f0;
-  border-radius: 12px;
-  background: #ffffff;
+  border: 1px solid rgba(255, 255, 255, 0.07);
+  border-radius: 14px;
+  background: rgba(255, 255, 255, 0.03);
+  backdrop-filter: blur(10px);
 }
 
 .job-detail-accent {
@@ -506,16 +507,16 @@ const deadlineFormatted = computed(() => {
   width: 3px;
   border-radius: 3px 0 0 3px;
 }
-.accent-full_time  { background: #4f46e5; }
-.accent-remote     { background: #0891b2; }
-.accent-internship { background: #d97706; }
-.accent-part_time  { background: #7c3aed; }
+.accent-full_time  { background: linear-gradient(180deg, #6366f1, #7c3aed); }
+.accent-remote     { background: linear-gradient(180deg, #22d3ee, #06b6d4); }
+.accent-internship { background: linear-gradient(180deg, #fbbf24, #f59e0b); }
+.accent-part_time  { background: linear-gradient(180deg, #a78bfa, #7c3aed); }
 
 .job-detail-title {
   font-size: clamp(1.4rem, 2.5vw, 1.85rem);
   font-weight: 800;
   letter-spacing: -0.03em;
-  color: #0f172a;
+  color: #f4f4f8;
 }
 
 .job-type-pill {
@@ -525,31 +526,38 @@ const deadlineFormatted = computed(() => {
   border-radius: 6px;
   white-space: nowrap;
 }
-.job-type-pill.type-full_time { background: #eef2ff; color: #4338ca; border: 1px solid #c7d2fe; }
-.job-type-pill.type-remote    { background: #ecfeff; color: #0e7490; border: 1px solid #a5f3fc; }
-.job-type-pill.type-internship{ background: #fffbeb; color: #b45309; border: 1px solid #fde68a; }
-.job-type-pill.type-part_time { background: #faf5ff; color: #7e22ce; border: 1px solid #e9d5ff; }
+.job-type-pill.type-full_time { background: rgba(99, 102, 241, 0.15); color: #a5b4fc; border: 1px solid rgba(99, 102, 241, 0.25); }
+.job-type-pill.type-remote    { background: rgba(34, 211, 238, 0.12); color: #22d3ee; border: 1px solid rgba(34, 211, 238, 0.22); }
+.job-type-pill.type-internship{ background: rgba(251, 191, 36, 0.1);  color: #fbbf24; border: 1px solid rgba(251, 191, 36, 0.22); }
+.job-type-pill.type-part_time { background: rgba(167, 139, 250, 0.12); color: #c4b5fd; border: 1px solid rgba(167, 139, 250, 0.22); }
+
+.detail-pill {
+  background: rgba(255, 255, 255, 0.05);
+  color: #c4c4cf;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+}
 
 .detail-logo {
   width: 64px;
   height: 64px;
   object-fit: contain;
   border-radius: 10px;
-  border: 1px solid #e2e8f0;
-  background: #ffffff;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  background: rgba(255, 255, 255, 0.05);
 }
 .detail-logo-fallback {
   width: 64px;
   height: 64px;
   border-radius: 10px;
-  background: linear-gradient(135deg, #e0e7ff 0%, #ede9fe 100%);
-  color: #4f46e5;
+  background: linear-gradient(135deg, rgba(99, 102, 241, 0.25) 0%, rgba(124, 58, 237, 0.25) 100%);
+  color: #a78bfa;
   font-weight: 800;
   font-size: 1.6rem;
   display: flex;
   align-items: center;
   justify-content: center;
   flex-shrink: 0;
+  border: 1px solid rgba(124, 58, 237, 0.25);
 }
 
 /* ── Metrics Grid ─────────────────────── */
@@ -559,8 +567,8 @@ const deadlineFormatted = computed(() => {
   gap: 1rem;
 }
 .metric-cell {
-  background: #f8fafc;
-  border: 1px solid #f1f5f9;
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(255, 255, 255, 0.06);
   border-radius: 8px;
   padding: 0.75rem 0.9rem;
 }
@@ -569,7 +577,7 @@ const deadlineFormatted = computed(() => {
   font-weight: 700;
   text-transform: uppercase;
   letter-spacing: 0.06em;
-  color: #64748b;
+  color: #8b8b9e;
   margin-bottom: 0.2rem;
 }
 .metric-val {
@@ -579,19 +587,20 @@ const deadlineFormatted = computed(() => {
 
 /* ── Content Cards ────────────────────── */
 .content-card {
-  border: 1px solid #e2e8f0;
-  border-radius: 12px;
-  background: #ffffff;
+  border: 1px solid rgba(255, 255, 255, 0.07);
+  border-radius: 14px;
+  background: rgba(255, 255, 255, 0.03);
+  backdrop-filter: blur(10px);
 }
 .content-heading {
   font-size: 1.05rem;
   font-weight: 700;
-  color: #0f172a;
+  color: #f4f4f8;
 }
 .prose-content {
   white-space: pre-line;
   line-height: 1.7;
-  color: #334155;
+  color: #c4c4cf;
   font-size: 0.95rem;
 }
 
@@ -599,10 +608,11 @@ const deadlineFormatted = computed(() => {
 .apply-widget-card {
   position: sticky;
   top: 80px;
-  border: 1px solid #c7d2fe;
+  border: 1px solid rgba(124, 58, 237, 0.3);
   border-radius: 14px;
-  background: #ffffff;
-  box-shadow: 0 10px 25px -5px rgba(79, 70, 229, 0.08);
+  background: rgba(255, 255, 255, 0.03);
+  box-shadow: 0 10px 30px rgba(124, 58, 237, 0.1);
+  backdrop-filter: blur(10px);
 }
 
 .company-sidebar-logo {
@@ -610,19 +620,21 @@ const deadlineFormatted = computed(() => {
   height: 56px;
   object-fit: contain;
   border-radius: 8px;
-  border: 1px solid #e2e8f0;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  background: rgba(255, 255, 255, 0.05);
 }
 .company-sidebar-fallback {
   width: 56px;
   height: 56px;
   border-radius: 8px;
-  background: linear-gradient(135deg, #e0e7ff 0%, #ede9fe 100%);
-  color: #4f46e5;
+  background: linear-gradient(135deg, rgba(99, 102, 241, 0.25) 0%, rgba(124, 58, 237, 0.25) 100%);
+  color: #a78bfa;
   font-weight: 800;
   font-size: 1.5rem;
   display: flex;
   align-items: center;
   justify-content: center;
+  border: 1px solid rgba(124, 58, 237, 0.25);
 }
 
 .related-job-item:last-child {

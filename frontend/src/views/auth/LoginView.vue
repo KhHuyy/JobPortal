@@ -142,13 +142,23 @@ async function handleLogin() {
 /* ── Left Panel ───────────────────────────────────────── */
 .auth-left {
   width: 45%;
-  background: linear-gradient(135deg, #0f172a 0%, #1e1b4b 60%, #312e81 100%);
+  background: linear-gradient(150deg, #09090f 0%, #0d0d1a 40%, #150d2e 80%, #1a0a3a 100%);
   color: #f1f5f9;
   display: flex;
   flex-direction: column;
   padding: 2.5rem 3rem;
   position: relative;
   overflow: hidden;
+}
+
+.auth-left::before {
+  content: '';
+  position: absolute;
+  top: -120px; left: -80px;
+  width: 420px; height: 420px;
+  background: radial-gradient(circle, rgba(124,58,237,0.22) 0%, transparent 65%);
+  border-radius: 50%;
+  pointer-events: none;
 }
 
 .auth-brand {
@@ -159,8 +169,10 @@ async function handleLogin() {
   letter-spacing: -0.01em;
   display: inline-flex;
   align-items: center;
+  position: relative;
+  z-index: 1;
 }
-.auth-brand:hover { color: #94a3b8; }
+.auth-brand:hover { color: #a78bfa; }
 
 .auth-left-body {
   flex: 1;
@@ -168,19 +180,24 @@ async function handleLogin() {
   flex-direction: column;
   justify-content: center;
   padding: 2rem 0;
+  position: relative;
+  z-index: 1;
 }
 
 .auth-headline {
   font-size: 1.9rem;
-  font-weight: 700;
-  line-height: 1.25;
-  color: #f8fafc;
-  letter-spacing: -0.025em;
+  font-weight: 800;
+  line-height: 1.2;
+  letter-spacing: -0.03em;
   margin-bottom: 0.75rem;
+  background: linear-gradient(135deg, #f4f4f8 0%, #c4b5fd 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
 }
 
 .auth-subline {
-  color: #94a3b8;
+  color: #8b8b9e;
   font-size: 0.95rem;
   margin-bottom: 2rem;
 }
@@ -198,28 +215,31 @@ async function handleLogin() {
   align-items: center;
   gap: 0.65rem;
   font-size: 0.925rem;
-  color: #cbd5e1;
+  color: #c4c4cf;
 }
 .auth-features .bi-check-circle-fill {
-  color: #818cf8;
+  color: #a78bfa;
   font-size: 0.95rem;
   flex-shrink: 0;
 }
 
 .auth-left-footer {
   font-size: 0.75rem;
-  color: #475569;
+  color: #55555f;
   margin: 0;
+  position: relative;
+  z-index: 1;
 }
 
 /* ── Right Panel ──────────────────────────────────────── */
 .auth-right {
   width: 55%;
-  background-color: #ffffff;
+  background-color: #0d0d18;
   display: flex;
   align-items: center;
   justify-content: center;
   padding: 3rem 2rem;
+  border-left: 1px solid rgba(255,255,255,0.05);
 }
 
 .auth-form-wrap {
@@ -229,32 +249,32 @@ async function handleLogin() {
 
 .auth-form-title {
   font-size: 1.5rem;
-  font-weight: 700;
-  color: #111827;
-  letter-spacing: -0.02em;
+  font-weight: 800;
+  color: #f4f4f8;
+  letter-spacing: -0.025em;
   margin-bottom: 0.4rem;
 }
 
 .auth-form-sub {
   font-size: 0.9rem;
-  color: #6b7280;
+  color: #8b8b9e;
   margin-bottom: 1.75rem;
 }
 
 .auth-link {
-  color: #4f46e5;
+  color: #a78bfa;
   font-weight: 600;
   text-decoration: none;
 }
-.auth-link:hover { text-decoration: underline; color: #4338ca; }
+.auth-link:hover { text-decoration: underline; color: #c4b5fd; }
 
 /* Error banner */
 .auth-error {
   display: flex;
   align-items: center;
-  background: #fef2f2;
-  border: 1px solid #fecaca;
-  color: #b91c1c;
+  background: rgba(251,113,133,0.1);
+  border: 1px solid rgba(251,113,133,0.25);
+  color: #fb7185;
   border-radius: 8px;
   padding: 0.65rem 0.875rem;
   font-size: 0.875rem;
@@ -264,7 +284,7 @@ async function handleLogin() {
   background: none;
   border: none;
   margin-left: auto;
-  color: #b91c1c;
+  color: #fb7185;
   font-size: 1.1rem;
   cursor: pointer;
   line-height: 1;
@@ -272,40 +292,35 @@ async function handleLogin() {
 }
 
 /* Fields */
-.field-group {
-  margin-bottom: 1.1rem;
-}
+.field-group { margin-bottom: 1.1rem; }
 .field-label {
   display: block;
   font-size: 0.85rem;
   font-weight: 600;
-  color: #374151;
+  color: #c4c4cf;
   margin-bottom: 0.4rem;
 }
 .field-input {
   width: 100%;
   padding: 10px 12px;
-  border: 1px solid #d1d5db;
+  border: 1px solid rgba(255,255,255,0.1);
   border-radius: 8px;
   font-size: 0.925rem;
-  color: #0f172a;
-  background: #ffffff;
+  color: #f4f4f8;
+  background: rgba(255,255,255,0.05);
   outline: none;
   transition: all 0.18s ease;
   box-sizing: border-box;
 }
 .field-input:focus {
-  border-color: #4f46e5;
-  box-shadow: 0 0 0 3px rgba(79, 70, 229, 0.15);
+  border-color: #7c3aed;
+  box-shadow: 0 0 0 3px rgba(124,58,237,0.18);
+  background: rgba(255,255,255,0.07);
 }
-.field-input::placeholder { color: #9ca3af; }
+.field-input::placeholder { color: #55555f; }
 
-.field-password {
-  position: relative;
-}
-.field-password .field-input {
-  padding-right: 2.75rem;
-}
+.field-password { position: relative; }
+.field-password .field-input { padding-right: 2.75rem; }
 .field-eye {
   position: absolute;
   right: 0.75rem;
@@ -313,38 +328,38 @@ async function handleLogin() {
   transform: translateY(-50%);
   background: none;
   border: none;
-  color: #9ca3af;
+  color: #55555f;
   cursor: pointer;
   padding: 0;
   font-size: 0.95rem;
   line-height: 1;
 }
-.field-eye:hover { color: #374151; }
+.field-eye:hover { color: #a78bfa; }
 
 /* Submit */
 .auth-submit {
   width: 100%;
   padding: 12px;
-  background: linear-gradient(135deg, #4f46e5 0%, #6366f1 100%);
+  background: linear-gradient(135deg, #6366f1 0%, #7c3aed 100%);
   color: #ffffff;
-  border: 1px solid #4f46e5;
+  border: 1px solid rgba(124,58,237,0.6);
   border-radius: 8px;
   font-size: 0.925rem;
   font-weight: 700;
   cursor: pointer;
   margin-top: 0.5rem;
-  box-shadow: 0 4px 14px rgba(79, 70, 229, 0.35);
+  box-shadow: 0 4px 18px rgba(124,58,237,0.45), inset 0 1px 0 rgba(255,255,255,0.1);
   transition: all 0.18s ease;
   display: flex;
   align-items: center;
   justify-content: center;
 }
 .auth-submit:hover:not(:disabled) {
-  background: linear-gradient(135deg, #4338ca 0%, #4f46e5 100%);
-  box-shadow: 0 6px 18px rgba(79, 70, 229, 0.5);
+  background: linear-gradient(135deg, #5b21b6 0%, #6366f1 100%);
+  box-shadow: 0 6px 24px rgba(124,58,237,0.6);
   transform: translateY(-1px);
 }
-.auth-submit:disabled { opacity: 0.6; cursor: not-allowed; }
+.auth-submit:disabled { opacity: 0.5; cursor: not-allowed; }
 
 /* ── Responsive ───────────────────────────────────────── */
 @media (max-width: 768px) {

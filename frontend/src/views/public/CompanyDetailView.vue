@@ -252,7 +252,7 @@ function formatSalary(j) {
 
               <div>
                 <div class="d-flex align-items-center gap-2 flex-wrap">
-                  <h1 class="h3 fw-bold mb-0 text-dark">{{ company.name }}</h1>
+                  <h1 class="h3 fw-bold mb-0 text-light">{{ company.name }}</h1>
                   <span v-if="company.is_verified" class="badge bg-success-subtle text-success border border-success-subtle small">
                     <i class="bi bi-patch-check-fill me-1"></i>Verified Employer
                   </span>
@@ -279,8 +279,8 @@ function formatSalary(j) {
           <!-- Left Column (68%): About + Open Jobs -->
           <main class="col-lg-8">
             <!-- About Section -->
-            <div class="card p-4 mb-4 border-0 shadow-sm rounded-4" v-if="company.description">
-              <h5 class="fw-bold mb-3 d-flex align-items-center gap-2 text-dark">
+            <div class="card p-4 mb-4 rounded-4" v-if="company.description">
+              <h5 class="fw-bold mb-3 d-flex align-items-center gap-2 text-light">
                 <i class="bi bi-info-circle text-primary"></i> About {{ company.name }}
               </h5>
               <div class="company-prose">{{ company.description }}</div>
@@ -288,28 +288,28 @@ function formatSalary(j) {
 
             <!-- Open Positions List -->
             <div class="d-flex justify-content-between align-items-center mb-3">
-              <h5 class="fw-bold mb-0 text-dark">Open Technical Roles</h5>
+              <h5 class="fw-bold mb-0 text-light">Open Technical Roles</h5>
               <span class="text-muted small">Updated in real-time</span>
             </div>
 
-            <div v-if="jobs.length === 0" class="card text-center p-5 border text-muted rounded-4">
+            <div v-if="jobs.length === 0" class="card text-center p-5 text-muted rounded-4">
               <i class="bi bi-inbox display-4 d-block mb-2 text-secondary"></i>
               <p class="mb-0">No active job openings right now. Check back soon!</p>
             </div>
 
             <div v-else class="d-flex flex-column gap-3">
-              <div v-for="job in jobs" :key="job.id" class="card company-job-card p-4 rounded-4 shadow-sm">
+              <div v-for="job in jobs" :key="job.id" class="card company-job-card p-4 rounded-4">
                 <div class="d-flex flex-column flex-md-row justify-content-between align-items-start align-items-md-center gap-2">
                   <div>
                     <h5 class="fw-bold mb-1">
-                      <router-link :to="{ name: 'JobDetail', params: { slug: job.slug } }" class="text-dark text-decoration-none hover-primary">
+                      <router-link :to="{ name: 'JobDetail', params: { slug: job.slug } }" class="text-light text-decoration-none hover-primary">
                         {{ job.title }}
                       </router-link>
                     </h5>
                     <div class="d-flex flex-wrap gap-2 small">
                       <span class="badge bg-primary-subtle text-primary border border-primary-subtle">{{ formatJobType(job.job_type) }}</span>
-                      <span class="badge bg-light text-dark border"><i class="bi bi-geo-alt"></i> {{ job.location }}</span>
-                      <span class="badge bg-light text-dark border" v-if="job.experience_level">{{ job.experience_level }}</span>
+                      <span class="badge detail-pill"><i class="bi bi-geo-alt"></i> {{ job.location }}</span>
+                      <span class="badge detail-pill" v-if="job.experience_level">{{ job.experience_level }}</span>
                     </div>
                   </div>
 
@@ -326,24 +326,24 @@ function formatSalary(j) {
 
           <!-- Right Sidebar (32%): Quick Metadata -->
           <aside class="col-lg-4">
-            <div class="card p-4 border-0 shadow-sm rounded-4">
+            <div class="card p-4 rounded-4">
               <h6 class="fw-bold text-uppercase text-muted small mb-3" style="letter-spacing:0.05em;">Company Profile</h6>
               <ul class="list-unstyled d-flex flex-column gap-3 mb-0 small">
                 <li v-if="company.address">
                   <div class="text-muted">Headquarters</div>
-                  <div class="fw-semibold text-dark mt-1">{{ company.address }}</div>
+                  <div class="fw-semibold text-light mt-1">{{ company.address }}</div>
                 </li>
                 <li v-if="company.city">
                   <div class="text-muted">Primary City</div>
-                  <div class="fw-semibold text-dark mt-1">{{ company.city }}</div>
+                  <div class="fw-semibold text-light mt-1">{{ company.city }}</div>
                 </li>
                 <li v-if="company.company_size">
                   <div class="text-muted">Company Size</div>
-                  <div class="fw-semibold text-dark mt-1">{{ company.company_size }}</div>
+                  <div class="fw-semibold text-light mt-1">{{ company.company_size }}</div>
                 </li>
                 <li v-if="company.tax_code">
                   <div class="text-muted">Tax Identification</div>
-                  <div class="fw-semibold text-dark mt-1">{{ company.tax_code }}</div>
+                  <div class="fw-semibold text-light mt-1">{{ company.tax_code }}</div>
                 </li>
                 <li v-if="company.website">
                   <div class="text-muted">Official Website</div>
@@ -366,13 +366,14 @@ function formatSalary(j) {
 <style scoped>
 .company-detail-page {
   min-height: 80vh;
+  background-color: #09090f;
 }
 
 .company-header-card {
-  background-color: #ffffff;
-  border: 1px solid #e2e8f0;
+  background-color: rgba(255, 255, 255, 0.03);
+  border: 1px solid rgba(255, 255, 255, 0.07);
   border-radius: 1rem;
-  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.04);
+  backdrop-filter: blur(10px);
 }
 
 .company-header-logo {
@@ -380,47 +381,55 @@ function formatSalary(j) {
   height: 68px;
   object-fit: contain;
   border-radius: 10px;
-  border: 1px solid #e2e8f0;
-  background: #ffffff;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  background: rgba(255, 255, 255, 0.05);
 }
 .company-header-fallback {
   width: 68px;
   height: 68px;
   border-radius: 10px;
-  background-color: #eff6ff;
-  color: #2563eb;
+  background: linear-gradient(135deg, rgba(99, 102, 241, 0.25) 0%, rgba(124, 58, 237, 0.25) 100%);
+  color: #a78bfa;
   font-weight: 700;
   font-size: 1.6rem;
   display: flex;
   align-items: center;
   justify-content: center;
+  border: 1px solid rgba(124, 58, 237, 0.25);
 }
 
 .company-prose {
   white-space: pre-line;
   line-height: 1.7;
-  color: #334155;
+  color: #c4c4cf;
   font-size: 0.95rem;
 }
 
 .company-job-card {
-  background-color: #ffffff;
-  border: 1px solid #e2e8f0;
-  border-left: 4px solid #4f46e5 !important;
+  background-color: rgba(255, 255, 255, 0.03);
+  border: 1px solid rgba(255, 255, 255, 0.07);
+  border-left: 4px solid #7c3aed !important;
   transition: all 0.2s ease;
 }
 .company-job-card:hover {
   transform: translateY(-2px);
-  box-shadow: 0 6px 16px rgba(79, 70, 229, 0.08) !important;
+  box-shadow: 0 10px 24px rgba(124, 58, 237, 0.12) !important;
+  border-color: rgba(124, 58, 237, 0.4);
+}
+
+.detail-pill {
+  background: rgba(255, 255, 255, 0.05);
+  color: #c4c4cf;
+  border: 1px solid rgba(255, 255, 255, 0.08);
 }
 
 .hover-primary:hover {
-  color: #4f46e5 !important;
+  color: #a78bfa !important;
 }
 
 .salary-highlight {
   font-weight: 700;
-  color: #059669;
+  color: #34d399;
   font-size: 0.95rem;
 }
 </style>

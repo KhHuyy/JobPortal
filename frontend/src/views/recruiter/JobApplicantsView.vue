@@ -367,13 +367,13 @@
           <div class="modal-content rounded-4 border-0 shadow">
             <div class="modal-header border-bottom pb-3">
               <div>
-                <h5 class="modal-title fw-bold text-dark mb-0">Cover Letter</h5>
+                <h5 class="modal-title fw-bold text-light mb-0">Cover Letter</h5>
                 <p class="text-muted small mb-0">Submitted by {{ selectedApp?.candidate?.name }} ({{ selectedApp?.candidate?.email }})</p>
               </div>
               <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
             </div>
             <div class="modal-body p-4">
-              <div class="p-4 rounded-3 border bg-light text-dark" style="white-space: pre-wrap; line-height: 1.6; font-size: 0.95rem;">
+              <div class="p-4 rounded-3 border bg-dark text-light" style="white-space: pre-wrap; line-height: 1.6; font-size: 0.95rem;">
                 {{ selectedApp?.cover_letter || 'No cover letter was submitted with this application.' }}
               </div>
             </div>
@@ -836,38 +836,39 @@ function avatarColor(name) {
   width: 64px;
   height: 64px;
   border-radius: 50%;
-  background: #f1f5f9;
+  background: rgba(255, 255, 255, 0.05);
   display: flex;
   align-items: center;
   justify-content: center;
 }
 
 .stage-select-box {
-  background: #ffffff;
-  border-color: #e2e8f0;
-  color: #475569;
+  background: var(--jc-surface-2);
+  border-color: var(--jc-border);
+  color: var(--jc-text-secondary);
   transition: all 0.15s ease;
 }
 
 .stage-select-box:hover {
-  border-color: #4f46e5;
-  color: #4f46e5;
+  border-color: #7c3aed;
+  color: #c4b5fd;
 }
 
 .stage-select-active {
-  background: #eff6ff !important;
-  border-color: #4f46e5 !important;
-  color: #4f46e5 !important;
+  background: rgba(124, 58, 237, 0.15) !important;
+  border-color: #7c3aed !important;
+  color: #c4b5fd !important;
 }
 
 .candidate-kanban-card {
-  background: #ffffff;
-  border: 1px solid #e2e8f0 !important;
+  background: var(--jc-surface);
+  border: 1px solid var(--jc-border) !important;
   transition: transform 0.15s ease, box-shadow 0.15s ease;
 }
 
 .candidate-kanban-card:hover {
   transform: translateY(-2px);
-  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.06) !important;
+  box-shadow: 0 10px 24px rgba(124, 58, 237, 0.12) !important;
+  border-color: rgba(124, 58, 237, 0.4) !important;
 }
 </style>

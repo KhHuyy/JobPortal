@@ -59,7 +59,7 @@ const filteredCompanies = computed(() => {
         </div>
         <div class="search-input-wrap" style="max-width:320px; width:100%;">
           <div class="input-group">
-            <span class="input-group-text bg-white border-end-0"><i class="bi bi-search text-muted"></i></span>
+            <span class="input-group-text filter-addon border-end-0"><i class="bi bi-search text-muted"></i></span>
             <input
               v-model="searchQuery"
               type="text"
@@ -152,7 +152,7 @@ const filteredCompanies = computed(() => {
 
 <style scoped>
 .companies-page {
-  background-color: #f1f5f9;
+  background-color: #09090f;
   min-height: 80vh;
 }
 
@@ -161,30 +161,38 @@ const filteredCompanies = computed(() => {
   font-weight: 700;
   letter-spacing: 0.08em;
   text-transform: uppercase;
-  color: #6366f1;
+  color: #7c3aed;
   margin-bottom: 0.35rem;
 }
 .companies-title-lg {
   font-size: clamp(1.5rem, 2.8vw, 2rem);
   font-weight: 800;
   letter-spacing: -0.03em;
-  color: #0f172a;
+  color: #f4f4f8;
 }
 .companies-subtitle {
-  color: #64748b;
+  color: #8b8b9e;
   font-size: 0.95rem;
 }
 
+.filter-addon {
+  background-color: var(--jc-surface-2);
+  border-color: var(--jc-border);
+  color: var(--jc-text-secondary);
+}
+
 .company-item-card {
-  background-color: #ffffff;
-  border: 1px solid #e2e8f0;
-  border-radius: 12px;
+  background-color: rgba(255, 255, 255, 0.03);
+  border: 1px solid rgba(255, 255, 255, 0.07);
+  border-radius: 14px;
   transition: all 0.2s ease;
+  backdrop-filter: blur(10px);
 }
 .company-item-card:hover {
-  border-color: #c7d2fe;
+  border-color: rgba(124, 58, 237, 0.4);
   transform: translateY(-2px);
-  box-shadow: 0 10px 24px -5px rgba(79, 70, 229, 0.08);
+  box-shadow: 0 10px 28px rgba(124, 58, 237, 0.12);
+  background: rgba(255, 255, 255, 0.045);
 }
 
 .company-logo-avatar {
@@ -192,38 +200,39 @@ const filteredCompanies = computed(() => {
   height: 52px;
   object-fit: contain;
   border-radius: 10px;
-  border: 1px solid #e2e8f0;
-  background: #ffffff;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  background: rgba(255, 255, 255, 0.05);
 }
 .company-logo-fallback {
   width: 52px;
   height: 52px;
   border-radius: 10px;
-  background: linear-gradient(135deg, #e0e7ff 0%, #ede9fe 100%);
-  color: #4f46e5;
+  background: linear-gradient(135deg, rgba(99, 102, 241, 0.25) 0%, rgba(124, 58, 237, 0.25) 100%);
+  color: #a78bfa;
   font-weight: 800;
   font-size: 1.3rem;
   display: flex;
   align-items: center;
   justify-content: center;
   flex-shrink: 0;
+  border: 1px solid rgba(124, 58, 237, 0.25);
 }
 
 .company-name-link {
-  color: #0f172a;
+  color: #f4f4f8;
   text-decoration: none;
   font-weight: 700;
 }
 .company-name-link:hover {
-  color: #4f46e5;
+  color: #a78bfa;
 }
 
 .company-role-pill {
   font-size: 0.78rem;
   font-weight: 600;
-  color: #4f46e5;
-  background: #eef2ff;
-  border: 1px solid #c7d2fe;
+  color: #a78bfa;
+  background: rgba(124, 58, 237, 0.12);
+  border: 1px solid rgba(124, 58, 237, 0.25);
   border-radius: 6px;
   padding: 0.25rem 0.65rem;
 }
@@ -231,10 +240,11 @@ const filteredCompanies = computed(() => {
 .company-view-link {
   font-size: 0.85rem;
   font-weight: 600;
-  color: #4f46e5;
+  color: #a78bfa;
   text-decoration: none;
 }
 .company-view-link:hover {
+  color: #c4b5fd;
   text-decoration: underline;
 }
 </style>

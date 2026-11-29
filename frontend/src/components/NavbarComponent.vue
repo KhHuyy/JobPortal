@@ -60,7 +60,7 @@ onUnmounted(() => {
 <template>
   <header class="sticky-top">
     <!-- Main Top Navbar -->
-    <nav class="navbar navbar-expand-lg navbar-light bg-white border-bottom">
+    <nav class="navbar navbar-expand-lg" style="background:rgba(9,9,15,0.88)!important;">
       <div class="container">
         <router-link to="/" class="navbar-brand d-flex align-items-center gap-2">
           <div class="brand-icon-box rounded-3 d-flex align-items-center justify-content-center">
@@ -69,20 +69,20 @@ onUnmounted(() => {
           <span class="brand-text">JobConnect</span>
         </router-link>
 
-        <button class="navbar-toggler border-0" data-bs-toggle="collapse" data-bs-target="#navbarNav">
-          <span class="navbar-toggler-icon"></span>
+        <button class="navbar-toggler border-0" data-bs-toggle="collapse" data-bs-target="#navbarNav" style="color:rgba(255,255,255,0.7);">
+          <span class="navbar-toggler-icon" style="filter:invert(1)"></span>
         </button>
 
         <div class="collapse navbar-collapse" id="navbarNav">
           <!-- Left nav -->
           <ul class="navbar-nav me-auto">
             <li class="nav-item">
-              <router-link to="/jobs" class="nav-link px-3" active-class="fw-bold text-primary">
+              <router-link to="/jobs" class="nav-link px-3" active-class="nav-link-active">
                 <i class="bi bi-search me-1"></i> Find Jobs
               </router-link>
             </li>
             <li class="nav-item">
-              <router-link to="/companies" class="nav-link px-3" active-class="fw-bold text-primary">
+              <router-link to="/companies" class="nav-link px-3" active-class="nav-link-active">
                 <i class="bi bi-building me-1"></i> Companies
               </router-link>
             </li>
@@ -93,7 +93,7 @@ onUnmounted(() => {
             <!-- Guest links -->
             <template v-if="!auth.isAuthenticated">
               <li class="nav-item">
-                <router-link to="/login" class="nav-link fw-semibold px-3">Sign In</router-link>
+                <router-link to="/login" class="nav-link fw-semibold px-3" style="color:rgba(255,255,255,0.75)!important;">Sign In</router-link>
               </li>
               <li class="nav-item">
                 <router-link to="/register" class="btn btn-primary btn-sm ms-2 rounded-2 px-3">
@@ -108,16 +108,17 @@ onUnmounted(() => {
                 <!-- User avatar / name button — toggles dropdown -->
                 <button
                   class="btn btn-link nav-link d-flex align-items-center gap-2 pe-1 text-decoration-none"
+                  style="color:rgba(255,255,255,0.85)!important;"
                   @click.stop="menuOpen = !menuOpen"
                 >
                   <div class="user-nav-avatar">
                     {{ (auth.user?.name || 'U')[0].toUpperCase() }}
                   </div>
-                  <span class="fw-semibold text-dark">{{ auth.user?.name || 'Account' }}</span>
+                  <span class="fw-semibold" style="color:rgba(255,255,255,0.9)">{{ auth.user?.name || 'Account' }}</span>
                   <span class="badge ms-1 text-capitalize rounded-pill px-2" :class="workspaceRoleBadgeClass">
                     {{ auth.role }}
                   </span>
-                  <i :class="menuOpen ? 'bi bi-chevron-up' : 'bi bi-chevron-down'" class="ms-1 small text-muted"></i>
+                  <i :class="menuOpen ? 'bi bi-chevron-up' : 'bi bi-chevron-down'" class="ms-1 small" style="color:rgba(255,255,255,0.4)"></i>
                 </button>
 
                 <!-- Always-visible Sign Out button -->
@@ -176,7 +177,7 @@ onUnmounted(() => {
     </nav>
 
     <!-- Role-Specific Workspace Sub-Navbar -->
-    <div v-if="auth.isAuthenticated" class="workspace-subnav bg-white border-bottom py-2">
+    <div v-if="auth.isAuthenticated" class="workspace-subnav border-bottom py-2">
       <div class="container d-flex align-items-center justify-content-between flex-wrap gap-2">
         <!-- Left: Workspace indicator -->
         <div class="d-flex align-items-center gap-2">
@@ -258,17 +259,17 @@ onUnmounted(() => {
 .brand-icon-box {
   width: 34px;
   height: 34px;
-  background: linear-gradient(135deg, #4f46e5 0%, #7c3aed 100%);
+  background: linear-gradient(135deg, #6366f1 0%, #7c3aed 100%);
   color: #ffffff;
   font-size: 1rem;
-  box-shadow: 0 2px 8px rgba(79, 70, 229, 0.3);
+  box-shadow: 0 2px 10px rgba(124,58,237,0.5);
 }
 
 .brand-text {
   font-weight: 800;
   font-size: 1.25rem;
   letter-spacing: -0.025em;
-  background: linear-gradient(135deg, #0f172a 0%, #312e81 100%);
+  background: linear-gradient(135deg, #e0e7ff 0%, #c4b5fd 100%);
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
 }
@@ -277,61 +278,75 @@ onUnmounted(() => {
   width: 30px;
   height: 30px;
   border-radius: 50%;
-  background: linear-gradient(135deg, #4f46e5 0%, #7c3aed 100%);
+  background: linear-gradient(135deg, #6366f1 0%, #7c3aed 100%);
   color: #ffffff;
   font-weight: 700;
   font-size: 0.85rem;
   display: flex;
   align-items: center;
   justify-content: center;
+  box-shadow: 0 0 0 2px rgba(124,58,237,0.3);
+}
+
+.nav-link-active {
+  color: #a78bfa !important;
+  font-weight: 600;
 }
 
 .workspace-subnav {
-  background-color: #ffffff;
-  box-shadow: 0 1px 2px 0 rgba(15, 23, 42, 0.04);
+  background-color: rgba(9,9,15,0.9) !important;
+  backdrop-filter: blur(16px);
+  border-bottom: 1px solid rgba(255,255,255,0.06) !important;
+  box-shadow: none;
 }
 
 .subnav-link {
   font-size: 0.875rem;
   font-weight: 500;
-  color: #475569;
+  color: rgba(255,255,255,0.5) !important;
   padding: 0.35rem 0.75rem;
   border-radius: 8px;
   transition: all 0.15s ease;
 }
 
 .subnav-link:hover {
-  color: #4f46e5;
-  background-color: #f1f5f9;
+  color: rgba(255,255,255,0.9) !important;
+  background-color: rgba(255,255,255,0.06);
 }
 
 .subnav-link.active {
-  color: #4f46e5 !important;
-  background-color: #eef2ff !important;
+  color: #a78bfa !important;
+  background-color: rgba(124,58,237,0.12) !important;
   font-weight: 600;
 }
 
 .subnav-pill {
   font-size: 0.8rem;
   font-weight: 500;
-  color: #64748b;
-  background-color: #f8fafc;
-  border: 1px solid #e2e8f0;
+  color: rgba(255,255,255,0.5);
+  background-color: rgba(255,255,255,0.05);
+  border: 1px solid rgba(255,255,255,0.08);
   padding: 0.25rem 0.65rem;
   border-radius: 9999px;
   transition: all 0.15s ease;
 }
 
 .subnav-pill:hover {
-  background-color: #f1f5f9;
-  color: #1e293b;
-  border-color: #cbd5e1;
+  background-color: rgba(255,255,255,0.08);
+  color: rgba(255,255,255,0.8);
+  border-color: rgba(255,255,255,0.14);
 }
 
 .subnav-pill.active {
-  background-color: #4f46e5 !important;
+  background: linear-gradient(135deg, #6366f1 0%, #7c3aed 100%) !important;
   color: #ffffff !important;
-  border-color: #4f46e5 !important;
+  border-color: #7c3aed !important;
   font-weight: 600;
+  box-shadow: 0 2px 8px rgba(124,58,237,0.4);
 }
+
+/* Badge role overrides for dark nav */
+.badge.bg-danger-subtle { background-color: rgba(251,113,133,0.15) !important; color: #fb7185 !important; border: 1px solid rgba(251,113,133,0.25) !important; }
+.badge.bg-primary-subtle { background-color: rgba(124,58,237,0.15) !important; color: #a78bfa !important; border: 1px solid rgba(124,58,237,0.3) !important; }
+.badge.bg-success-subtle { background-color: rgba(52,211,153,0.12) !important; color: #34d399 !important; border: 1px solid rgba(52,211,153,0.25) !important; }
 </style>

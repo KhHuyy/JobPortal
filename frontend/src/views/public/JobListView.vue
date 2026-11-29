@@ -294,7 +294,7 @@ watch(() => route.query, (newQuery) => {
         <aside class="col-lg-3">
           <div class="card filter-sidebar-card p-3 shadow-none">
             <div class="d-flex align-items-center justify-content-between mb-3 pb-2 border-bottom">
-              <span class="fw-bold fs-6 text-dark d-flex align-items-center gap-2">
+              <span class="fw-bold fs-6 text-light d-flex align-items-center gap-2">
                 <i class="bi bi-sliders2 text-primary"></i> Filter Openings
               </span>
               <button v-if="hasActiveFilters" class="btn btn-sm btn-link text-muted p-0 text-decoration-none small" @click="clearFilters">
@@ -306,7 +306,7 @@ watch(() => route.query, (newQuery) => {
             <div class="filter-group mb-3">
               <label class="filter-label">Keyword</label>
               <div class="input-group input-group-sm">
-                <span class="input-group-text bg-white border-end-0"><i class="bi bi-search text-muted"></i></span>
+                <span class="input-group-text filter-addon border-end-0"><i class="bi bi-search text-muted"></i></span>
                 <input
                   v-model="filters.keyword"
                   type="text"
@@ -391,7 +391,7 @@ watch(() => route.query, (newQuery) => {
             <div class="filter-group mb-4">
               <label class="filter-label">Minimum Salary (USD)</label>
               <div class="input-group input-group-sm">
-                <span class="input-group-text bg-white">$</span>
+                <span class="input-group-text filter-addon">$</span>
                 <input
                   v-model="filters.salary_min"
                   type="number"
@@ -538,7 +538,7 @@ watch(() => route.query, (newQuery) => {
 
 <style scoped>
 .jobs-page {
-  background-color: #f1f5f9;
+  background-color: #09090f;
   min-height: 80vh;
 }
 
@@ -548,32 +548,32 @@ watch(() => route.query, (newQuery) => {
   font-weight: 700;
   letter-spacing: 0.08em;
   text-transform: uppercase;
-  color: #6366f1;
+  color: #7c3aed;
   margin-bottom: 0.35rem;
 }
 .jobs-title-lg {
   font-size: clamp(1.5rem, 2.8vw, 2rem);
   font-weight: 800;
   letter-spacing: -0.03em;
-  color: #0f172a;
+  color: #f4f4f8;
 }
 .jobs-subtitle {
-  color: #64748b;
+  color: #8b8b9e;
   font-size: 0.95rem;
 }
 .jobs-count-pill {
   font-size: 0.85rem;
   font-weight: 600;
-  color: #475569;
-  background: #ffffff;
-  border: 1px solid #e2e8f0;
+  color: #c4c4cf;
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(255, 255, 255, 0.08);
   padding: 0.4rem 0.9rem;
   border-radius: 9999px;
   white-space: nowrap;
 }
 .count-num {
   font-weight: 800;
-  color: #4f46e5;
+  color: #a78bfa;
 }
 
 .filter-chip {
@@ -581,9 +581,9 @@ watch(() => route.query, (newQuery) => {
   align-items: center;
   font-size: 0.775rem;
   font-weight: 600;
-  color: #4338ca;
-  background-color: #eef2ff;
-  border: 1px solid #c7d2fe;
+  color: #c4b5fd;
+  background-color: rgba(124, 58, 237, 0.12);
+  border: 1px solid rgba(124, 58, 237, 0.3);
   border-radius: 6px;
   padding: 0.25rem 0.65rem;
 }
@@ -591,11 +591,12 @@ watch(() => route.query, (newQuery) => {
 
 /* ── Filter Sidebar ───────────────────── */
 .filter-sidebar-card {
-  background-color: #ffffff;
-  border: 1px solid #e2e8f0;
-  border-radius: 12px;
+  background-color: rgba(255, 255, 255, 0.03);
+  border: 1px solid rgba(255, 255, 255, 0.07);
+  border-radius: 14px;
   position: sticky;
   top: 80px;
+  backdrop-filter: blur(10px);
 }
 .filter-label {
   display: block;
@@ -603,40 +604,47 @@ watch(() => route.query, (newQuery) => {
   font-weight: 700;
   text-transform: uppercase;
   letter-spacing: 0.05em;
-  color: #64748b;
+  color: #8b8b9e;
   margin-bottom: 0.35rem;
+}
+.filter-addon {
+  background-color: var(--jc-surface-2);
+  border-color: var(--jc-border);
+  color: var(--jc-text-secondary);
 }
 
 .type-check-label {
   cursor: pointer;
-  color: #334155;
+  color: #8b8b9e;
   transition: all 0.15s ease;
   border: 1px solid transparent;
 }
 .type-check-label:hover {
-  background-color: #f1f5f9;
+  background-color: rgba(255, 255, 255, 0.05);
+  color: #f4f4f8;
 }
 .type-check-label.active {
-  background-color: #eef2ff;
-  color: #4338ca;
+  background-color: rgba(124, 58, 237, 0.14);
+  color: #c4b5fd;
   font-weight: 700;
-  border-color: #c7d2fe;
+  border-color: rgba(124, 58, 237, 0.3);
 }
 
 /* ── Job Items ────────────────────────── */
 .job-item-card {
-  background: #ffffff;
-  border: 1px solid #e2e8f0;
-  border-radius: 12px;
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid rgba(255, 255, 255, 0.07);
+  border-radius: 14px;
   position: relative;
   overflow: hidden;
   transition: all 0.2s ease;
   display: flex;
 }
 .job-item-card:hover {
-  border-color: #c7d2fe;
-  box-shadow: 0 10px 24px -6px rgba(79, 70, 229, 0.08);
+  border-color: rgba(124, 58, 237, 0.4);
+  box-shadow: 0 10px 28px rgba(124, 58, 237, 0.12);
   transform: translateY(-2px);
+  background: rgba(255, 255, 255, 0.045);
 }
 
 /* Left accent bar */
@@ -648,10 +656,10 @@ watch(() => route.query, (newQuery) => {
   width: 3px;
   border-radius: 3px 0 0 3px;
 }
-.accent-full_time  { background: #4f46e5; }
-.accent-remote     { background: #0891b2; }
-.accent-internship { background: #d97706; }
-.accent-part_time  { background: #7c3aed; }
+.accent-full_time  { background: linear-gradient(180deg, #6366f1, #7c3aed); }
+.accent-remote     { background: linear-gradient(180deg, #22d3ee, #06b6d4); }
+.accent-internship { background: linear-gradient(180deg, #fbbf24, #f59e0b); }
+.accent-part_time  { background: linear-gradient(180deg, #a78bfa, #7c3aed); }
 
 .job-item-inner {
   flex: 1;
@@ -663,38 +671,39 @@ watch(() => route.query, (newQuery) => {
   height: 48px;
   object-fit: contain;
   border-radius: 8px;
-  border: 1px solid #e2e8f0;
-  background: #ffffff;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  background: rgba(255, 255, 255, 0.05);
   flex-shrink: 0;
 }
 .company-item-fallback {
   width: 48px;
   height: 48px;
   border-radius: 8px;
-  background: linear-gradient(135deg, #e0e7ff 0%, #ede9fe 100%);
-  color: #4f46e5;
+  background: linear-gradient(135deg, rgba(99, 102, 241, 0.25) 0%, rgba(124, 58, 237, 0.25) 100%);
+  color: #a78bfa;
   font-weight: 800;
   font-size: 1.25rem;
   display: flex;
   align-items: center;
   justify-content: center;
   flex-shrink: 0;
+  border: 1px solid rgba(124, 58, 237, 0.25);
 }
 
 .job-item-title {
   font-size: 1.05rem;
   font-weight: 700;
-  color: #0f172a;
+  color: #f4f4f8;
 }
 .job-item-title:hover {
-  color: #4f46e5;
+  color: #a78bfa;
 }
 
 .company-link {
-  color: #64748b;
+  color: #8b8b9e;
   font-weight: 600;
 }
-.company-link:hover { color: #4f46e5; }
+.company-link:hover { color: #a78bfa; }
 
 .job-type-pill-sm {
   font-size: 0.72rem;
@@ -703,16 +712,16 @@ watch(() => route.query, (newQuery) => {
   border-radius: 6px;
   white-space: nowrap;
 }
-.job-type-pill-sm.type-full_time { background: #eef2ff; color: #4338ca; border: 1px solid #c7d2fe; }
-.job-type-pill-sm.type-remote    { background: #ecfeff; color: #0e7490; border: 1px solid #a5f3fc; }
-.job-type-pill-sm.type-internship{ background: #fffbeb; color: #b45309; border: 1px solid #fde68a; }
-.job-type-pill-sm.type-part_time { background: #faf5ff; color: #7e22ce; border: 1px solid #e9d5ff; }
+.job-type-pill-sm.type-full_time { background: rgba(99, 102, 241, 0.15); color: #a5b4fc; border: 1px solid rgba(99, 102, 241, 0.25); }
+.job-type-pill-sm.type-remote    { background: rgba(34, 211, 238, 0.12); color: #22d3ee; border: 1px solid rgba(34, 211, 238, 0.22); }
+.job-type-pill-sm.type-internship{ background: rgba(251, 191, 36, 0.1);  color: #fbbf24; border: 1px solid rgba(251, 191, 36, 0.22); }
+.job-type-pill-sm.type-part_time { background: rgba(167, 139, 250, 0.12); color: #c4b5fd; border: 1px solid rgba(167, 139, 250, 0.22); }
 
 .skill-pill-sm {
   font-size: 0.725rem;
-  color: #475569;
-  background-color: #f1f5f9;
-  border: 1px solid #e2e8f0;
+  color: #8b8b9e;
+  background-color: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.08);
   border-radius: 5px;
   padding: 0.18rem 0.5rem;
 }
@@ -721,12 +730,12 @@ watch(() => route.query, (newQuery) => {
   font-size: 0.68rem;
   text-transform: uppercase;
   letter-spacing: 0.06em;
-  color: #94a3b8;
+  color: #55555f;
   font-weight: 600;
 }
 .salary-amount {
   font-weight: 800;
-  color: #059669;
+  color: #34d399;
   font-size: 0.95rem;
 }
 
@@ -736,31 +745,32 @@ watch(() => route.query, (newQuery) => {
   gap: 0.3rem;
   font-size: 0.82rem;
   font-weight: 600;
-  color: #4f46e5;
-  background: #eef2ff;
-  border: 1px solid #c7d2fe;
+  color: #a78bfa;
+  background: rgba(124, 58, 237, 0.1);
+  border: 1px solid rgba(124, 58, 237, 0.25);
   border-radius: 6px;
   padding: 0.35rem 0.85rem;
   text-decoration: none;
   transition: all 0.18s ease;
 }
 .job-view-btn:hover {
-  background: #4f46e5;
+  background: linear-gradient(135deg, #6366f1, #7c3aed);
   color: #ffffff;
-  border-color: #4f46e5;
+  border-color: #7c3aed;
+  box-shadow: 0 4px 12px rgba(124, 58, 237, 0.4);
 }
 
 /* ── Empty State ──────────────────────── */
 .empty-state-card {
-  background: #ffffff;
-  border: 1px solid #e2e8f0;
-  border-radius: 12px;
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid rgba(255, 255, 255, 0.07);
+  border-radius: 14px;
 }
 .empty-icon-wrap {
   width: 60px;
   height: 60px;
   border-radius: 50%;
-  background-color: #f1f5f9;
+  background-color: rgba(255, 255, 255, 0.05);
   display: flex;
   align-items: center;
   justify-content: center;
