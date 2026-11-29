@@ -142,4 +142,28 @@ class AuthTest extends TestCase
     {
         $this->getJson('/api/auth/me')->assertStatus(401);
     }
+
+    public function test_user_can_delete_own_account(): void
+    {
+        $user = User::factory()->create(['role' => 'candidate', 'status' => 'active']);
+
+        $response = $this->actingAs($user, 'sanctum')
+            ->deleteJson('/api/auth/account');
+
+        $response->assertStatus(200)
+            ->assertJsonPath('success', true);
+
+        $this->assertDatabaseMissing('users', ['id' => $user->id]);
+    }
+
+    public function test_admin_cannot_delete_own_account_via_auth_route(): void
+    {
+        $admin = User::factory()->create(['role' => 'admin', 'status' => 'active']);
+
+        $response = $this->actingAs($admin, 'sanctum')
+            ->deleteJson('/api/auth/account');
+
+        $response->assertStatus(403);
+        $this->assertDatabaseHas('users', ['id' => $admin->id]);
+    }
 }

@@ -163,6 +163,32 @@ class AdminManagementTest extends TestCase
         $response->assertStatus(403);
     }
 
+    public function test_admin_can_delete_user(): void
+    {
+        $admin     = $this->admin();
+        $candidate = User::factory()->create(['role' => 'candidate']);
+
+        $response = $this->actingAs($admin, 'sanctum')
+            ->deleteJson("/api/admin/users/{$candidate->id}");
+
+        $response->assertStatus(200)
+            ->assertJsonPath('success', true);
+
+        $this->assertDatabaseMissing('users', ['id' => $candidate->id]);
+    }
+
+    public function test_admin_cannot_delete_another_admin(): void
+    {
+        $admin      = $this->admin();
+        $otherAdmin = User::factory()->create(['role' => 'admin']);
+
+        $response = $this->actingAs($admin, 'sanctum')
+            ->deleteJson("/api/admin/users/{$otherAdmin->id}");
+
+        $response->assertStatus(403);
+        $this->assertDatabaseHas('users', ['id' => $otherAdmin->id]);
+    }
+
     // ------------------------------------------------------------------ categories
 
     public function test_admin_can_create_category(): void

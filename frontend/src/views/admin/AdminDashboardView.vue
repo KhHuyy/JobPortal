@@ -276,15 +276,24 @@
                     </span>
                   </td>
                   <td class="px-4">
-                    <button
-                      v-if="u.role !== 'admin'"
-                      :class="u.status === 'banned' ? 'btn-outline-success' : 'btn-outline-danger'"
-                      class="btn btn-sm"
-                      @click="toggleBan(u)"
-                    >
-                      <i :class="u.status === 'banned' ? 'bi bi-unlock' : 'bi bi-lock'"></i>
-                      {{ u.status === 'banned' ? 'Unban' : 'Ban' }}
-                    </button>
+                    <div v-if="u.role !== 'admin'" class="d-flex align-items-center gap-1">
+                      <button
+                        :class="u.status === 'banned' ? 'btn-outline-success' : 'btn-outline-danger'"
+                        class="btn btn-sm"
+                        @click="toggleBan(u)"
+                      >
+                        <i :class="u.status === 'banned' ? 'bi bi-unlock' : 'bi bi-lock'"></i>
+                        {{ u.status === 'banned' ? 'Unban' : 'Ban' }}
+                      </button>
+                      <button
+                        class="btn btn-sm btn-outline-danger"
+                        @click="deleteUser(u)"
+                        title="Delete User Permanently"
+                      >
+                        <i class="bi bi-trash"></i>
+                        Delete
+                      </button>
+                    </div>
                     <span v-else class="text-muted small">—</span>
                   </td>
                 </tr>
@@ -655,6 +664,16 @@ async function toggleBan(user) {
     user.status = res.data.data?.status || (user.status === 'banned' ? 'active' : 'banned')
   } catch {
     alert('Failed to update user status.')
+  }
+}
+
+async function deleteUser(user) {
+  if (!confirm(`Are you sure you want to permanently delete user "${user.name}" (${user.email})? This action cannot be undone.`)) return
+  try {
+    await api.delete(`/admin/users/${user.id}`)
+    users.value = users.value.filter(u => u.id !== user.id)
+  } catch (err) {
+    alert(err.response?.data?.message || 'Failed to delete user.')
   }
 }
 

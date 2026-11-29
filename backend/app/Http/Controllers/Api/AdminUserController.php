@@ -81,5 +81,23 @@ class AdminUserController extends Controller
             'status' => $user->status,
         ]);
     }
+
+    /**
+     * DELETE /api/admin/users/{id}
+     * Permanently delete a user account and associated resources.
+     */
+    public function destroy(int $id): JsonResponse
+    {
+        $user = User::findOrFail($id);
+
+        if ($user->role === 'admin') {
+            return $this->error('Admin accounts cannot be deleted.', null, 403);
+        }
+
+        $user->tokens()->delete();
+        $user->delete();
+
+        return $this->success('User account deleted successfully.');
+    }
 }
 

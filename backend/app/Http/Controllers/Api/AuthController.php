@@ -122,6 +122,24 @@ class AuthController extends Controller
     }
 
     /**
+     * DELETE /api/auth/account
+     * Permanently delete the authenticated user's own account.
+     */
+    public function deleteAccount(Request $request): JsonResponse
+    {
+        $user = $request->user();
+
+        if ($user->role === 'admin') {
+            return $this->error('Admin accounts cannot be deleted.', null, 403);
+        }
+
+        $user->tokens()->delete();
+        $user->delete();
+
+        return $this->success('Account deleted successfully.');
+    }
+
+    /**
      * Format a user object for API responses (hide sensitive fields).
      */
     private function formatUser(User $user): array

@@ -225,7 +225,7 @@ onUnmounted(() => {
           <!-- Admin Links & Quick Jump Pills -->
           <template v-if="auth.isAdmin">
             <li class="nav-item">
-              <router-link to="/admin/dashboard" class="nav-link subnav-link" :class="{ active: route.name === 'AdminDashboard' && !route.query.tab }">
+              <router-link to="/admin/dashboard" class="nav-link subnav-link" active-class="" exact-active-class="" :class="{ active: route.name === 'AdminDashboard' && !route.query.tab }">
                 <i class="bi bi-shield-lock me-1"></i>Admin Control Center
               </router-link>
             </li>

@@ -55,9 +55,10 @@ Route::get('master-data', [MasterDataController::class, 'index']);
 
 Route::middleware('auth:sanctum')->group(function () {
 
-    // Auth: logout and get current user
-    Route::post('auth/logout', [AuthController::class, 'logout']);
-    Route::get('auth/me',      [AuthController::class, 'me']);
+    // Auth: logout, me, delete account
+    Route::post('auth/logout',    [AuthController::class, 'logout']);
+    Route::get('auth/me',         [AuthController::class, 'me']);
+    Route::delete('auth/account', [AuthController::class, 'deleteAccount']);
 
     // --------------------------------------------------------
     // CANDIDATE ROUTES — role: candidate
@@ -110,9 +111,10 @@ Route::middleware('auth:sanctum')->group(function () {
         Route::get('jobs',                   [AdminJobController::class, 'index']);
         Route::patch('jobs/{id}/status',     [AdminJobController::class, 'updateStatus']);
 
-        // User management: list all users, ban/unban
+        // User management: list all users, ban/unban, delete
         Route::get('users',                  [AdminUserController::class, 'index']);
         Route::patch('users/{id}/toggle-ban', [AdminUserController::class, 'toggleBan']);
+        Route::delete('users/{id}',          [AdminUserController::class, 'destroy']);
 
         // Category CRUD
         Route::get('categories',          [AdminCategoryController::class, 'index']);

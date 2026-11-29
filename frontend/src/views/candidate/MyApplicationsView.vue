@@ -314,11 +314,7 @@ function countByStatus(st) {
 onMounted(async () => {
   try {
     const res = await api.get('/candidate/applications')
-    if (res.data.data && res.data.data.length > 0) {
-      applications.value = res.data.data
-    } else {
-      applications.value = [...FALLBACK_CANDIDATE_APPS]
-    }
+    applications.value = res.data.data || []
   } catch {
     applications.value = [...FALLBACK_CANDIDATE_APPS]
   } finally {

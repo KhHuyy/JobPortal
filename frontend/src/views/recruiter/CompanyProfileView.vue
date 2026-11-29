@@ -103,6 +103,28 @@
             </form>
           </div>
         </div>
+
+        <!-- Danger Zone: Delete Account -->
+        <div class="card border-danger-subtle bg-danger-subtle bg-opacity-10 shadow-sm rounded-4 mt-4">
+          <div class="card-body p-4">
+            <h6 class="fw-bold text-danger mb-2">
+              <i class="bi bi-exclamation-triangle-fill me-2"></i>Danger Zone
+            </h6>
+            <p class="text-muted small mb-3">
+              Once you delete your account, your company profile, active job postings, and applicant data will be permanently deleted. This action cannot be reversed.
+            </p>
+            <button
+              type="button"
+              class="btn btn-outline-danger btn-sm fw-semibold"
+              @click="confirmDeleteAccount"
+              :disabled="deletingAccount"
+            >
+              <span v-if="deletingAccount" class="spinner-border spinner-border-sm me-1"></span>
+              <i v-else class="bi bi-trash3 me-1"></i>
+              {{ deletingAccount ? 'Deleting...' : 'Delete Recruiter Account' }}
+            </button>
+          </div>
+        </div>
       </div>
 
       <!-- Sidebar -->
@@ -141,10 +163,15 @@
 
 <script setup>
 import { ref, onMounted } from 'vue'
+import { useRouter } from 'vue-router'
 import api from '@/services/api'
+import { useAuthStore } from '@/stores/authStore'
 
+const router = useRouter()
+const authStore = useAuthStore()
 const loading = ref(true)
 const saving = ref(false)
+const deletingAccount = ref(false)
 const company = ref(null)
 const successMsg = ref('')
 const errorMsg = ref('')
@@ -218,6 +245,30 @@ async function saveCompany() {
     errorMsg.value = errors ? Object.values(errors).flat().join(' ') : (err.response?.data?.message || 'Failed to save.')
   } finally {
     saving.value = false
+  }
+}
+
+async function confirmDeleteAccount() {
+  const confirmed = confirm(
+    'Are you sure you want to permanently delete your recruiter account?\nAll company profile information, job postings, and applicant history will be lost forever.'
+  )
+  if (!confirmed) return
+
+  const doubleConfirm = prompt('To confirm permanent deletion, please type "DELETE":')
+  if (doubleConfirm !== 'DELETE') {
+    alert('Account deletion cancelled.')
+    return
+  }
+
+  deletingAccount.value = true
+  try {
+    await api.delete('/auth/account')
+    await authStore.logout()
+    router.push('/')
+  } catch (err) {
+    alert(err.response?.data?.message || 'Failed to delete account. Please try again.')
+  } finally {
+    deletingAccount.value = false
   }
 }
 </script>

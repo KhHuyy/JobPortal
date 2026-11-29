@@ -147,8 +147,7 @@ async function fetchSaved() {
   loading.value = true
   try {
     const res = await api.get('/candidate/saved-jobs')
-    const list = res.data.data || []
-    savedJobs.value = list.length ? list : FALLBACK_SAVED_JOBS
+    savedJobs.value = res.data.data || []
   } catch {
     savedJobs.value = FALLBACK_SAVED_JOBS
   } finally {
