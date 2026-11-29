@@ -36,18 +36,14 @@ api.interceptors.response.use(
       const status = error.response.status
 
       if (status === 401) {
-        const token = localStorage.getItem('token')
-        // Only force logout if real token expired and not using offline/demo session
-        if (token && !token.startsWith('local-token-') && !token.startsWith('demo-jwt-token-')) {
-          try {
-            const auth = useAuthStore()
-            auth.clearAuth()
-          } catch {
-            localStorage.removeItem('token')
-            localStorage.removeItem('user')
-          }
-          router.push({ name: 'Login' })
+        try {
+          const auth = useAuthStore()
+          auth.clearAuth()
+        } catch {
+          localStorage.removeItem('token')
+          localStorage.removeItem('user')
         }
+        router.push({ name: 'Login' })
       }
 
       if (status === 403) {

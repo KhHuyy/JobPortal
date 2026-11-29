@@ -199,16 +199,21 @@ async function handleRegister() {
       router.push({ name: 'CandidateProfile' })
     }
   } catch (err) {
-    const errors = err.response?.data?.errors
-    if (errors) {
-      errorMsg.value = Object.values(errors).flat().join(' ')
-    } else if (err.response?.data?.message) {
-      errorMsg.value = err.response.data.message
-    } else if (!err.response || err.code === 'ERR_NETWORK') {
+    if (err.isFriendly) {
       isNetworkError.value = true
-      errorMsg.value = 'Không thể kết nối đến máy chủ Backend (Port 8000). Vui lòng kiểm tra backend hoặc thử chế độ Demo dưới đây.'
+      errorMsg.value = err.message
     } else {
-      errorMsg.value = 'Đăng ký thất bại. Vui lòng thử lại.'
+      const errors = err.response?.data?.errors
+      if (errors) {
+        errorMsg.value = Object.values(errors).flat().join(' ')
+      } else if (err.response?.data?.message) {
+        errorMsg.value = err.response.data.message
+      } else if (!err.response || err.code === 'ERR_NETWORK') {
+        isNetworkError.value = true
+        errorMsg.value = 'Server is starting up, please wait a moment and try again.'
+      } else {
+        errorMsg.value = 'Registration failed. Please try again.'
+      }
     }
   } finally {
     loading.value = false
