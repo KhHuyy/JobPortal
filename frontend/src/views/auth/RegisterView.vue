@@ -107,7 +107,7 @@
               v-model="form.name"
               type="text"
               class="field-input"
-              placeholder="e.g. Huỳnh Khánh Huy"
+              placeholder="your full name"
               required
               autocomplete="name"
             />
@@ -120,7 +120,7 @@
               v-model="form.email"
               type="email"
               class="field-input"
-              placeholder="you@company.com"
+              placeholder="your email address"
               required
               autocomplete="email"
             />

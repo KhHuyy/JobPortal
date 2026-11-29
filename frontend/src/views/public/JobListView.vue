@@ -339,41 +339,60 @@ watch(() => route.query, (newQuery) => {
             <!-- Job Type -->
             <div class="filter-group mb-3">
               <label class="filter-label">Employment Type</label>
-              <div class="d-flex flex-column gap-1">
+              <div class="d-flex flex-column gap-1.5">
                 <label
-                  class="type-check-label d-flex align-items-center justify-content-between px-2 py-1.5 rounded"
+                  class="type-check-label d-flex align-items-center justify-content-between px-2.5 py-1.5 rounded-2"
                   :class="{ active: filters.job_type === '' }"
                 >
                   <span class="small">All Types</span>
-                  <input type="radio" value="" v-model="filters.job_type" @change="applyFilters" class="form-check-input m-0" />
+                  <span class="type-radio-custom">
+                    <span v-if="filters.job_type === ''" class="type-radio-dot"></span>
+                  </span>
+                  <input type="radio" value="" v-model="filters.job_type" @change="applyFilters" class="visually-hidden" />
                 </label>
+
                 <label
-                  class="type-check-label d-flex align-items-center justify-content-between px-2 py-1.5 rounded"
+                  class="type-check-label d-flex align-items-center justify-content-between px-2.5 py-1.5 rounded-2"
                   :class="{ active: filters.job_type === 'full_time' }"
                 >
                   <span class="small">Full Time</span>
-                  <input type="radio" value="full_time" v-model="filters.job_type" @change="applyFilters" class="form-check-input m-0" />
+                  <span class="type-radio-custom">
+                    <span v-if="filters.job_type === 'full_time'" class="type-radio-dot"></span>
+                  </span>
+                  <input type="radio" value="full_time" v-model="filters.job_type" @change="applyFilters" class="visually-hidden" />
                 </label>
+
                 <label
-                  class="type-check-label d-flex align-items-center justify-content-between px-2 py-1.5 rounded"
+                  class="type-check-label d-flex align-items-center justify-content-between px-2.5 py-1.5 rounded-2"
                   :class="{ active: filters.job_type === 'remote' }"
                 >
                   <span class="small">Remote</span>
-                  <input type="radio" value="remote" v-model="filters.job_type" @change="applyFilters" class="form-check-input m-0" />
+                  <span class="type-radio-custom">
+                    <span v-if="filters.job_type === 'remote'" class="type-radio-dot"></span>
+                  </span>
+                  <input type="radio" value="remote" v-model="filters.job_type" @change="applyFilters" class="visually-hidden" />
                 </label>
+
                 <label
-                  class="type-check-label d-flex align-items-center justify-content-between px-2 py-1.5 rounded"
+                  class="type-check-label d-flex align-items-center justify-content-between px-2.5 py-1.5 rounded-2"
                   :class="{ active: filters.job_type === 'part_time' }"
                 >
                   <span class="small">Part Time</span>
-                  <input type="radio" value="part_time" v-model="filters.job_type" @change="applyFilters" class="form-check-input m-0" />
+                  <span class="type-radio-custom">
+                    <span v-if="filters.job_type === 'part_time'" class="type-radio-dot"></span>
+                  </span>
+                  <input type="radio" value="part_time" v-model="filters.job_type" @change="applyFilters" class="visually-hidden" />
                 </label>
+
                 <label
-                  class="type-check-label d-flex align-items-center justify-content-between px-2 py-1.5 rounded"
+                  class="type-check-label d-flex align-items-center justify-content-between px-2.5 py-1.5 rounded-2"
                   :class="{ active: filters.job_type === 'internship' }"
                 >
                   <span class="small">Internship</span>
-                  <input type="radio" value="internship" v-model="filters.job_type" @change="applyFilters" class="form-check-input m-0" />
+                  <span class="type-radio-custom">
+                    <span v-if="filters.job_type === 'internship'" class="type-radio-dot"></span>
+                  </span>
+                  <input type="radio" value="internship" v-model="filters.job_type" @change="applyFilters" class="visually-hidden" />
                 </label>
               </div>
             </div>
@@ -618,13 +637,16 @@ watch(() => route.query, (newQuery) => {
 
 .type-check-label {
   cursor: pointer;
-  color: #333333;
+  color: #18181b;
+  background-color: #ffffff;
   transition: all 0.15s ease;
-  border: 1px solid transparent;
+  border: 1.5px solid #e4e4e7;
   font-weight: 600;
+  user-select: none;
 }
 .type-check-label:hover {
-  background-color: #f3f4f6;
+  background-color: #f4f4f5;
+  border-color: #000000;
   color: #000000;
 }
 .type-check-label.active {
@@ -632,7 +654,33 @@ watch(() => route.query, (newQuery) => {
   color: #000000;
   font-weight: 800;
   border: 1.5px solid #000000;
-  border-radius: 6px;
+  box-shadow: 2px 2px 0px #000000;
+}
+
+.type-radio-custom {
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  border: 1.5px solid #71717a;
+  background: #ffffff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  transition: all 0.15s ease;
+}
+.type-check-label:hover .type-radio-custom {
+  border-color: #000000;
+}
+.type-check-label.active .type-radio-custom {
+  background: #000000;
+  border-color: #000000;
+}
+.type-radio-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: #E2FB46;
 }
 
 /* ── Job Items ────────────────────────── */

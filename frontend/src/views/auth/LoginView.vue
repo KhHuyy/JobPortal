@@ -87,7 +87,7 @@
               v-model="form.email"
               type="email"
               class="field-input"
-              placeholder="you@company.com"
+              placeholder="your email address"
               required
               autocomplete="email"
             />
