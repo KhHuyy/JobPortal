@@ -69,7 +69,7 @@ class CandidateWorkflowTest extends TestCase
 
     public function test_candidate_can_upload_cv_via_profile(): void
     {
-        Storage::fake('public');
+        Storage::fake('local');
         $user = $this->candidate();
 
         $this->actingAs($user, 'sanctum')
@@ -80,9 +80,9 @@ class CandidateWorkflowTest extends TestCase
             ->assertStatus(200)
             ->assertJsonPath('success', true);
 
-        // Verify a file was stored somewhere in the cvs/ directory
-        $files = Storage::disk('public')->files('cvs');
-        $this->assertNotEmpty($files, 'Expected CV to be stored under cvs/ directory.');
+        // Verify a file was stored somewhere in the cvs/ directory on the local disk
+        $files = Storage::disk('local')->files('cvs');
+        $this->assertNotEmpty($files, 'Expected CV to be stored under cvs/ directory on local disk.');
     }
 
     public function test_candidate_profile_validation_rejects_non_pdf_cv(): void

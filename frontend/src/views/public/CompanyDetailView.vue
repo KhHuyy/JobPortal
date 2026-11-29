@@ -245,7 +245,7 @@ function formatSalary(j) {
         <div class="card company-header-card p-4 mb-4">
           <div class="d-flex flex-column flex-md-row align-items-start align-items-md-center justify-content-between gap-3">
             <div class="d-flex align-items-center gap-3">
-              <img v-if="company.logo" :src="company.logo" class="company-header-logo" :alt="company.name" />
+              <img v-if="company.logo" :src="company.logo" class="company-header-logo" :alt="company.name" @error="company.logo = null" />
               <div v-else class="company-header-fallback">
                 {{ company.name[0] }}
               </div>

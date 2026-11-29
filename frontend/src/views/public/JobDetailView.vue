@@ -286,7 +286,7 @@ const deadlineFormatted = computed(() => {
             <div class="job-detail-accent" :class="'accent-' + (job.job_type || 'full_time')"></div>
 
             <div class="d-flex align-items-start gap-3">
-              <img v-if="job.company?.logo" :src="job.company.logo" class="detail-logo" :alt="job.company.name" />
+              <img v-if="job.company?.logo" :src="job.company.logo" class="detail-logo" :alt="job.company.name" @error="job.company.logo = null" />
               <div class="detail-logo-fallback" v-else>
                 {{ (job.company?.name || 'C')[0].toUpperCase() }}
               </div>
@@ -425,7 +425,7 @@ const deadlineFormatted = computed(() => {
           <div class="content-card p-4 mb-4">
             <h6 class="fw-bold text-uppercase text-muted small mb-3" style="letter-spacing:0.06em; font-size: 0.72rem;">About the Employer</h6>
             <div class="text-center mb-3">
-              <img v-if="job.company?.logo" :src="job.company.logo" class="company-sidebar-logo mx-auto mb-2" :alt="job.company.name" />
+              <img v-if="job.company?.logo" :src="job.company.logo" class="company-sidebar-logo mx-auto mb-2" :alt="job.company.name" @error="job.company.logo = null" />
               <div v-else class="company-sidebar-fallback mx-auto mb-2">
                 {{ (job.company?.name || 'C')[0] }}
               </div>

@@ -47,7 +47,7 @@ class CandidateApplicationController extends Controller
         $cvPath = null;
 
         if ($request->hasFile('cv_file')) {
-            $cvPath = $request->file('cv_file')->store('cvs', 'public');
+            $cvPath = $request->file('cv_file')->store('cvs', 'local');
         } else {
             $profile = $candidate->candidateProfile;
             if ($profile && $profile->default_cv_path) {
@@ -63,13 +63,20 @@ class CandidateApplicationController extends Controller
             );
         }
 
-        $application = Application::create([
-            'job_id'       => $job->id,
-            'candidate_id' => $candidate->id,
-            'cv_file_path' => $cvPath,
-            'cover_letter' => $request->cover_letter,
-            'status'       => 'pending',
-        ]);
+        try {
+            $application = Application::create([
+                'job_id'       => $job->id,
+                'candidate_id' => $candidate->id,
+                'cv_file_path' => $cvPath,
+                'cover_letter' => $request->cover_letter,
+                'status'       => 'pending',
+            ]);
+        } catch (\Illuminate\Database\QueryException $e) {
+            if ($e->getCode() === '23000' || ($e->errorInfo[1] ?? 0) == 1062) {
+                return $this->error('You have already applied for this job.', null, 409);
+            }
+            throw $e;
+        }
 
         return $this->success('Application submitted successfully.', $application, 201);
     }
@@ -97,7 +104,7 @@ class CandidateApplicationController extends Controller
                     'status'         => $application->status,
                     'cover_letter'   => $application->cover_letter,
                     'recruiter_note' => $application->recruiter_note,
-                    'cv_file_path'   => asset('storage/' . $application->cv_file_path),
+                    'cv_file_path'   => url('/api/candidate/applications/' . $application->id . '/cv'),
                     'created_at'     => $application->created_at,
                     'updated_at'     => $application->updated_at,
                     'job'            => $application->job,
@@ -105,6 +112,37 @@ class CandidateApplicationController extends Controller
             });
 
         return $this->success('Applications retrieved.', $applications);
+    }
+
+    /**
+     * GET /api/candidate/applications/{id}/cv
+     * Securely download or view candidate's own submitted CV.
+     */
+    public function downloadCv(Request $request, int $id)
+    {
+        $application = Application::where('id', $id)
+            ->where('candidate_id', $request->user()->id)
+            ->firstOrFail();
+
+        $path = $application->cv_file_path;
+
+        if (Storage::disk('local')->exists($path)) {
+            return Storage::disk('local')->response(
+                $path,
+                'cv.pdf',
+                ['Content-Type' => 'application/pdf', 'Content-Disposition' => 'inline; filename="cv.pdf"']
+            );
+        }
+
+        if (Storage::disk('public')->exists($path)) {
+            return Storage::disk('public')->response(
+                $path,
+                'cv.pdf',
+                ['Content-Type' => 'application/pdf', 'Content-Disposition' => 'inline; filename="cv.pdf"']
+            );
+        }
+
+        return $this->error('CV file not found.', null, 404);
     }
 
     /**

@@ -117,7 +117,7 @@ const filteredCompanies = computed(() => {
           <div class="company-item-card h-100 p-4 d-flex flex-column">
             <!-- Header -->
             <div class="d-flex align-items-start gap-3 mb-3">
-              <img v-if="company.logo" :src="company.logo" class="company-logo-avatar" :alt="company.name" />
+              <img v-if="company.logo" :src="company.logo" class="company-logo-avatar" :alt="company.name" @error="company.logo = null" />
               <div class="company-logo-fallback" v-else>
                 {{ company.name[0] }}
               </div>

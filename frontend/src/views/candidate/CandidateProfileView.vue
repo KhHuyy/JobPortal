@@ -115,9 +115,9 @@
                   <label class="form-label">Default CV / Resume <span class="text-muted small">(PDF, max 5MB)</span></label>
                   <input @change="onCvChange" type="file" class="form-control" accept="application/pdf" ref="cvInput" />
                   <div v-if="profile?.default_cv_path" class="mt-2">
-                    <a :href="profile.default_cv_path" target="_blank" class="btn btn-sm btn-outline-primary">
+                    <button type="button" @click="openCvModal" class="btn btn-sm btn-outline-primary">
                       <i class="bi bi-file-earmark-pdf me-1"></i>View Current CV
-                    </a>
+                    </button>
                   </div>
                 </div>
               </div>
@@ -202,13 +202,45 @@
           </div>
         </div>
       </div>
+
+      <!-- Default CV PDF Preview Modal -->
+      <div class="modal fade" id="defaultCvModal" ref="cvModalRef" tabindex="-1" aria-hidden="true">
+        <div class="modal-dialog modal-xl modal-dialog-centered" style="max-width: 900px;">
+          <div class="modal-content rounded-4 border-0 shadow">
+            <div class="modal-header border-bottom px-4 py-3 d-flex align-items-center justify-content-between">
+              <div class="d-flex align-items-center gap-2">
+                <i class="bi bi-file-earmark-pdf text-danger fs-5"></i>
+                <h5 class="modal-title fw-bold mb-0">Default Resume Preview</h5>
+              </div>
+              <div class="d-flex align-items-center gap-2">
+                <a v-if="cvBlobUrl" :href="cvBlobUrl" download="profile-resume.pdf" class="btn btn-sm btn-outline-primary rounded-pill px-3">
+                  <i class="bi bi-download me-1"></i>Download
+                </a>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" @click="closeCvModal"></button>
+              </div>
+            </div>
+            <div class="modal-body p-0" style="height: 75vh; min-height: 500px; background: #525659;">
+              <div v-if="cvLoading" class="d-flex flex-column align-items-center justify-content-center h-100 text-white gap-2">
+                <div class="spinner-border text-light" role="status"></div>
+                <span>Retrieving secure resume...</span>
+              </div>
+              <div v-else-if="cvError" class="d-flex flex-column align-items-center justify-content-center h-100 text-white gap-2 p-4 text-center">
+                <i class="bi bi-exclamation-triangle fs-1 text-warning"></i>
+                <p class="mb-0">{{ cvError }}</p>
+              </div>
+              <iframe v-else-if="cvBlobUrl" :src="cvBlobUrl" class="w-100 h-100 border-0" title="CV Preview"></iframe>
+            </div>
+          </div>
+        </div>
+      </div>
     </div>
   </div>
 </template>
 
 <script setup>
-import { ref, computed, onMounted } from 'vue'
+import { ref, computed, onMounted, onUnmounted } from 'vue'
 import { useRouter } from 'vue-router'
+import { Modal } from 'bootstrap'
 import api from '@/services/api'
 import { useAuthStore } from '@/stores/authStore'
 
@@ -222,6 +254,50 @@ const profile = ref(null)
 const avatarPreview = ref(null)
 const avatarFile = ref(null)
 const cvFile = ref(null)
+
+const cvModalRef = ref(null)
+let bsCvModal = null
+const cvBlobUrl = ref(null)
+const cvLoading = ref(false)
+const cvError = ref('')
+
+async function openCvModal() {
+  cvLoading.value = true
+  cvError.value = ''
+  if (cvBlobUrl.value) {
+    URL.revokeObjectURL(cvBlobUrl.value)
+    cvBlobUrl.value = null
+  }
+
+  if (!bsCvModal && cvModalRef.value) {
+    bsCvModal = new Modal(cvModalRef.value)
+    cvModalRef.value.addEventListener('hidden.bs.modal', closeCvModal)
+  }
+  bsCvModal?.show()
+
+  try {
+    const res = await api.get('/candidate/profile/cv', { responseType: 'blob' })
+    const blob = new Blob([res.data], { type: 'application/pdf' })
+    cvBlobUrl.value = URL.createObjectURL(blob)
+  } catch (err) {
+    cvError.value = err.response?.status === 404
+      ? 'No default CV has been uploaded to your profile yet.'
+      : 'Failed to securely load the CV document. Please verify your permissions.'
+  } finally {
+    cvLoading.value = false
+  }
+}
+
+function closeCvModal() {
+  if (cvBlobUrl.value) {
+    URL.revokeObjectURL(cvBlobUrl.value)
+    cvBlobUrl.value = null
+  }
+}
+
+onUnmounted(() => {
+  closeCvModal()
+})
 
 function showSuccess(msg) {
   successMsg.value = msg

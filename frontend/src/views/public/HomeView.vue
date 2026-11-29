@@ -397,7 +397,7 @@ function formatSalary(job) {
               <!-- Top bar: Logo + Bookmark -->
               <div class="d-flex justify-content-between align-items-center mb-3">
                 <div class="company-logo-box" :style="{ backgroundColor: job.company?.bg_color || '#000000' }">
-                  <img v-if="job.company?.logo" :src="job.company.logo" class="logo-img" :alt="job.company.name" />
+                  <img v-if="job.company?.logo" :src="job.company.logo" class="logo-img" :alt="job.company.name" @error="job.company.logo = null" />
                   <span v-else class="logo-fallback-letter text-white">{{ (job.company?.name || 'C')[0] }}</span>
                 </div>
                 <button

@@ -91,6 +91,7 @@
                 width="48" height="48"
                 class="rounded-3 company-logo-thumb"
                 :alt="app.job.company.name"
+                @error="app.job.company.logo = null"
               />
               <div
                 v-else
@@ -195,9 +196,9 @@
                   <div class="alert alert-info border-info-subtle bg-info-subtle text-dark p-3 rounded-3 mb-0 small" style="white-space: pre-wrap;">{{ selectedApp.recruiter_note }}</div>
                 </div>
                 <div class="col-12" v-if="selectedApp.cv_file_path">
-                  <a :href="selectedApp.cv_file_path" target="_blank" class="btn btn-outline-primary btn-sm rounded-pill px-3">
+                  <button type="button" @click="openCvModal(selectedApp)" class="btn btn-outline-primary btn-sm rounded-pill px-3">
                     <i class="bi bi-file-earmark-pdf me-1"></i>Inspect Attached CV
-                  </a>
+                  </button>
                 </div>
               </div>
             </div>
@@ -207,12 +208,43 @@
           </div>
         </div>
       </div>
+
+      <!-- Attached CV PDF Preview Modal -->
+      <div class="modal fade" id="candidateCvModal" ref="cvModalRef" tabindex="-1" aria-hidden="true">
+        <div class="modal-dialog modal-xl modal-dialog-centered" style="max-width: 900px;">
+          <div class="modal-content rounded-4 border-0 shadow">
+            <div class="modal-header border-bottom px-4 py-3 d-flex align-items-center justify-content-between">
+              <div class="d-flex align-items-center gap-2">
+                <i class="bi bi-file-earmark-pdf text-danger fs-5"></i>
+                <h5 class="modal-title fw-bold mb-0">Attached Application Resume</h5>
+              </div>
+              <div class="d-flex align-items-center gap-2">
+                <a v-if="cvBlobUrl" :href="cvBlobUrl" download="my-application-cv.pdf" class="btn btn-sm btn-outline-primary rounded-pill px-3">
+                  <i class="bi bi-download me-1"></i>Download
+                </a>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" @click="closeCvModal"></button>
+              </div>
+            </div>
+            <div class="modal-body p-0" style="height: 75vh; min-height: 500px; background: #525659;">
+              <div v-if="cvLoading" class="d-flex flex-column align-items-center justify-content-center h-100 text-white gap-2">
+                <div class="spinner-border text-light" role="status"></div>
+                <span>Retrieving secure resume...</span>
+              </div>
+              <div v-else-if="cvError" class="d-flex flex-column align-items-center justify-content-center h-100 text-white gap-2 p-4 text-center">
+                <i class="bi bi-exclamation-triangle fs-1 text-warning"></i>
+                <p class="mb-0">{{ cvError }}</p>
+              </div>
+              <iframe v-else-if="cvBlobUrl" :src="cvBlobUrl" class="w-100 h-100 border-0" title="CV Preview"></iframe>
+            </div>
+          </div>
+        </div>
+      </div>
     </div>
   </div>
 </template>
 
 <script setup>
-import { ref, computed, onMounted } from 'vue'
+import { ref, computed, onMounted, onUnmounted } from 'vue'
 import { Modal } from 'bootstrap'
 import { useAuthStore } from '@/stores/authStore'
 import api from '@/services/api'
@@ -224,7 +256,55 @@ const filterStatus = ref('')
 const searchKeyword = ref('')
 const selectedApp = ref(null)
 const modalRef = ref(null)
+const cvModalRef = ref(null)
 let bsModal = null
+let bsCvModal = null
+
+const cvBlobUrl = ref(null)
+const cvLoading = ref(false)
+const cvError = ref('')
+
+async function openCvModal(app) {
+  cvLoading.value = true
+  cvError.value = ''
+  if (cvBlobUrl.value) {
+    URL.revokeObjectURL(cvBlobUrl.value)
+    cvBlobUrl.value = null
+  }
+
+  if (!bsCvModal && cvModalRef.value) {
+    bsCvModal = new Modal(cvModalRef.value)
+    cvModalRef.value.addEventListener('hidden.bs.modal', closeCvModal)
+  }
+  bsCvModal?.show()
+
+  try {
+    let endpoint = `/candidate/applications/${app.id}/cv`
+    if (app.cv_file_path && app.cv_file_path.includes('/api/')) {
+      endpoint = app.cv_file_path.substring(app.cv_file_path.indexOf('/api/') + 4)
+    }
+    const res = await api.get(endpoint, { responseType: 'blob' })
+    const blob = new Blob([res.data], { type: 'application/pdf' })
+    cvBlobUrl.value = URL.createObjectURL(blob)
+  } catch (err) {
+    cvError.value = err.response?.status === 404
+      ? 'The requested CV file could not be found on storage.'
+      : 'Failed to securely load the CV document. Please verify your permissions.'
+  } finally {
+    cvLoading.value = false
+  }
+}
+
+function closeCvModal() {
+  if (cvBlobUrl.value) {
+    URL.revokeObjectURL(cvBlobUrl.value)
+    cvBlobUrl.value = null
+  }
+}
+
+onUnmounted(() => {
+  closeCvModal()
+})
 
 const pipelineSteps = [
   { key: 'pending', label: '1. Applied', desc: 'Application received', icon: 'bi-send-check' },

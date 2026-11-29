@@ -33,7 +33,7 @@ use Illuminate\Support\Facades\Route;
 // ============================================================
 
 // Authentication
-Route::prefix('auth')->group(function () {
+Route::prefix('auth')->middleware('throttle:20,1')->group(function () {
     Route::post('register', [AuthController::class, 'register']);
     Route::post('login',    [AuthController::class, 'login']);
 });
@@ -66,14 +66,16 @@ Route::middleware('auth:sanctum')->group(function () {
     Route::prefix('candidate')->middleware('role:candidate')->group(function () {
 
         // Candidate profile: view and update (with avatar + default CV upload)
-        Route::get('profile',  [CandidateProfileController::class, 'show']);
-        Route::post('profile', [CandidateProfileController::class, 'update']);
+        Route::get('profile',    [CandidateProfileController::class, 'show']);
+        Route::post('profile',   [CandidateProfileController::class, 'update']);
+        Route::get('profile/cv', [CandidateProfileController::class, 'downloadCv']);
 
-        // Job application: apply, list, toggle-save, saved-jobs
-        Route::post('jobs/{id}/apply',       [CandidateApplicationController::class, 'apply']);
-        Route::get('applications',           [CandidateApplicationController::class, 'index']);
-        Route::post('jobs/{id}/toggle-save', [CandidateApplicationController::class, 'toggleSave']);
-        Route::get('saved-jobs',             [CandidateApplicationController::class, 'savedJobs']);
+        // Job application: apply, list, toggle-save, saved-jobs, download CV
+        Route::post('jobs/{id}/apply',        [CandidateApplicationController::class, 'apply']);
+        Route::get('applications',            [CandidateApplicationController::class, 'index']);
+        Route::get('applications/{id}/cv',    [CandidateApplicationController::class, 'downloadCv']);
+        Route::post('jobs/{id}/toggle-save',  [CandidateApplicationController::class, 'toggleSave']);
+        Route::get('saved-jobs',              [CandidateApplicationController::class, 'savedJobs']);
     });
 
     // --------------------------------------------------------
@@ -91,9 +93,10 @@ Route::middleware('auth:sanctum')->group(function () {
         Route::put('jobs/{id}',    [RecruiterJobController::class, 'update']);
         Route::delete('jobs/{id}', [RecruiterJobController::class, 'destroy']);
 
-        // ATS: view applicants per job, update application status
+        // ATS: view applicants per job, update application status, download candidate CV
         Route::get('jobs/{id}/applications',          [RecruiterApplicationController::class, 'index']);
         Route::patch('applications/{id}/status',      [RecruiterApplicationController::class, 'updateStatus']);
+        Route::get('applications/{id}/cv',            [RecruiterApplicationController::class, 'downloadCv']);
 
         // Dashboard stats
         Route::get('dashboard-stats', [RecruiterJobController::class, 'dashboardStats']);

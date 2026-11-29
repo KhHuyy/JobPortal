@@ -218,24 +218,15 @@
 
                 <!-- Resume Link -->
                 <td>
-                  <a
-                    v-if="app.cv_file_path"
-                    :href="app.cv_file_path"
-                    target="_blank"
+                  <button
+                    v-if="app.cv_file_path || app.candidate?.profile?.default_cv_path"
+                    type="button"
                     class="btn btn-sm btn-outline-primary rounded-pill px-3"
                     title="Open PDF Resume"
+                    @click="openCvModal(app)"
                   >
-                    <i class="bi bi-file-earmark-pdf me-1"></i>PDF
-                  </a>
-                  <a
-                    v-else-if="app.candidate?.profile?.default_cv_path"
-                    :href="app.candidate.profile.default_cv_path"
-                    target="_blank"
-                    class="btn btn-sm btn-outline-secondary rounded-pill px-3"
-                    title="Default Profile CV"
-                  >
-                    <i class="bi bi-file-earmark me-1"></i>Profile CV
-                  </a>
+                    <i class="bi bi-file-earmark-pdf me-1"></i>View CV
+                  </button>
                   <span v-else class="text-muted small">None attached</span>
                 </td>
 
@@ -329,14 +320,14 @@
             <!-- Card Actions -->
             <div class="mt-auto pt-3 border-top d-flex justify-content-between align-items-center">
               <div>
-                <a
-                  v-if="app.cv_file_path"
-                  :href="app.cv_file_path"
-                  target="_blank"
+                <button
+                  v-if="app.cv_file_path || app.candidate?.profile?.default_cv_path"
+                  type="button"
                   class="btn btn-sm btn-outline-primary rounded-pill px-3"
+                  @click="openCvModal(app)"
                 >
                   <i class="bi bi-file-earmark-pdf me-1"></i>View CV
-                </a>
+                </button>
                 <span v-else class="text-muted small">No CV</span>
               </div>
 
@@ -454,11 +445,42 @@
         </div>
       </div>
     </div>
+
+    <!-- CV PDF Preview Modal -->
+    <div class="modal fade" id="cvPreviewModal" ref="cvModalRef" tabindex="-1" aria-hidden="true">
+      <div class="modal-dialog modal-xl modal-dialog-centered" style="max-width: 900px;">
+        <div class="modal-content rounded-4 border-0 shadow">
+          <div class="modal-header border-bottom px-4 py-3 d-flex align-items-center justify-content-between">
+            <div class="d-flex align-items-center gap-2">
+              <i class="bi bi-file-earmark-pdf text-danger fs-5"></i>
+              <h5 class="modal-title fw-bold mb-0">Candidate Resume Preview</h5>
+            </div>
+            <div class="d-flex align-items-center gap-2">
+              <a v-if="cvBlobUrl" :href="cvBlobUrl" download="resume.pdf" class="btn btn-sm btn-outline-primary rounded-pill px-3">
+                <i class="bi bi-download me-1"></i>Download
+              </a>
+              <button type="button" class="btn-close" data-bs-dismiss="modal" @click="closeCvModal"></button>
+            </div>
+          </div>
+          <div class="modal-body p-0" style="height: 75vh; min-height: 500px; background: #525659;">
+            <div v-if="cvLoading" class="d-flex flex-column align-items-center justify-content-center h-100 text-white gap-2">
+              <div class="spinner-border text-light" role="status"></div>
+              <span>Loading secure resume...</span>
+            </div>
+            <div v-else-if="cvError" class="d-flex flex-column align-items-center justify-content-center h-100 text-white gap-2 p-4 text-center">
+              <i class="bi bi-exclamation-triangle fs-1 text-warning"></i>
+              <p class="mb-0">{{ cvError }}</p>
+            </div>
+            <iframe v-else-if="cvBlobUrl" :src="cvBlobUrl" class="w-100 h-100 border-0" title="PDF Viewer"></iframe>
+          </div>
+        </div>
+      </div>
+    </div>
   </div>
 </template>
 
 <script setup>
-import { ref, computed, onMounted } from 'vue'
+import { ref, computed, onMounted, onUnmounted } from 'vue'
 import { useRoute } from 'vue-router'
 import { Modal } from 'bootstrap'
 import api from '@/services/api'
@@ -476,8 +498,56 @@ const selectedApp = ref(null)
 
 const coverLetterModalRef = ref(null)
 const statusModalRef = ref(null)
+const cvModalRef = ref(null)
 let bsCoverModal = null
 let bsStatusModal = null
+let bsCvModal = null
+
+const cvBlobUrl = ref(null)
+const cvLoading = ref(false)
+const cvError = ref('')
+
+async function openCvModal(app) {
+  cvLoading.value = true
+  cvError.value = ''
+  if (cvBlobUrl.value) {
+    URL.revokeObjectURL(cvBlobUrl.value)
+    cvBlobUrl.value = null
+  }
+
+  if (!bsCvModal && cvModalRef.value) {
+    bsCvModal = new Modal(cvModalRef.value)
+    cvModalRef.value.addEventListener('hidden.bs.modal', closeCvModal)
+  }
+  bsCvModal?.show()
+
+  try {
+    let endpoint = `/recruiter/applications/${app.id}/cv`
+    if (app.cv_file_path && app.cv_file_path.includes('/api/')) {
+      endpoint = app.cv_file_path.substring(app.cv_file_path.indexOf('/api/') + 4)
+    }
+    const res = await api.get(endpoint, { responseType: 'blob' })
+    const blob = new Blob([res.data], { type: 'application/pdf' })
+    cvBlobUrl.value = URL.createObjectURL(blob)
+  } catch (err) {
+    cvError.value = err.response?.status === 404
+      ? 'The requested CV file could not be found on storage.'
+      : 'Failed to securely load the CV document. Please verify your permissions.'
+  } finally {
+    cvLoading.value = false
+  }
+}
+
+function closeCvModal() {
+  if (cvBlobUrl.value) {
+    URL.revokeObjectURL(cvBlobUrl.value)
+    cvBlobUrl.value = null
+  }
+}
+
+onUnmounted(() => {
+  closeCvModal()
+})
 
 const newStatus = ref('reviewed')
 const recruiterNote = ref('')

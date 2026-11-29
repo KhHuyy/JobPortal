@@ -1,5 +1,6 @@
 import axios from 'axios'
 import router from '@/router'
+import { useAuthStore } from '@/stores/authStore'
 
 /**
  * Centralized Axios instance for the JobConnect API.
@@ -30,7 +31,7 @@ api.interceptors.request.use(
 // Response Interceptor — handle auth errors globally
 api.interceptors.response.use(
   (response) => response,
-  (error) => {
+  async (error) => {
     if (error.response) {
       const status = error.response.status
 
@@ -38,8 +39,13 @@ api.interceptors.response.use(
         const token = localStorage.getItem('token')
         // Only force logout if real token expired and not using offline/demo session
         if (token && !token.startsWith('local-token-') && !token.startsWith('demo-jwt-token-')) {
-          localStorage.removeItem('token')
-          localStorage.removeItem('user')
+          try {
+            const auth = useAuthStore()
+            auth.clearAuth()
+          } catch {
+            localStorage.removeItem('token')
+            localStorage.removeItem('user')
+          }
           router.push({ name: 'Login' })
         }
       }

@@ -19,6 +19,7 @@ return new class extends Migration
             $table->text('cover_letter')->nullable();
             $table->enum('status', ['pending', 'reviewed', 'interview', 'offered', 'rejected'])->default('pending');
             $table->text('recruiter_note')->nullable();
+            $table->unique(['job_id', 'candidate_id']);
             $table->timestamps();
         });
     }

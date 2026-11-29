@@ -75,6 +75,17 @@ class PublicJobController extends Controller
             'skills:id,name,slug',
         ])->where('slug', $slug)->firstOrFail();
 
+        $user = auth('sanctum')->user();
+        $isPubliclyAccessible = $job->status === 'active' && $job->deadline >= Carbon::today()->toDateString();
+        $isOwnerOrAdmin = $user && (
+            $user->role === 'admin' ||
+            ($user->role === 'recruiter' && $user->company && $user->company->id === $job->company_id)
+        );
+
+        if (! $isPubliclyAccessible && ! $isOwnerOrAdmin) {
+            return $this->error('This job posting is not available or has expired.', null, 404);
+        }
+
         // Increment view counter
         $job->increment('views_count');
 

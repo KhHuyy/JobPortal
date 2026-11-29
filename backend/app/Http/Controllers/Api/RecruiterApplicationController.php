@@ -7,6 +7,7 @@ use App\Models\Application;
 use App\Models\Job;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Storage;
 
 class RecruiterApplicationController extends Controller
 {
@@ -17,6 +18,10 @@ class RecruiterApplicationController extends Controller
     public function index(Request $request, int $id): JsonResponse
     {
         $company = $request->user()->company;
+
+        if (! $company) {
+            return $this->error('Company profile not found. Please set up your company profile first.', null, 404);
+        }
 
         // Verify this job belongs to the recruiter's company
         $job = Job::where('id', $id)
@@ -38,7 +43,7 @@ class RecruiterApplicationController extends Controller
                 'status'         => $app->status,
                 'cover_letter'   => $app->cover_letter,
                 'recruiter_note' => $app->recruiter_note,
-                'cv_file_path'   => asset('storage/' . $app->cv_file_path),
+                'cv_file_path'   => url('/api/recruiter/applications/' . $app->id . '/cv'),
                 'created_at'     => $app->created_at,
                 'updated_at'     => $app->updated_at,
                 'candidate'      => [
@@ -78,6 +83,10 @@ class RecruiterApplicationController extends Controller
 
         $company = $request->user()->company;
 
+        if (! $company) {
+            return $this->error('Company profile not found. Please set up your company profile first.', null, 404);
+        }
+
         // Find the application, verify it belongs to this recruiter's jobs
         $application = Application::whereHas('job', function ($q) use ($company) {
             $q->where('company_id', $company->id);
@@ -88,6 +97,44 @@ class RecruiterApplicationController extends Controller
         $application->save();
 
         return $this->success('Application status updated.', $application);
+    }
+
+    /**
+     * GET /api/recruiter/applications/{id}/cv
+     * Securely download or view candidate's CV for a job belonging to this recruiter's company.
+     */
+    public function downloadCv(Request $request, int $id)
+    {
+        $company = $request->user()->company;
+
+        if (! $company) {
+            return $this->error('Company profile not found. Please set up your company profile first.', null, 404);
+        }
+
+        // Verify that this application belongs to a job posted by the recruiter's company
+        $application = Application::whereHas('job', function ($q) use ($company) {
+            $q->where('company_id', $company->id);
+        })->findOrFail($id);
+
+        $path = $application->cv_file_path;
+
+        if (Storage::disk('local')->exists($path)) {
+            return Storage::disk('local')->response(
+                $path,
+                'cv.pdf',
+                ['Content-Type' => 'application/pdf', 'Content-Disposition' => 'inline; filename="cv.pdf"']
+            );
+        }
+
+        if (Storage::disk('public')->exists($path)) {
+            return Storage::disk('public')->response(
+                $path,
+                'cv.pdf',
+                ['Content-Type' => 'application/pdf', 'Content-Disposition' => 'inline; filename="cv.pdf"']
+            );
+        }
+
+        return $this->error('CV file not found.', null, 404);
     }
 }
 

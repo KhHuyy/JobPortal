@@ -37,6 +37,7 @@
                 width="50" height="50"
                 class="rounded-3"
                 style="object-fit:cover;flex-shrink:0"
+                @error="job.company.logo = null"
               />
               <div v-else class="bg-light rounded-3 d-flex align-items-center justify-content-center" style="width:50px;height:50px;flex-shrink:0">
                 <i class="bi bi-building text-muted fs-5"></i>

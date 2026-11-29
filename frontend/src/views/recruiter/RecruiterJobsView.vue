@@ -147,20 +147,20 @@
                   </div>
                 </div>
                 <div class="col-md-6">
-                  <label class="form-label">Application Deadline</label>
-                  <input v-model="jobForm.deadline" type="date" class="form-control" />
+                  <label class="form-label">Application Deadline <span class="text-danger">*</span></label>
+                  <input v-model="jobForm.deadline" type="date" class="form-control" required />
                 </div>
                 <div class="col-12">
                   <label class="form-label">Job Description <span class="text-danger">*</span></label>
                   <textarea v-model="jobForm.description" class="form-control" rows="4" required placeholder="Describe the role, responsibilities, and company..."></textarea>
                 </div>
                 <div class="col-12">
-                  <label class="form-label">Requirements</label>
-                  <textarea v-model="jobForm.requirements" class="form-control" rows="3" placeholder="List required qualifications, skills, experience..."></textarea>
+                  <label class="form-label">Requirements <span class="text-danger">*</span></label>
+                  <textarea v-model="jobForm.requirements" class="form-control" rows="3" required placeholder="List required qualifications, skills, experience..."></textarea>
                 </div>
                 <div class="col-12">
-                  <label class="form-label">Benefits</label>
-                  <textarea v-model="jobForm.benefits" class="form-control" rows="3" placeholder="Health insurance, flexible hours, remote work..."></textarea>
+                  <label class="form-label">Benefits <span class="text-danger">*</span></label>
+                  <textarea v-model="jobForm.benefits" class="form-control" rows="3" required placeholder="Health insurance, flexible hours, remote work..."></textarea>
                 </div>
                 <div class="col-12">
                   <label class="form-label">Required Skills</label>
@@ -286,6 +286,10 @@ async function saveJob() {
   formError.value = ''
   try {
     const payload = { ...jobForm.value }
+    payload.salary_min = (payload.salary_min === '' || payload.salary_min === null || isNaN(payload.salary_min)) ? null : Number(payload.salary_min)
+    payload.salary_max = (payload.salary_max === '' || payload.salary_max === null || isNaN(payload.salary_max)) ? null : Number(payload.salary_max)
+    payload.vacancies = payload.vacancies ? Number(payload.vacancies) : 1
+
     if (isEditing.value) {
       const res = await api.put(`/recruiter/jobs/${editingId.value}`, payload)
       const idx = jobs.value.findIndex(j => j.id === editingId.value)

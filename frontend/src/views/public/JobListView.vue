@@ -811,7 +811,7 @@ watch(() => route.query, (newQuery) => {
                 <div class="d-flex flex-column flex-md-row align-items-start justify-content-between gap-3">
                   <!-- Left: Logo + Details -->
                   <div class="d-flex align-items-start gap-3 flex-grow-1 overflow-hidden">
-                    <img v-if="job.company?.logo" :src="job.company.logo" class="company-item-logo" :alt="job.company.name" />
+                    <img v-if="job.company?.logo" :src="job.company.logo" class="company-item-logo" :alt="job.company.name" @error="job.company.logo = null" />
                     <div class="company-item-fallback" v-else>
                       {{ (job.company?.name || 'C')[0].toUpperCase() }}
                     </div>

@@ -46,4 +46,16 @@ return Application::configure(basePath: dirname(__DIR__))
                 ], 422);
             }
         });
+
+        // Return clean JSON for API not found / model not found exceptions
+        $exceptions->render(function (\Symfony\Component\HttpKernel\Exception\NotFoundHttpException $e, Request $request) {
+            if ($request->is('api/*')) {
+                return response()->json([
+                    'success' => false,
+                    'message' => 'Resource not found.',
+                    'data'    => null,
+                    'errors'  => null,
+                ], 404);
+            }
+        });
     })->create();

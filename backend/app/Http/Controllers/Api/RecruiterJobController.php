@@ -108,9 +108,19 @@ class RecruiterJobController extends Controller
     {
         $company = $request->user()->company;
 
+        if (! $company) {
+            return $this->error('Company profile not found. Please set up your company profile first.', null, 404);
+        }
+
         $job = Job::where('id', $id)
             ->where('company_id', $company->id)
             ->firstOrFail();
+
+        $salaryMaxRule = 'sometimes|nullable|numeric|min:0';
+        $minVal = $request->has('salary_min') ? $request->salary_min : $job->salary_min;
+        if ($minVal !== null && $minVal !== '') {
+            $salaryMaxRule .= '|gte:' . (float)$minVal;
+        }
 
         $validated = $request->validate([
             'category_id'      => 'sometimes|exists:categories,id',
@@ -118,7 +128,7 @@ class RecruiterJobController extends Controller
             'job_type'         => 'sometimes|in:full_time,part_time,remote,internship',
             'experience_level' => 'sometimes|string|max:100',
             'salary_min'       => 'sometimes|nullable|numeric|min:0',
-            'salary_max'       => 'sometimes|nullable|numeric|min:0',
+            'salary_max'       => $salaryMaxRule,
             'is_negotiable'    => 'sometimes|boolean',
             'location'         => 'sometimes|string|max:100',
             'work_address'     => 'sometimes|string|max:255',
@@ -126,7 +136,7 @@ class RecruiterJobController extends Controller
             'description'      => 'sometimes|string',
             'requirements'     => 'sometimes|string',
             'benefits'         => 'sometimes|string',
-            'deadline'         => 'sometimes|date',
+            'deadline'         => 'sometimes|date|after_or_equal:today',
             'status'           => 'sometimes|in:closed',   // Recruiters can only close, not activate
             'skill_ids'        => 'sometimes|array',
             'skill_ids.*'      => 'exists:skills,id',
@@ -162,6 +172,10 @@ class RecruiterJobController extends Controller
     public function destroy(Request $request, int $id): JsonResponse
     {
         $company = $request->user()->company;
+
+        if (! $company) {
+            return $this->error('Company profile not found. Please set up your company profile first.', null, 404);
+        }
 
         $job = Job::where('id', $id)
             ->where('company_id', $company->id)

@@ -79,12 +79,16 @@ class CandidateProfileController extends Controller
         ]);
         $profile->fill($profileFields);
 
-        // Handle default CV upload (PDF only)
+        // Handle default CV upload (PDF only, stored on private local disk)
         if ($request->hasFile('default_cv')) {
             if ($profile->default_cv_path) {
-                Storage::disk('public')->delete($profile->default_cv_path);
+                if (Storage::disk('local')->exists($profile->default_cv_path)) {
+                    Storage::disk('local')->delete($profile->default_cv_path);
+                } elseif (Storage::disk('public')->exists($profile->default_cv_path)) {
+                    Storage::disk('public')->delete($profile->default_cv_path);
+                }
             }
-            $cvPath = $request->file('default_cv')->store('cvs', 'public');
+            $cvPath = $request->file('default_cv')->store('cvs', 'local');
             $profile->default_cv_path = $cvPath;
         }
 
@@ -102,6 +106,31 @@ class CandidateProfileController extends Controller
                 'status'     => $user->status,
             ],
             'profile' => $this->formatProfile($profile),
+        ]);
+    }
+
+    /**
+     * GET /api/candidate/profile/cv
+     * Stream or download the authenticated candidate's default CV.
+     */
+    public function downloadCv(Request $request)
+    {
+        $profile = $request->user()->candidateProfile;
+
+        if (! $profile || ! $profile->default_cv_path) {
+            return $this->error('No default CV found.', null, 404);
+        }
+
+        $path = $profile->default_cv_path;
+        $disk = Storage::disk('local')->exists($path) ? 'local' : (Storage::disk('public')->exists($path) ? 'public' : null);
+
+        if (! $disk) {
+            return $this->error('CV file does not exist on server.', null, 404);
+        }
+
+        return Storage::disk($disk)->response($path, 'resume.pdf', [
+            'Content-Type'        => 'application/pdf',
+            'Content-Disposition' => 'inline; filename="resume.pdf"',
         ]);
     }
 
@@ -124,7 +153,7 @@ class CandidateProfileController extends Controller
             'experience_years' => $profile->experience_years,
             'skills_text'      => $profile->skills_text,
             'default_cv_path'  => $profile->default_cv_path
-                ? asset('storage/' . $profile->default_cv_path)
+                ? url('/api/candidate/profile/cv')
                 : null,
         ];
     }
