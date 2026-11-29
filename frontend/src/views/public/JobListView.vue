@@ -2,11 +2,53 @@
 import { ref, onMounted, computed, watch } from 'vue'
 import { useRoute, useRouter } from 'vue-router'
 import { useMasterStore } from '@/stores/masterStore'
+import { useAuthStore } from '@/stores/authStore'
 import api from '@/services/api'
 
 const route = useRoute()
 const router = useRouter()
 const masterStore = useMasterStore()
+const authStore = useAuthStore()
+
+function getLocalSavedJobs() {
+  try {
+    return JSON.parse(localStorage.getItem('jobconnect_saved_jobs') || '[]')
+  } catch {
+    return []
+  }
+}
+
+const savedJobIds = ref(new Set(getLocalSavedJobs().map(j => j.id || j.slug)))
+
+function isJobSaved(job) {
+  return savedJobIds.value.has(job.id) || savedJobIds.value.has(job.slug)
+}
+
+async function toggleSaveJob(job) {
+  if (!authStore.isAuthenticated) {
+    router.push({ name: 'Login' })
+    return
+  }
+  const key = job.id || job.slug
+  const list = getLocalSavedJobs()
+  const exists = list.some(j => (j.id && j.id === job.id) || (j.slug && j.slug === job.slug))
+
+  if (exists) {
+    const updated = list.filter(j => !((j.id && j.id === job.id) || (j.slug && j.slug === job.slug)))
+    localStorage.setItem('jobconnect_saved_jobs', JSON.stringify(updated))
+    savedJobIds.value.delete(key)
+  } else {
+    list.unshift(job)
+    localStorage.setItem('jobconnect_saved_jobs', JSON.stringify(list))
+    savedJobIds.value.add(key)
+  }
+
+  if (job.id) {
+    try {
+      await api.post(`/candidate/jobs/${job.id}/toggle-save`)
+    } catch {}
+  }
+}
 
 const jobs = ref([])
 const pagination = ref({})
@@ -815,9 +857,19 @@ watch(() => route.query, (newQuery) => {
                     <div class="text-muted small mt-md-1" style="font-size:0.75rem;">
                       {{ timeAgo(job.created_at) }}
                     </div>
-                    <router-link :to="{ name: 'JobDetail', params: { slug: job.slug } }" class="job-view-btn mt-md-2">
-                      View <i class="bi bi-arrow-right ms-1"></i>
-                    </router-link>
+                    <div class="d-flex align-items-center gap-2 mt-md-2">
+                      <button
+                        class="btn btn-sm btn-outline-secondary rounded-pill px-2 py-1"
+                        :class="{ 'btn-warning border-warning text-dark': isJobSaved(job) }"
+                        :title="isJobSaved(job) ? 'Saved' : 'Save Job'"
+                        @click="toggleSaveJob(job)"
+                      >
+                        <i :class="isJobSaved(job) ? 'bi bi-bookmark-fill' : 'bi bi-bookmark'"></i>
+                      </button>
+                      <router-link :to="{ name: 'JobDetail', params: { slug: job.slug } }" class="job-view-btn">
+                        View <i class="bi bi-arrow-right ms-1"></i>
+                      </router-link>
+                    </div>
                   </div>
                 </div>
               </div>

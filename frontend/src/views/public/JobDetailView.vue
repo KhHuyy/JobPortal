@@ -128,6 +128,13 @@ async function loadJob() {
       { id: 9, title: 'Principal .NET & C# Software Architect', slug: 'principal-dotnet-csharp-architect-axon', salary_min: 2800, salary_max: 4200, company: { name: 'Axon Active' } },
     ]
   } finally {
+    // Check if saved locally
+    if (job.value) {
+      const savedList = JSON.parse(localStorage.getItem('jobconnect_saved_jobs') || '[]')
+      if (savedList.some(j => (j.id && j.id === job.value.id) || (j.slug && j.slug === job.value.slug))) {
+        isSaved.value = true
+      }
+    }
     loading.value = false
   }
 }
@@ -136,9 +143,26 @@ async function toggleSave() {
   if (!auth.isAuthenticated) return router.push({ name: 'Login' })
   if (!auth.isCandidate) return
   savingToggle.value = true
+
+  const jobObj = job.value
+  const list = JSON.parse(localStorage.getItem('jobconnect_saved_jobs') || '[]')
+  const idx = list.findIndex(j => (j.id && j.id === jobObj.id) || (j.slug && j.slug === jobObj.slug))
+
+  if (idx !== -1) {
+    list.splice(idx, 1)
+    isSaved.value = false
+  } else {
+    list.unshift(jobObj)
+    isSaved.value = true
+  }
+  localStorage.setItem('jobconnect_saved_jobs', JSON.stringify(list))
+
   try {
-    await api.post(`/candidate/jobs/${job.value.id}/toggle-save`)
-    isSaved.value = !isSaved.value
+    if (jobObj.id) {
+      await api.post(`/candidate/jobs/${jobObj.id}/toggle-save`)
+    }
+  } catch {
+    // Retained in localStorage
   } finally {
     savingToggle.value = false
   }

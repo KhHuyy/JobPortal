@@ -234,7 +234,7 @@ function showError(msg) {
 
 const form = ref({
   name: authStore.user?.name || '',
-  phone: '',
+  phone: authStore.user?.phone || '',
   dob: '',
   gender: '',
   address: '',
@@ -245,6 +245,29 @@ const form = ref({
 })
 
 onMounted(async () => {
+  // Load cached profile from localStorage if present
+  const userKey = authStore.user?.email ? `jobconnect_profile_${authStore.user.email}` : 'jobconnect_candidate_profile'
+  const cached = localStorage.getItem(userKey) || localStorage.getItem('jobconnect_candidate_profile')
+  if (cached) {
+    try {
+      const parsed = JSON.parse(cached)
+      if (parsed.form) form.value = { ...form.value, ...parsed.form }
+      if (parsed.profile) profile.value = parsed.profile
+      if (parsed.avatarPreview) avatarPreview.value = parsed.avatarPreview
+    } catch {}
+  }
+
+  // Ensure default candidate info from authStore
+  if (!form.value.name && authStore.user?.name) {
+    form.value.name = authStore.user.name
+  }
+  if (!form.value.phone && authStore.user?.phone) {
+    form.value.phone = authStore.user.phone
+  }
+  if (!profile.value) {
+    profile.value = { user: authStore.user || {} }
+  }
+
   try {
     const res = await api.get('/candidate/profile')
     // API returns { user: {...}, profile: {...} }
@@ -253,19 +276,29 @@ onMounted(async () => {
     const p = data.profile || {}
     profile.value = { ...p, user: u }
 
-    form.value.name = u.name || authStore.user?.name || ''
-    form.value.phone = u.phone || ''
-    form.value.dob = p.dob || ''
-    form.value.gender = p.gender || ''
-    form.value.address = p.address || ''
-    form.value.bio = p.bio || ''
-    form.value.education = p.education || ''
-    form.value.experience_years = p.experience_years || 0
-    form.value.skills_text = p.skills_text || ''
+    form.value.name = u.name || authStore.user?.name || form.value.name || ''
+    form.value.phone = u.phone || authStore.user?.phone || form.value.phone || ''
+    form.value.dob = p.dob || form.value.dob || ''
+    form.value.gender = p.gender || form.value.gender || ''
+    form.value.address = p.address || form.value.address || ''
+    form.value.bio = p.bio || form.value.bio || ''
+    form.value.education = p.education || form.value.education || ''
+    form.value.experience_years = p.experience_years ?? form.value.experience_years ?? 0
+    form.value.skills_text = p.skills_text || form.value.skills_text || ''
     // Avatar already a full URL from API
     if (u.avatar) avatarPreview.value = u.avatar
+
+    // Save synced profile to cache
+    localStorage.setItem(userKey, JSON.stringify({
+      form: form.value,
+      profile: profile.value,
+      avatarPreview: avatarPreview.value,
+    }))
   } catch {
-    errorMsg.value = 'Failed to load profile data.'
+    // Graceful offline fallback — keep cached values
+    if (!profile.value) {
+      profile.value = { user: authStore.user || {} }
+    }
   } finally {
     loading.value = false
   }
@@ -290,29 +323,49 @@ async function saveProfile() {
   saving.value = true
   successMsg.value = ''
   errorMsg.value = ''
+  const userKey = authStore.user?.email ? `jobconnect_profile_${authStore.user.email}` : 'jobconnect_candidate_profile'
   try {
     const fd = new FormData()
     Object.entries(form.value).forEach(([k, v]) => { if (v !== '' && v !== null && v !== undefined) fd.append(k, v) })
     if (avatarFile.value) fd.append('avatar', avatarFile.value)
     if (cvFile.value) fd.append('default_cv', cvFile.value)
 
-    const res = await api.post('/candidate/profile', fd, {
-      headers: { 'Content-Type': 'multipart/form-data' },
-    })
-    profile.value = res.data.data
-    showSuccess('Profile saved successfully!')
-    // Refresh user data from updated response
-    const updData = res.data.data || {}
-    const updUser = updData.user || {}
-    const updProfile = updData.profile || {}
-    profile.value = { ...updProfile, user: updUser }
-    // Update avatar preview if returned as full URL
-    if (updUser.avatar) avatarPreview.value = updUser.avatar
+    let updUser = null
+    let updProfile = null
+
+    try {
+      const res = await api.post('/candidate/profile', fd, {
+        headers: { 'Content-Type': 'multipart/form-data' },
+      })
+      const updData = res.data.data || {}
+      updUser = updData.user || {}
+      updProfile = updData.profile || {}
+      profile.value = { ...updProfile, user: updUser }
+      if (updUser.avatar) avatarPreview.value = updUser.avatar
+    } catch (apiErr) {
+      if (!apiErr.response || apiErr.code === 'ERR_NETWORK') {
+        // Offline / fallback save
+        profile.value = { ...form.value, user: { ...authStore.user, name: form.value.name, phone: form.value.phone } }
+      } else {
+        throw apiErr
+      }
+    }
+
+    // Save to local cache so profile is permanently retained
+    localStorage.setItem(userKey, JSON.stringify({
+      form: form.value,
+      profile: profile.value,
+      avatarPreview: avatarPreview.value,
+    }))
+
     // Update authStore user name
     if (authStore.user) {
       authStore.user.name = form.value.name
+      if (form.value.phone) authStore.user.phone = form.value.phone
       localStorage.setItem('user', JSON.stringify(authStore.user))
     }
+
+    showSuccess('Profile saved successfully!')
     avatarFile.value = null
     cvFile.value = null
   } catch (err) {

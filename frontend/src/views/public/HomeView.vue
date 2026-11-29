@@ -2,10 +2,54 @@
 import { ref, onMounted } from 'vue'
 import { useRouter } from 'vue-router'
 import { useMasterStore } from '@/stores/masterStore'
+import { useAuthStore } from '@/stores/authStore'
 import api from '@/services/api'
 
 const router = useRouter()
 const masterStore = useMasterStore()
+const authStore = useAuthStore()
+
+function getLocalSavedJobs() {
+  try {
+    return JSON.parse(localStorage.getItem('jobconnect_saved_jobs') || '[]')
+  } catch {
+    return []
+  }
+}
+
+const savedJobIds = ref(new Set(getLocalSavedJobs().map(j => j.id || j.slug)))
+
+function isJobSaved(job) {
+  return savedJobIds.value.has(job.id) || savedJobIds.value.has(job.slug)
+}
+
+async function toggleSaveJob(job) {
+  if (!authStore.isAuthenticated) {
+    router.push({ name: 'Login' })
+    return
+  }
+  const key = job.id || job.slug
+  const list = getLocalSavedJobs()
+  const exists = list.some(j => (j.id && j.id === job.id) || (j.slug && j.slug === job.slug))
+
+  if (exists) {
+    const updated = list.filter(j => !((j.id && j.id === job.id) || (j.slug && j.slug === job.slug)))
+    localStorage.setItem('jobconnect_saved_jobs', JSON.stringify(updated))
+    savedJobIds.value.delete(key)
+  } else {
+    list.unshift(job)
+    localStorage.setItem('jobconnect_saved_jobs', JSON.stringify(list))
+    savedJobIds.value.add(key)
+  }
+
+  if (job.id) {
+    try {
+      await api.post(`/candidate/jobs/${job.id}/toggle-save`)
+    } catch {
+      // offline handled in localStorage
+    }
+  }
+}
 
 const keyword = ref('')
 const selectedLocation = ref('')
@@ -356,8 +400,12 @@ function formatSalary(job) {
                   <img v-if="job.company?.logo" :src="job.company.logo" class="logo-img" :alt="job.company.name" />
                   <span v-else class="logo-fallback-letter text-white">{{ (job.company?.name || 'C')[0] }}</span>
                 </div>
-                <button class="btn-heart" title="Save job">
-                  <i class="bi bi-heart"></i>
+                <button
+                  class="btn-heart"
+                  :title="isJobSaved(job) ? 'Remove from saved' : 'Save job'"
+                  @click="toggleSaveJob(job)"
+                >
+                  <i :class="isJobSaved(job) ? 'bi bi-heart-fill text-danger' : 'bi bi-heart'"></i>
                 </button>
               </div>
 

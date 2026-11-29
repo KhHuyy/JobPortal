@@ -126,11 +126,19 @@ onMounted(async () => {
 
 async function fetchSaved() {
   loading.value = true
+  const localList = JSON.parse(localStorage.getItem('jobconnect_saved_jobs') || '[]')
   try {
     const res = await api.get('/candidate/saved-jobs')
-    savedJobs.value = res.data.data || []
+    const apiList = res.data.data || []
+    const merged = [...apiList]
+    for (const item of localList) {
+      if (!merged.some(m => (m.id && m.id === item.id) || (m.slug && m.slug === item.slug))) {
+        merged.push(item)
+      }
+    }
+    savedJobs.value = merged
   } catch {
-    savedJobs.value = []
+    savedJobs.value = localList
   } finally {
     loading.value = false
   }
@@ -138,9 +146,17 @@ async function fetchSaved() {
 
 async function removeSaved(job) {
   removing.value = job.id
+  // Remove from localStorage
+  const localList = JSON.parse(localStorage.getItem('jobconnect_saved_jobs') || '[]')
+  const updated = localList.filter(j => !((j.id && j.id === job.id) || (j.slug && j.slug === job.slug)))
+  localStorage.setItem('jobconnect_saved_jobs', JSON.stringify(updated))
+
+  savedJobs.value = savedJobs.value.filter(j => !((j.id && j.id === job.id) || (j.slug && j.slug === job.slug)))
+
   try {
-    await api.post(`/candidate/jobs/${job.id}/toggle-save`)
-    savedJobs.value = savedJobs.value.filter(j => j.id !== job.id)
+    if (job.id) {
+      await api.post(`/candidate/jobs/${job.id}/toggle-save`)
+    }
   } catch {
     // ignore
   } finally {
