@@ -228,13 +228,13 @@ function formatSalary(job) {
 
           <!-- Main Big Title -->
           <h1 class="hero-title mb-4">
-            Land a job<br>
-            the easy way
+            Discover verified tech roles.<br>
+            Track every step.
           </h1>
 
           <!-- Subtitle -->
           <p class="hero-lead mb-5 mx-auto">
-            The best place to discover &amp; apply to the coolest start up jobs, without the black box.
+            Connect directly with leading tech employers and follow your application status in real time&mdash;from submission to offer.
           </p>
 
           <!-- Search Box (Parallel pill with Lime button) -->
@@ -537,11 +537,11 @@ function formatSalary(job) {
   color: #000000;
 }
 .hero-lead {
-  font-size: clamp(1.05rem, 2vw, 1.35rem);
+  font-size: clamp(1.05rem, 2vw, 1.25rem);
   color: #222222;
   font-weight: 500;
-  max-width: 580px;
-  line-height: 1.5;
+  max-width: 660px;
+  line-height: 1.55;
 }
 
 /* Search Box: Parallel pill with Lime Explore button */

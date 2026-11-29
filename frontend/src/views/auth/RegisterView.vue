@@ -14,8 +14,8 @@
         <div class="auth-pill-tag">
           <span class="pill-dot"></span> Join 12,000+ top engineers &amp; startups
         </div>
-        <h2 class="auth-headline">Land a job<br>the easy way.</h2>
-        <p class="auth-subline">Skip the black box ATS filters. Apply directly to human hiring teams and get verified feedback.</p>
+        <h2 class="auth-headline">Discover verified tech roles.<br>Track every step.</h2>
+        <p class="auth-subline">Connect directly with leading tech employers and follow your application status in real time&mdash;from submission to offer.</p>
 
         <ul class="auth-features">
           <li>
