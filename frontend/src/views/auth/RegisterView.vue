@@ -4,7 +4,6 @@
     <div class="auth-left">
       <!-- Floating stickers -->
       <div class="sticker-coin sticker-top-right">↗</div>
-      <div class="sticker-badge sticker-mid-left">W</div>
       <div class="sticker-coin sticker-bot-right">F</div>
 
       <router-link to="/" class="auth-brand">

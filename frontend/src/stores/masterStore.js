@@ -56,7 +56,18 @@ const DEFAULT_SKILLS = [
   { id: 40, name: 'Terraform', slug: 'terraform' },
 ]
 
-const DEFAULT_CITIES = ['Ho Chi Minh City', 'Hanoi', 'Da Nang', 'Can Tho', 'Remote']
+const DEFAULT_CITIES = [
+  'Ho Chi Minh City',
+  'Hanoi',
+  'Da Nang',
+  'Can Tho',
+  'Hai Phong',
+  'Nha Trang',
+  'Hue',
+  'Vung Tau',
+  'Bien Hoa',
+  'Remote',
+]
 
 export const useMasterStore = defineStore('master', () => {
   const categories = ref([...DEFAULT_CATEGORIES])

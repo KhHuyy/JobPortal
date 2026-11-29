@@ -26,6 +26,7 @@ const filters = ref({
 const FALLBACK_DIRECTORY_JOBS = [
   {
     id: 1,
+    category_id: 1,
     title: 'Senior Frontend Engineer (Vue 3 / TypeScript)',
     slug: 'senior-frontend-engineer-techcorp',
     job_type: 'full_time',
@@ -35,23 +36,25 @@ const FALLBACK_DIRECTORY_JOBS = [
     experience_level: 'Senior',
     created_at: new Date(Date.now() - 86400000).toISOString(),
     company: { name: 'TechCorp Vietnam', slug: 'techcorp-vietnam', is_verified: true, logo: null },
-    skills: [{ id: 1, name: 'Frontend' }, { id: 2, name: 'Vue.js' }, { id: 3, name: 'TypeScript' }],
+    skills: [{ id: 1, name: 'JavaScript' }, { id: 2, name: 'TypeScript' }, { id: 4, name: 'Vue.js' }, { id: 39, name: 'REST API' }],
   },
   {
     id: 2,
+    category_id: 1,
     title: 'Staff Backend Architect (Go / Cloud Native)',
     slug: 'staff-backend-architect-vng',
     job_type: 'remote',
-    location: 'Remote, Vietnam',
+    location: 'Remote',
     salary_min: 3200,
     salary_max: 4500,
     experience_level: 'Lead / Principal',
     created_at: new Date(Date.now() - 172800000).toISOString(),
     company: { name: 'VNG Corporation', slug: 'vng-corporation', is_verified: true, logo: null },
-    skills: [{ id: 4, name: 'Backend' }, { id: 5, name: 'Golang' }, { id: 6, name: 'Kubernetes' }],
+    skills: [{ id: 8, name: 'Go' }, { id: 12, name: 'Kubernetes' }, { id: 11, name: 'Docker' }, { id: 19, name: 'Redis' }],
   },
   {
     id: 3,
+    category_id: 4,
     title: 'Senior DevOps & Platform Operations Engineer',
     slug: 'senior-devops-platform-engineer-fpt',
     job_type: 'full_time',
@@ -61,10 +64,11 @@ const FALLBACK_DIRECTORY_JOBS = [
     experience_level: 'Senior',
     created_at: new Date(Date.now() - 259200000).toISOString(),
     company: { name: 'FPT Software', slug: 'fpt-software', is_verified: true, logo: null },
-    skills: [{ id: 7, name: 'Operations' }, { id: 8, name: 'Docker' }, { id: 9, name: 'CI/CD' }],
+    skills: [{ id: 11, name: 'Docker' }, { id: 12, name: 'Kubernetes' }, { id: 13, name: 'AWS' }, { id: 21, name: 'CI/CD' }, { id: 40, name: 'Terraform' }],
   },
   {
     id: 4,
+    category_id: 3,
     title: 'Lead Product UI/UX Designer',
     slug: 'lead-product-ui-ux-designer-faire',
     job_type: 'full_time',
@@ -73,24 +77,26 @@ const FALLBACK_DIRECTORY_JOBS = [
     salary_max: 3300,
     experience_level: 'Lead',
     created_at: new Date(Date.now() - 345600000).toISOString(),
-    company: { name: 'Faire', slug: 'techcorp-vietnam', is_verified: true, logo: null },
-    skills: [{ id: 10, name: 'Design' }, { id: 11, name: 'Figma' }, { id: 12, name: 'UI/UX' }],
+    company: { name: 'TechCorp Vietnam', slug: 'techcorp-vietnam', is_verified: true, logo: null },
+    skills: [{ id: 28, name: 'Figma' }, { id: 22, name: 'Agile' }, { id: 23, name: 'Scrum' }],
   },
   {
     id: 5,
+    category_id: 1,
     title: 'Lead Frontend Developer (Vue 3 / React)',
     slug: 'lead-frontend-developer-webflow',
     job_type: 'remote',
-    location: 'Remote, Global',
+    location: 'Remote',
     salary_min: 2800,
     salary_max: 4200,
     experience_level: 'Lead',
     created_at: new Date(Date.now() - 432000000).toISOString(),
-    company: { name: 'Webflow', slug: 'techcorp-vietnam', is_verified: true, logo: null },
-    skills: [{ id: 13, name: 'Frontend' }, { id: 14, name: 'Vue.js' }, { id: 15, name: 'React' }],
+    company: { name: 'Webflow Global', slug: 'techcorp-vietnam', is_verified: true, logo: null },
+    skills: [{ id: 1, name: 'JavaScript' }, { id: 3, name: 'React' }, { id: 4, name: 'Vue.js' }, { id: 2, name: 'TypeScript' }],
   },
   {
     id: 6,
+    category_id: 4,
     title: 'Cloud Infrastructure & SRE Operations Lead',
     slug: 'cloud-infrastructure-sre-operations-lead-breef',
     job_type: 'full_time',
@@ -99,11 +105,12 @@ const FALLBACK_DIRECTORY_JOBS = [
     salary_max: 4000,
     experience_level: 'Senior',
     created_at: new Date(Date.now() - 518400000).toISOString(),
-    company: { name: 'Breef Tech', slug: 'viettel-telecom', is_verified: true, logo: null },
-    skills: [{ id: 16, name: 'Operations' }, { id: 17, name: 'AWS' }, { id: 18, name: 'Kubernetes' }],
+    company: { name: 'Viettel Telecom', slug: 'viettel-telecom', is_verified: true, logo: null },
+    skills: [{ id: 13, name: 'AWS' }, { id: 14, name: 'Azure' }, { id: 12, name: 'Kubernetes' }, { id: 21, name: 'CI/CD' }],
   },
   {
     id: 7,
+    category_id: 1,
     title: 'Senior Full Stack Engineer (Vue 3 / Laravel)',
     slug: 'senior-full-stack-engineer-momo',
     job_type: 'full_time',
@@ -113,22 +120,223 @@ const FALLBACK_DIRECTORY_JOBS = [
     experience_level: 'Senior',
     created_at: new Date(Date.now() - 604800000).toISOString(),
     company: { name: 'MoMo Payment', slug: 'momo-payment', is_verified: true, logo: null },
-    skills: [{ id: 19, name: 'Frontend' }, { id: 20, name: 'Backend' }, { id: 21, name: 'Laravel' }],
+    skills: [{ id: 4, name: 'Vue.js' }, { id: 9, name: 'PHP' }, { id: 10, name: 'Laravel' }, { id: 17, name: 'MySQL' }],
   },
   {
     id: 8,
-    title: 'Mobile Engineer (Flutter / iOS)',
+    category_id: 6,
+    title: 'Mobile Engineer (Flutter / iOS / Android)',
     slug: 'mobile-engineer-flutter-ios-tiki',
-    job_type: 'remote',
-    location: 'Remote, Vietnam',
+    job_type: 'full_time',
+    location: 'Da Nang',
     salary_min: 1600,
     salary_max: 2400,
     experience_level: 'Middle',
     created_at: new Date(Date.now() - 691200000).toISOString(),
     company: { name: 'Tiki Vietnam', slug: 'tiki-vietnam', is_verified: true, logo: null },
-    skills: [{ id: 22, name: 'Flutter' }, { id: 23, name: 'iOS' }],
+    skills: [{ id: 26, name: 'Flutter' }, { id: 24, name: 'iOS' }, { id: 25, name: 'Android' }],
+  },
+  {
+    id: 9,
+    category_id: 1,
+    title: 'Principal .NET & C# Software Architect',
+    slug: 'principal-dotnet-csharp-architect-axon',
+    job_type: 'full_time',
+    location: 'Da Nang',
+    salary_min: 2800,
+    salary_max: 4200,
+    experience_level: 'Lead / Principal',
+    created_at: new Date(Date.now() - 72000000).toISOString(),
+    company: { name: 'Axon Active', slug: 'techcorp-vietnam', is_verified: true, logo: null },
+    skills: [{ id: 35, name: 'C#' }, { id: 34, name: '.NET' }, { id: 29, name: 'SQL' }, { id: 14, name: 'Azure' }, { id: 39, name: 'REST API' }],
+  },
+  {
+    id: 10,
+    category_id: 2,
+    title: 'Senior AI & Machine Learning Scientist',
+    slug: 'senior-ai-machine-learning-mekong',
+    job_type: 'full_time',
+    location: 'Can Tho',
+    salary_min: 2600,
+    salary_max: 3900,
+    experience_level: 'Senior',
+    created_at: new Date(Date.now() - 110000000).toISOString(),
+    company: { name: 'Mekong AI Labs', slug: 'vng-corporation', is_verified: true, logo: null },
+    skills: [{ id: 6, name: 'Python' }, { id: 30, name: 'Machine Learning' }, { id: 32, name: 'PyTorch' }, { id: 31, name: 'TensorFlow' }],
+  },
+  {
+    id: 11,
+    category_id: 1,
+    title: 'Senior Java & Spring Boot Microservices Architect',
+    slug: 'senior-java-spring-boot-cantho',
+    job_type: 'full_time',
+    location: 'Can Tho',
+    salary_min: 2200,
+    salary_max: 3500,
+    experience_level: 'Senior',
+    created_at: new Date(Date.now() - 150000000).toISOString(),
+    company: { name: 'Can Tho Software Park', slug: 'fpt-software', is_verified: true, logo: null },
+    skills: [{ id: 7, name: 'Java' }, { id: 33, name: 'Spring Boot' }, { id: 17, name: 'MySQL' }, { id: 19, name: 'Redis' }],
+  },
+  {
+    id: 12,
+    category_id: 1,
+    title: 'Embedded C++ & Telemetry Systems Engineer',
+    slug: 'embedded-cpp-telemetry-vinfast',
+    job_type: 'full_time',
+    location: 'Hai Phong',
+    salary_min: 2300,
+    salary_max: 3600,
+    experience_level: 'Senior',
+    created_at: new Date(Date.now() - 190000000).toISOString(),
+    company: { name: 'VinFast Software Labs', slug: 'viettel-telecom', is_verified: true, logo: null },
+    skills: [{ id: 36, name: 'C++' }, { id: 20, name: 'Git' }, { id: 21, name: 'CI/CD' }],
+  },
+  {
+    id: 13,
+    category_id: 5,
+    title: 'Senior QA Automation & Test Lead',
+    slug: 'senior-qa-automation-vinfast',
+    job_type: 'full_time',
+    location: 'Hai Phong',
+    salary_min: 1900,
+    salary_max: 2900,
+    experience_level: 'Senior',
+    created_at: new Date(Date.now() - 220000000).toISOString(),
+    company: { name: 'VinFast Software Labs', slug: 'viettel-telecom', is_verified: true, logo: null },
+    skills: [{ id: 6, name: 'Python' }, { id: 21, name: 'CI/CD' }, { id: 11, name: 'Docker' }, { id: 22, name: 'Agile' }],
+  },
+  {
+    id: 14,
+    category_id: 1,
+    title: 'Full Stack Node.js & React Developer',
+    slug: 'fullstack-nodejs-react-nhatrang',
+    job_type: 'full_time',
+    location: 'Nha Trang',
+    salary_min: 1800,
+    salary_max: 2700,
+    experience_level: 'Middle',
+    created_at: new Date(Date.now() - 260000000).toISOString(),
+    company: { name: 'Khanh Hoa TechHub', slug: 'techcorp-vietnam', is_verified: true, logo: null },
+    skills: [{ id: 1, name: 'JavaScript' }, { id: 3, name: 'React' }, { id: 5, name: 'Node.js' }, { id: 18, name: 'MongoDB' }],
+  },
+  {
+    id: 15,
+    category_id: 6,
+    title: 'Mobile Engineer (React Native / iOS / Android)',
+    slug: 'mobile-engineer-react-native-nhatrang',
+    job_type: 'remote',
+    location: 'Nha Trang',
+    salary_min: 2000,
+    salary_max: 3100,
+    experience_level: 'Middle',
+    created_at: new Date(Date.now() - 290000000).toISOString(),
+    company: { name: 'Khanh Hoa TechHub', slug: 'techcorp-vietnam', is_verified: true, logo: null },
+    skills: [{ id: 27, name: 'React Native' }, { id: 24, name: 'iOS' }, { id: 25, name: 'Android' }, { id: 38, name: 'GraphQL' }],
+  },
+  {
+    id: 16,
+    category_id: 1,
+    title: 'Senior PHP & Laravel Backend Specialist',
+    slug: 'senior-php-laravel-hue',
+    job_type: 'full_time',
+    location: 'Hue',
+    salary_min: 1700,
+    salary_max: 2600,
+    experience_level: 'Middle',
+    created_at: new Date(Date.now() - 320000000).toISOString(),
+    company: { name: 'Hue Digital Innovation', slug: 'fpt-software', is_verified: true, logo: null },
+    skills: [{ id: 9, name: 'PHP' }, { id: 10, name: 'Laravel' }, { id: 17, name: 'MySQL' }, { id: 19, name: 'Redis' }],
+  },
+  {
+    id: 17,
+    category_id: 7,
+    title: 'Cybersecurity & Cloud Security Analyst',
+    slug: 'cybersecurity-cloud-analyst-hue',
+    job_type: 'full_time',
+    location: 'Hue',
+    salary_min: 2100,
+    salary_max: 3300,
+    experience_level: 'Senior',
+    created_at: new Date(Date.now() - 350000000).toISOString(),
+    company: { name: 'Hue Digital Innovation', slug: 'fpt-software', is_verified: true, logo: null },
+    skills: [{ id: 13, name: 'AWS' }, { id: 14, name: 'Azure' }, { id: 20, name: 'Git' }],
+  },
+  {
+    id: 18,
+    category_id: 1,
+    title: 'Industrial SCADA & C# .NET Automation Engineer',
+    slug: 'scada-dotnet-vungtau',
+    job_type: 'full_time',
+    location: 'Vung Tau',
+    salary_min: 2200,
+    salary_max: 3400,
+    experience_level: 'Senior',
+    created_at: new Date(Date.now() - 380000000).toISOString(),
+    company: { name: 'PetroDigital Automation', slug: 'vng-corporation', is_verified: true, logo: null },
+    skills: [{ id: 35, name: 'C#' }, { id: 34, name: '.NET' }, { id: 29, name: 'SQL' }, { id: 11, name: 'Docker' }],
+  },
+  {
+    id: 19,
+    category_id: 2,
+    title: 'Database Administrator & PostgreSQL Data Engineer',
+    slug: 'postgresql-data-engineer-vungtau',
+    job_type: 'full_time',
+    location: 'Vung Tau',
+    salary_min: 2400,
+    salary_max: 3600,
+    experience_level: 'Senior',
+    created_at: new Date(Date.now() - 410000000).toISOString(),
+    company: { name: 'PetroDigital Automation', slug: 'vng-corporation', is_verified: true, logo: null },
+    skills: [{ id: 16, name: 'PostgreSQL' }, { id: 29, name: 'SQL' }, { id: 15, name: 'GCP' }, { id: 6, name: 'Python' }],
+  },
+  {
+    id: 20,
+    category_id: 1,
+    title: 'Smart Factory ERP & Java Spring Boot Developer',
+    slug: 'smart-factory-erp-bienhoa',
+    job_type: 'full_time',
+    location: 'Bien Hoa',
+    salary_min: 1900,
+    salary_max: 3000,
+    experience_level: 'Middle',
+    created_at: new Date(Date.now() - 440000000).toISOString(),
+    company: { name: 'Dong Nai Smart Tech', slug: 'techcorp-vietnam', is_verified: true, logo: null },
+    skills: [{ id: 7, name: 'Java' }, { id: 33, name: 'Spring Boot' }, { id: 35, name: 'C#' }, { id: 29, name: 'SQL' }],
+  },
+  {
+    id: 21,
+    category_id: 1,
+    title: 'High-Performance Systems Engineer (Rust / Go)',
+    slug: 'high-perf-rust-go-vng',
+    job_type: 'full_time',
+    location: 'Ho Chi Minh City',
+    salary_min: 3000,
+    salary_max: 4800,
+    experience_level: 'Lead / Principal',
+    created_at: new Date(Date.now() - 470000000).toISOString(),
+    company: { name: 'VNG Corporation', slug: 'vng-corporation', is_verified: true, logo: null },
+    skills: [{ id: 37, name: 'Rust' }, { id: 8, name: 'Go' }, { id: 11, name: 'Docker' }, { id: 20, name: 'Git' }],
+  },
+  {
+    id: 22,
+    category_id: 8,
+    title: 'Fintech Solutions & Core Banking Lead',
+    slug: 'fintech-core-banking-momo',
+    job_type: 'full_time',
+    location: 'Ho Chi Minh City',
+    salary_min: 2900,
+    salary_max: 4500,
+    experience_level: 'Senior',
+    created_at: new Date(Date.now() - 500000000).toISOString(),
+    company: { name: 'MoMo Payment', slug: 'momo-payment', is_verified: true, logo: null },
+    skills: [{ id: 7, name: 'Java' }, { id: 33, name: 'Spring Boot' }, { id: 39, name: 'REST API' }, { id: 29, name: 'SQL' }, { id: 16, name: 'PostgreSQL' }],
   },
 ]
+
+const locationOptions = computed(() => {
+  return Array.from(new Set(masterStore.cities))
+})
 
 const hasActiveFilters = computed(() => {
   return !!(filters.value.keyword || filters.value.category_id || filters.value.location || filters.value.job_type || filters.value.salary_min || filters.value.skill_id)
@@ -136,6 +344,8 @@ const hasActiveFilters = computed(() => {
 
 function filterFallbackJobs() {
   let list = [...FALLBACK_DIRECTORY_JOBS]
+
+  // 1. Keyword search
   if (filters.value.keyword) {
     const q = filters.value.keyword.toLowerCase().trim()
     list = list.filter(j => {
@@ -146,24 +356,68 @@ function filterFallbackJobs() {
       if (j.skills?.some(s => s.name.toLowerCase().includes(q))) return true
 
       // Tech tags synonyms
-      if ((q === 'frontend' || q === 'fe') && (j.title.toLowerCase().includes('frontend') || j.skills?.some(s => ['frontend', 'vue.js', 'react'].includes(s.name.toLowerCase())))) return true
-      if ((q === 'backend' || q === 'be') && (j.title.toLowerCase().includes('backend') || j.skills?.some(s => ['backend', 'golang', 'laravel'].includes(s.name.toLowerCase())))) return true
+      if ((q === 'frontend' || q === 'fe') && (j.title.toLowerCase().includes('frontend') || j.skills?.some(s => ['frontend', 'vue.js', 'react', 'javascript', 'typescript'].includes(s.name.toLowerCase())))) return true
+      if ((q === 'backend' || q === 'be') && (j.title.toLowerCase().includes('backend') || j.skills?.some(s => ['backend', 'golang', 'go', 'laravel', 'php', 'c#', '.net', 'java', 'spring boot'].includes(s.name.toLowerCase())))) return true
       if ((q === 'design' || q === 'designer' || q === 'ui/ux') && (j.title.toLowerCase().includes('design') || j.skills?.some(s => ['design', 'figma', 'ui/ux'].includes(s.name.toLowerCase())))) return true
       if (q === 'remote' && (j.job_type === 'remote' || j.location.toLowerCase().includes('remote'))) return true
-      if ((q === 'operations' || q === 'ops' || q === 'devops') && (j.title.toLowerCase().includes('operations') || j.title.toLowerCase().includes('devops') || j.skills?.some(s => ['operations', 'docker', 'ci/cd', 'aws'].includes(s.name.toLowerCase())))) return true
+      if ((q === 'operations' || q === 'ops' || q === 'devops') && (j.title.toLowerCase().includes('operations') || j.title.toLowerCase().includes('devops') || j.skills?.some(s => ['operations', 'docker', 'ci/cd', 'aws', 'kubernetes', 'terraform'].includes(s.name.toLowerCase())))) return true
 
       return false
     })
   }
+
+  // 2. Category filter
+  if (filters.value.category_id) {
+    list = list.filter(j => String(j.category_id) === String(filters.value.category_id))
+  }
+
+  // 3. Employment Type filter
   if (filters.value.job_type) {
     list = list.filter(j => j.job_type === filters.value.job_type)
   }
+
+  // 4. Location filter
   if (filters.value.location) {
-    list = list.filter(j => j.location.toLowerCase().includes(filters.value.location.toLowerCase()))
+    const loc = filters.value.location.toLowerCase().trim()
+    list = list.filter(j => {
+      if (loc === 'remote') {
+        return j.job_type === 'remote' || j.location.toLowerCase().includes('remote')
+      }
+      return j.location.toLowerCase().includes(loc)
+    })
   }
+
+  // 5. Tech Skill filter (by skill_id)
+  if (filters.value.skill_id) {
+    const selectedSkill = masterStore.skills.find(s => String(s.id) === String(filters.value.skill_id))
+    const skillName = selectedSkill ? selectedSkill.name.toLowerCase() : ''
+    list = list.filter(j => {
+      // Direct ID match
+      if (j.skills?.some(s => String(s.id) === String(filters.value.skill_id))) return true
+      // Name match
+      if (skillName && j.skills?.some(s => s.name.toLowerCase() === skillName || s.name.toLowerCase().includes(skillName) || skillName.includes(s.name.toLowerCase()))) return true
+      // Synonyms and tech family associations
+      if (skillName === 'c#' || skillName === '.net') {
+        return j.skills?.some(s => ['c#', '.net'].includes(s.name.toLowerCase())) || j.title.toLowerCase().includes('c#') || j.title.toLowerCase().includes('.net')
+      }
+      if (skillName === 'javascript') {
+        return j.skills?.some(s => ['javascript', 'typescript', 'vue.js', 'react', 'node.js'].includes(s.name.toLowerCase()))
+      }
+      if (skillName === 'python' || skillName === 'machine learning') {
+        return j.skills?.some(s => ['python', 'machine learning', 'pytorch', 'tensorflow'].includes(s.name.toLowerCase()))
+      }
+      if (skillName === 'java' || skillName === 'spring boot') {
+        return j.skills?.some(s => ['java', 'spring boot'].includes(s.name.toLowerCase()))
+      }
+      return false
+    })
+  }
+
+  // 6. Minimum Salary filter
   if (filters.value.salary_min) {
     list = list.filter(j => (j.salary_max || j.salary_min || 0) >= Number(filters.value.salary_min))
   }
+
   return list
 }
 
@@ -372,8 +626,7 @@ watch(() => route.query, (newQuery) => {
               <label class="filter-label">Location</label>
               <select v-model="filters.location" class="form-select form-select-sm" @change="applyFilters">
                 <option value="">All Locations</option>
-                <option v-for="city in masterStore.cities" :key="city" :value="city">{{ city }}</option>
-                <option value="Remote">Remote</option>
+                <option v-for="city in locationOptions" :key="city" :value="city">{{ city }}</option>
               </select>
             </div>
 
