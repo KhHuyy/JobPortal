@@ -60,44 +60,41 @@ onUnmounted(() => {
 <template>
   <header class="sticky-top">
     <!-- Main Top Navbar -->
-    <nav class="navbar navbar-expand-lg" style="background:rgba(9,9,15,0.88)!important;">
+    <nav class="navbar navbar-expand-lg bg-white border-bottom py-3">
       <div class="container">
         <router-link to="/" class="navbar-brand d-flex align-items-center gap-2">
-          <div class="brand-icon-box rounded-3 d-flex align-items-center justify-content-center">
-            <i class="bi bi-briefcase-fill"></i>
-          </div>
-          <span class="brand-text">JobConnect</span>
+          <span class="brand-text">jobconnect</span>
         </router-link>
 
-        <button class="navbar-toggler border-0" data-bs-toggle="collapse" data-bs-target="#navbarNav" style="color:rgba(255,255,255,0.7);">
-          <span class="navbar-toggler-icon" style="filter:invert(1)"></span>
+        <button class="navbar-toggler border-0" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+          <span class="navbar-toggler-icon"></span>
         </button>
 
         <div class="collapse navbar-collapse" id="navbarNav">
           <!-- Left nav -->
-          <ul class="navbar-nav me-auto">
+          <ul class="navbar-nav me-auto ms-lg-4">
             <li class="nav-item">
-              <router-link to="/jobs" class="nav-link px-3" active-class="nav-link-active">
-                <i class="bi bi-search me-1"></i> Find Jobs
+              <router-link to="/jobs" class="nav-link px-3" active-class="fw-bold text-dark">
+                Find Jobs
               </router-link>
             </li>
             <li class="nav-item">
-              <router-link to="/companies" class="nav-link px-3" active-class="nav-link-active">
-                <i class="bi bi-building me-1"></i> Companies
+              <router-link to="/companies" class="nav-link px-3" active-class="fw-bold text-dark">
+                For Companies
               </router-link>
             </li>
           </ul>
 
           <!-- Right nav -->
-          <ul class="navbar-nav ms-auto align-items-center">
+          <ul class="navbar-nav ms-auto align-items-center gap-2">
             <!-- Guest links -->
             <template v-if="!auth.isAuthenticated">
               <li class="nav-item">
-                <router-link to="/login" class="nav-link fw-semibold px-3" style="color:rgba(255,255,255,0.75)!important;">Sign In</router-link>
+                <router-link to="/login" class="nav-link fw-bold px-3">Sign in</router-link>
               </li>
               <li class="nav-item">
-                <router-link to="/register" class="btn btn-primary btn-sm ms-2 rounded-2 px-3">
-                  <i class="bi bi-person-plus me-1"></i> Register
+                <router-link to="/register" class="btn btn-outline-dark btn-sm rounded-2 px-3 fw-bold btn-parallel-nav">
+                  Sign up Free
                 </router-link>
               </li>
             </template>
@@ -108,22 +105,21 @@ onUnmounted(() => {
                 <!-- User avatar / name button — toggles dropdown -->
                 <button
                   class="btn btn-link nav-link d-flex align-items-center gap-2 pe-1 text-decoration-none"
-                  style="color:rgba(255,255,255,0.85)!important;"
                   @click.stop="menuOpen = !menuOpen"
                 >
                   <div class="user-nav-avatar">
                     {{ (auth.user?.name || 'U')[0].toUpperCase() }}
                   </div>
-                  <span class="fw-semibold" style="color:rgba(255,255,255,0.9)">{{ auth.user?.name || 'Account' }}</span>
+                  <span class="fw-bold text-dark">{{ auth.user?.name || 'Account' }}</span>
                   <span class="badge ms-1 text-capitalize rounded-pill px-2" :class="workspaceRoleBadgeClass">
                     {{ auth.role }}
                   </span>
-                  <i :class="menuOpen ? 'bi bi-chevron-up' : 'bi bi-chevron-down'" class="ms-1 small" style="color:rgba(255,255,255,0.4)"></i>
+                  <i :class="menuOpen ? 'bi bi-chevron-up' : 'bi bi-chevron-down'" class="ms-1 small text-muted"></i>
                 </button>
 
                 <!-- Always-visible Sign Out button -->
                 <button
-                  class="btn btn-sm btn-outline-danger ms-2 rounded-pill px-3"
+                  class="btn btn-sm btn-outline-danger ms-2 rounded-2 px-3"
                   @click="handleLogout"
                   title="Sign Out"
                 >
@@ -133,34 +129,34 @@ onUnmounted(() => {
                 <!-- Vue-reactive dropdown menu -->
                 <div
                   v-if="menuOpen"
-                  class="dropdown-menu dropdown-menu-end shadow-lg border rounded-3 show p-2"
+                  class="dropdown-menu dropdown-menu-end border rounded-3 show p-2"
                   style="position: absolute; top: calc(100% + 8px); right: 0; z-index: 1050; min-width: 200px;"
                   @click.stop
                 >
                   <router-link :to="dashboardRoute" class="dropdown-item rounded-2 py-2" @click="closeMenu">
-                    <i class="bi bi-speedometer2 me-2 text-primary"></i> Dashboard
+                    <i class="bi bi-speedometer2 me-2"></i> Dashboard
                   </router-link>
 
                   <!-- Candidate-specific links -->
                   <template v-if="auth.isCandidate">
                     <router-link to="/candidate/profile" class="dropdown-item rounded-2 py-2" @click="closeMenu">
-                      <i class="bi bi-person me-2 text-primary"></i> My Profile
+                      <i class="bi bi-person me-2"></i> My Profile
                     </router-link>
                     <router-link to="/candidate/applications" class="dropdown-item rounded-2 py-2" @click="closeMenu">
-                      <i class="bi bi-file-earmark-text me-2 text-primary"></i> My Applications
+                      <i class="bi bi-file-earmark-text me-2"></i> My Applications
                     </router-link>
                     <router-link to="/candidate/saved-jobs" class="dropdown-item rounded-2 py-2" @click="closeMenu">
-                      <i class="bi bi-bookmark me-2 text-primary"></i> Saved Jobs
+                      <i class="bi bi-bookmark me-2"></i> Saved Jobs
                     </router-link>
                   </template>
 
                   <!-- Recruiter-specific links -->
                   <template v-if="auth.isRecruiter">
                     <router-link to="/recruiter/company" class="dropdown-item rounded-2 py-2" @click="closeMenu">
-                      <i class="bi bi-building me-2 text-primary"></i> Company Profile
+                      <i class="bi bi-building me-2"></i> Company Profile
                     </router-link>
                     <router-link to="/recruiter/jobs" class="dropdown-item rounded-2 py-2" @click="closeMenu">
-                      <i class="bi bi-briefcase me-2 text-primary"></i> Manage Jobs
+                      <i class="bi bi-briefcase me-2"></i> Manage Jobs
                     </router-link>
                   </template>
 
@@ -177,11 +173,11 @@ onUnmounted(() => {
     </nav>
 
     <!-- Role-Specific Workspace Sub-Navbar -->
-    <div v-if="auth.isAuthenticated" class="workspace-subnav border-bottom py-2">
+    <div v-if="auth.isAuthenticated" class="workspace-subnav bg-white border-bottom py-2">
       <div class="container d-flex align-items-center justify-content-between flex-wrap gap-2">
         <!-- Left: Workspace indicator -->
         <div class="d-flex align-items-center gap-2">
-          <span class="badge rounded-pill text-uppercase px-2 py-1 small fw-bold" :class="workspaceRoleBadgeClass">
+          <span class="badge rounded-pill text-uppercase px-2.5 py-1 small fw-bold" :class="workspaceRoleBadgeClass">
             <i :class="'bi ' + workspaceRoleIcon" class="me-1"></i>{{ auth.role }} Workspace
           </span>
         </div>
@@ -256,97 +252,86 @@ onUnmounted(() => {
 </template>
 
 <style scoped>
-.brand-icon-box {
-  width: 34px;
-  height: 34px;
-  background: linear-gradient(135deg, #6366f1 0%, #7c3aed 100%);
-  color: #ffffff;
-  font-size: 1rem;
-  box-shadow: 0 2px 10px rgba(124,58,237,0.5);
+.brand-text {
+  font-weight: 900;
+  font-size: 1.45rem;
+  letter-spacing: -0.05em;
+  color: #000000;
+  text-transform: lowercase;
 }
 
-.brand-text {
-  font-weight: 800;
-  font-size: 1.25rem;
-  letter-spacing: -0.025em;
-  background: linear-gradient(135deg, #e0e7ff 0%, #c4b5fd 100%);
-  -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
+.btn-parallel-nav {
+  border: 1.5px solid #000000 !important;
+  box-shadow: 2px 2px 0px #000000 !important;
+  color: #000000 !important;
+  background-color: #ffffff !important;
+}
+.btn-parallel-nav:hover {
+  background-color: var(--jc-lime) !important;
+  transform: translate(-1px, -1px);
+  box-shadow: 3px 3px 0px #000000 !important;
 }
 
 .user-nav-avatar {
-  width: 30px;
-  height: 30px;
+  width: 32px;
+  height: 32px;
   border-radius: 50%;
-  background: linear-gradient(135deg, #6366f1 0%, #7c3aed 100%);
-  color: #ffffff;
-  font-weight: 700;
+  background: var(--jc-lime);
+  color: #000000;
+  font-weight: 800;
   font-size: 0.85rem;
   display: flex;
   align-items: center;
   justify-content: center;
-  box-shadow: 0 0 0 2px rgba(124,58,237,0.3);
-}
-
-.nav-link-active {
-  color: #a78bfa !important;
-  font-weight: 600;
+  border: 1.5px solid #000000;
 }
 
 .workspace-subnav {
-  background-color: rgba(9,9,15,0.9) !important;
-  backdrop-filter: blur(16px);
-  border-bottom: 1px solid rgba(255,255,255,0.06) !important;
-  box-shadow: none;
+  background-color: #ffffff;
+  border-bottom: 1px solid #e5e7eb;
 }
 
 .subnav-link {
   font-size: 0.875rem;
-  font-weight: 500;
-  color: rgba(255,255,255,0.5) !important;
+  font-weight: 600;
+  color: #555555 !important;
   padding: 0.35rem 0.75rem;
   border-radius: 8px;
   transition: all 0.15s ease;
 }
 
 .subnav-link:hover {
-  color: rgba(255,255,255,0.9) !important;
-  background-color: rgba(255,255,255,0.06);
+  color: #000000 !important;
+  background-color: #f3f4f6;
 }
 
 .subnav-link.active {
-  color: #a78bfa !important;
-  background-color: rgba(124,58,237,0.12) !important;
-  font-weight: 600;
+  color: #000000 !important;
+  background-color: var(--jc-lime) !important;
+  border: 1px solid #000000;
+  font-weight: 700;
 }
 
 .subnav-pill {
   font-size: 0.8rem;
-  font-weight: 500;
-  color: rgba(255,255,255,0.5);
-  background-color: rgba(255,255,255,0.05);
-  border: 1px solid rgba(255,255,255,0.08);
+  font-weight: 600;
+  color: #555555;
+  background-color: #f3f4f6;
+  border: 1px solid #e5e7eb;
   padding: 0.25rem 0.65rem;
   border-radius: 9999px;
   transition: all 0.15s ease;
 }
 
 .subnav-pill:hover {
-  background-color: rgba(255,255,255,0.08);
-  color: rgba(255,255,255,0.8);
-  border-color: rgba(255,255,255,0.14);
+  background-color: #e5e7eb;
+  color: #000000;
 }
 
 .subnav-pill.active {
-  background: linear-gradient(135deg, #6366f1 0%, #7c3aed 100%) !important;
+  background-color: #000000 !important;
   color: #ffffff !important;
-  border-color: #7c3aed !important;
-  font-weight: 600;
-  box-shadow: 0 2px 8px rgba(124,58,237,0.4);
+  border-color: #000000 !important;
+  font-weight: 700;
 }
-
-/* Badge role overrides for dark nav */
-.badge.bg-danger-subtle { background-color: rgba(251,113,133,0.15) !important; color: #fb7185 !important; border: 1px solid rgba(251,113,133,0.25) !important; }
-.badge.bg-primary-subtle { background-color: rgba(124,58,237,0.15) !important; color: #a78bfa !important; border: 1px solid rgba(124,58,237,0.3) !important; }
-.badge.bg-success-subtle { background-color: rgba(52,211,153,0.12) !important; color: #34d399 !important; border: 1px solid rgba(52,211,153,0.25) !important; }
 </style>

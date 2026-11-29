@@ -370,66 +370,69 @@ function formatSalary(j) {
 }
 
 .company-header-card {
-  background-color: rgba(255, 255, 255, 0.03);
-  border: 1px solid rgba(255, 255, 255, 0.07);
-  border-radius: 1rem;
-  backdrop-filter: blur(10px);
+  background-color: #ffffff;
+  border: 1.5px solid #000000;
+  border-radius: 12px;
+  box-shadow: 3px 3px 0px #000000;
 }
 
 .company-header-logo {
   width: 68px;
   height: 68px;
   object-fit: contain;
-  border-radius: 10px;
-  border: 1px solid rgba(255, 255, 255, 0.08);
-  background: rgba(255, 255, 255, 0.05);
+  border-radius: 8px;
+  border: 1.5px solid #000000;
+  background: #ffffff;
 }
 .company-header-fallback {
   width: 68px;
   height: 68px;
-  border-radius: 10px;
-  background: linear-gradient(135deg, rgba(99, 102, 241, 0.25) 0%, rgba(124, 58, 237, 0.25) 100%);
-  color: #a78bfa;
-  font-weight: 700;
+  border-radius: 8px;
+  background: #E2FB46;
+  color: #000000;
+  font-weight: 800;
   font-size: 1.6rem;
   display: flex;
   align-items: center;
   justify-content: center;
-  border: 1px solid rgba(124, 58, 237, 0.25);
+  border: 1.5px solid #000000;
 }
 
 .company-prose {
   white-space: pre-line;
   line-height: 1.7;
-  color: #c4c4cf;
+  color: #27272a;
   font-size: 0.95rem;
 }
 
 .company-job-card {
-  background-color: rgba(255, 255, 255, 0.03);
-  border: 1px solid rgba(255, 255, 255, 0.07);
-  border-left: 4px solid #7c3aed !important;
-  transition: all 0.2s ease;
+  background-color: #ffffff;
+  border: 1.5px solid #000000 !important;
+  border-left: 5px solid #E2FB46 !important;
+  border-radius: 12px;
+  box-shadow: 3px 3px 0px #000000 !important;
+  transition: all 0.15s ease;
 }
 .company-job-card:hover {
-  transform: translateY(-2px);
-  box-shadow: 0 10px 24px rgba(124, 58, 237, 0.12) !important;
-  border-color: rgba(124, 58, 237, 0.4);
+  transform: translate(-2px, -2px);
+  box-shadow: 5px 5px 0px #000000 !important;
 }
 
 .detail-pill {
-  background: rgba(255, 255, 255, 0.05);
-  color: #c4c4cf;
-  border: 1px solid rgba(255, 255, 255, 0.08);
+  background: #ffffff;
+  color: #000000;
+  border: 1.5px solid #000000;
+  font-weight: 600;
 }
 
 .hover-primary:hover {
-  color: #a78bfa !important;
+  color: #000000 !important;
+  text-decoration: underline;
 }
 
 .salary-highlight {
-  font-weight: 700;
-  color: #34d399;
+  font-weight: 800;
+  color: #000000;
   font-size: 0.95rem;
 }
 </style>

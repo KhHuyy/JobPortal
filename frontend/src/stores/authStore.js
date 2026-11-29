@@ -53,6 +53,23 @@ export const useAuthStore = defineStore('auth', () => {
     localStorage.setItem('user', JSON.stringify(data.user))
   }
 
+  function setDemoUser(demoRole = 'candidate') {
+    const demoData = {
+      token: 'demo-jwt-token-' + Date.now(),
+      user: {
+        id: demoRole === 'recruiter' ? 888 : (demoRole === 'admin' ? 999 : 777),
+        name: demoRole === 'recruiter' ? 'TechCorp Recruiter (Demo)' : (demoRole === 'admin' ? 'System Admin (Demo)' : 'Huỳnh Khánh Huy (Demo)'),
+        email: demoRole === 'recruiter' ? 'recruiter@techcorp.vn' : (demoRole === 'admin' ? 'admin@jobconnect.vn' : 'huyhuynh28072005@gmail.com'),
+        role: demoRole,
+        phone: '0912 345 678',
+        title: demoRole === 'recruiter' ? 'Head of Talent Acquisition' : 'Full Stack Vue / Laravel Developer',
+        bio: 'Tài khoản trải nghiệm giao diện Demo trực tiếp trên Vercel.',
+      }
+    }
+    setAuth(demoData)
+    return demoData
+  }
+
   function clearAuth() {
     token.value = null
     user.value = null
@@ -63,7 +80,7 @@ export const useAuthStore = defineStore('auth', () => {
   return {
     user, token,
     isAuthenticated, role, isAdmin, isRecruiter, isCandidate,
-    login, register, logout, fetchUser, clearAuth,
+    login, register, logout, fetchUser, clearAuth, setDemoUser,
   }
 })
 

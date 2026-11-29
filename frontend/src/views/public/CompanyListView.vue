@@ -182,69 +182,67 @@ const filteredCompanies = computed(() => {
 }
 
 .company-item-card {
-  background-color: rgba(255, 255, 255, 0.03);
-  border: 1px solid rgba(255, 255, 255, 0.07);
-  border-radius: 14px;
-  transition: all 0.2s ease;
-  backdrop-filter: blur(10px);
+  background-color: #ffffff;
+  border: 1.5px solid #000000;
+  border-radius: 12px;
+  box-shadow: 3px 3px 0px #000000;
+  transition: all 0.15s ease;
 }
 .company-item-card:hover {
-  border-color: rgba(124, 58, 237, 0.4);
-  transform: translateY(-2px);
-  box-shadow: 0 10px 28px rgba(124, 58, 237, 0.12);
-  background: rgba(255, 255, 255, 0.045);
+  transform: translate(-2px, -2px);
+  box-shadow: 5px 5px 0px #000000;
 }
 
 .company-logo-avatar {
   width: 52px;
   height: 52px;
   object-fit: contain;
-  border-radius: 10px;
-  border: 1px solid rgba(255, 255, 255, 0.08);
-  background: rgba(255, 255, 255, 0.05);
+  border-radius: 8px;
+  border: 1.5px solid #000000;
+  background: #ffffff;
 }
 .company-logo-fallback {
   width: 52px;
   height: 52px;
-  border-radius: 10px;
-  background: linear-gradient(135deg, rgba(99, 102, 241, 0.25) 0%, rgba(124, 58, 237, 0.25) 100%);
-  color: #a78bfa;
+  border-radius: 8px;
+  background: #E2FB46;
+  color: #000000;
   font-weight: 800;
   font-size: 1.3rem;
   display: flex;
   align-items: center;
   justify-content: center;
   flex-shrink: 0;
-  border: 1px solid rgba(124, 58, 237, 0.25);
+  border: 1.5px solid #000000;
 }
 
 .company-name-link {
-  color: #f4f4f8;
+  color: #000000;
   text-decoration: none;
-  font-weight: 700;
+  font-weight: 800;
+  font-family: 'Plus Jakarta Sans', sans-serif;
 }
 .company-name-link:hover {
-  color: #a78bfa;
+  text-decoration: underline;
 }
 
 .company-role-pill {
   font-size: 0.78rem;
-  font-weight: 600;
-  color: #a78bfa;
-  background: rgba(124, 58, 237, 0.12);
-  border: 1px solid rgba(124, 58, 237, 0.25);
+  font-weight: 700;
+  color: #000000;
+  background: #E2FB46;
+  border: 1.5px solid #000000;
   border-radius: 6px;
   padding: 0.25rem 0.65rem;
 }
 
 .company-view-link {
   font-size: 0.85rem;
-  font-weight: 600;
-  color: #a78bfa;
+  font-weight: 700;
+  color: #000000;
   text-decoration: none;
 }
 .company-view-link:hover {
-  color: #c4b5fd;
   text-decoration: underline;
 }
 </style>

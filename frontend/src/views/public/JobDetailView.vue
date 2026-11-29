@@ -488,15 +488,16 @@ const deadlineFormatted = computed(() => {
 
 <style scoped>
 .job-detail-page {
-  background-color: #09090f;
-  min-height: 80vh;
+  background-color: #ffffff;
+  min-height: 85vh;
+  color: #000000;
 }
 
 .job-header-card {
-  border: 1px solid rgba(255, 255, 255, 0.07);
-  border-radius: 14px;
-  background: rgba(255, 255, 255, 0.03);
-  backdrop-filter: blur(10px);
+  border: 1.5px solid #000000;
+  border-radius: 12px;
+  background: #ffffff;
+  box-shadow: 3px 3px 0px #000000;
 }
 
 .job-detail-accent {
@@ -504,60 +505,60 @@ const deadlineFormatted = computed(() => {
   left: 0;
   top: 0;
   bottom: 0;
-  width: 3px;
-  border-radius: 3px 0 0 3px;
+  width: 5px;
+  background: #E2FB46;
+  border-right: 1.5px solid #000000;
 }
-.accent-full_time  { background: linear-gradient(180deg, #6366f1, #7c3aed); }
-.accent-remote     { background: linear-gradient(180deg, #22d3ee, #06b6d4); }
-.accent-internship { background: linear-gradient(180deg, #fbbf24, #f59e0b); }
-.accent-part_time  { background: linear-gradient(180deg, #a78bfa, #7c3aed); }
 
 .job-detail-title {
+  font-family: 'Plus Jakarta Sans', sans-serif;
   font-size: clamp(1.4rem, 2.5vw, 1.85rem);
   font-weight: 800;
   letter-spacing: -0.03em;
-  color: #f4f4f8;
+  color: #000000;
 }
 
 .job-type-pill {
   font-size: 0.75rem;
-  font-weight: 600;
+  font-weight: 700;
   padding: 0.25rem 0.65rem;
   border-radius: 6px;
   white-space: nowrap;
+  background: #E2FB46;
+  color: #000000;
+  border: 1.5px solid #000000;
 }
-.job-type-pill.type-full_time { background: rgba(99, 102, 241, 0.15); color: #a5b4fc; border: 1px solid rgba(99, 102, 241, 0.25); }
-.job-type-pill.type-remote    { background: rgba(34, 211, 238, 0.12); color: #22d3ee; border: 1px solid rgba(34, 211, 238, 0.22); }
-.job-type-pill.type-internship{ background: rgba(251, 191, 36, 0.1);  color: #fbbf24; border: 1px solid rgba(251, 191, 36, 0.22); }
-.job-type-pill.type-part_time { background: rgba(167, 139, 250, 0.12); color: #c4b5fd; border: 1px solid rgba(167, 139, 250, 0.22); }
 
 .detail-pill {
-  background: rgba(255, 255, 255, 0.05);
-  color: #c4c4cf;
-  border: 1px solid rgba(255, 255, 255, 0.08);
+  background: #ffffff;
+  color: #000000;
+  border: 1.5px solid #000000;
+  font-size: 0.75rem;
+  font-weight: 600;
+  padding: 0.25rem 0.65rem;
 }
 
 .detail-logo {
   width: 64px;
   height: 64px;
   object-fit: contain;
-  border-radius: 10px;
-  border: 1px solid rgba(255, 255, 255, 0.08);
-  background: rgba(255, 255, 255, 0.05);
+  border-radius: 8px;
+  border: 1.5px solid #000000;
+  background: #ffffff;
 }
 .detail-logo-fallback {
   width: 64px;
   height: 64px;
-  border-radius: 10px;
-  background: linear-gradient(135deg, rgba(99, 102, 241, 0.25) 0%, rgba(124, 58, 237, 0.25) 100%);
-  color: #a78bfa;
+  border-radius: 8px;
+  background: #E2FB46;
+  color: #000000;
   font-weight: 800;
   font-size: 1.6rem;
   display: flex;
   align-items: center;
   justify-content: center;
   flex-shrink: 0;
-  border: 1px solid rgba(124, 58, 237, 0.25);
+  border: 1.5px solid #000000;
 }
 
 /* ── Metrics Grid ─────────────────────── */
@@ -567,8 +568,8 @@ const deadlineFormatted = computed(() => {
   gap: 1rem;
 }
 .metric-cell {
-  background: rgba(255, 255, 255, 0.04);
-  border: 1px solid rgba(255, 255, 255, 0.06);
+  background: #fafafa;
+  border: 1.5px solid #000000;
   border-radius: 8px;
   padding: 0.75rem 0.9rem;
 }
@@ -577,30 +578,32 @@ const deadlineFormatted = computed(() => {
   font-weight: 700;
   text-transform: uppercase;
   letter-spacing: 0.06em;
-  color: #8b8b9e;
+  color: #71717a;
   margin-bottom: 0.2rem;
 }
 .metric-val {
   font-size: 0.95rem;
   font-weight: 800;
+  color: #000000;
 }
 
 /* ── Content Cards ────────────────────── */
 .content-card {
-  border: 1px solid rgba(255, 255, 255, 0.07);
-  border-radius: 14px;
-  background: rgba(255, 255, 255, 0.03);
-  backdrop-filter: blur(10px);
+  border: 1.5px solid #000000;
+  border-radius: 12px;
+  background: #ffffff;
+  box-shadow: 3px 3px 0px #000000;
 }
 .content-heading {
+  font-family: 'Plus Jakarta Sans', sans-serif;
   font-size: 1.05rem;
-  font-weight: 700;
-  color: #f4f4f8;
+  font-weight: 800;
+  color: #000000;
 }
 .prose-content {
   white-space: pre-line;
   line-height: 1.7;
-  color: #c4c4cf;
+  color: #27272a;
   font-size: 0.95rem;
 }
 
@@ -608,11 +611,10 @@ const deadlineFormatted = computed(() => {
 .apply-widget-card {
   position: sticky;
   top: 80px;
-  border: 1px solid rgba(124, 58, 237, 0.3);
-  border-radius: 14px;
-  background: rgba(255, 255, 255, 0.03);
-  box-shadow: 0 10px 30px rgba(124, 58, 237, 0.1);
-  backdrop-filter: blur(10px);
+  border: 1.5px solid #000000;
+  border-radius: 12px;
+  background: #ffffff;
+  box-shadow: 3px 3px 0px #000000;
 }
 
 .company-sidebar-logo {
@@ -620,21 +622,21 @@ const deadlineFormatted = computed(() => {
   height: 56px;
   object-fit: contain;
   border-radius: 8px;
-  border: 1px solid rgba(255, 255, 255, 0.08);
-  background: rgba(255, 255, 255, 0.05);
+  border: 1.5px solid #000000;
+  background: #ffffff;
 }
 .company-sidebar-fallback {
   width: 56px;
   height: 56px;
   border-radius: 8px;
-  background: linear-gradient(135deg, rgba(99, 102, 241, 0.25) 0%, rgba(124, 58, 237, 0.25) 100%);
-  color: #a78bfa;
+  background: #E2FB46;
+  color: #000000;
   font-weight: 800;
   font-size: 1.5rem;
   display: flex;
   align-items: center;
   justify-content: center;
-  border: 1px solid rgba(124, 58, 237, 0.25);
+  border: 1.5px solid #000000;
 }
 
 .related-job-item:last-child {
