@@ -94,7 +94,7 @@
               v-model="form.name"
               type="text"
               class="field-input"
-              placeholder="your full name"
+              placeholder="Your full name"
               required
               autocomplete="name"
             />
@@ -107,7 +107,7 @@
               v-model="form.email"
               type="email"
               class="field-input"
-              placeholder="your email address"
+              placeholder="Your email address"
               required
               autocomplete="email"
             />

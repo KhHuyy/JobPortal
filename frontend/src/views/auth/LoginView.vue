@@ -71,7 +71,7 @@
               v-model="form.email"
               type="email"
               class="field-input"
-              placeholder="your email address"
+              placeholder="Your email address"
               required
               autocomplete="email"
             />

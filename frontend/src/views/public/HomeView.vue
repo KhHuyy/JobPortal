@@ -258,9 +258,7 @@ function formatSalary(job) {
             <button @click="quickSearch('Frontend')" class="hero-tag-pill">Frontend</button>
             <button @click="quickSearch('Backend')" class="hero-tag-pill">Backend</button>
             <button @click="quickSearch('Design')" class="hero-tag-pill">Design</button>
-            <button @click="quickSearch('Remote')" class="hero-tag-pill">
-              <i class="bi bi-arrow-up-right me-1"></i> Remote
-            </button>
+            <button @click="quickSearch('Remote')" class="hero-tag-pill">Remote</button>
             <button @click="quickSearch('Operations')" class="hero-tag-pill">Operations</button>
           </div>
 
