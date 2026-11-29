@@ -297,7 +297,7 @@ function formatSalary(job) {
               </div>
               <h4 class="val-prop-title text-white mb-2">Apply to humans</h4>
               <p class="val-prop-desc text-muted mb-0">
-                72% of applications are never seen by a human. With JobConnect you skip the line and go direct to the hiring team.
+                Most applications get lost in crowded inboxes. With JobConnect, your profile goes directly to the hiring team.
               </p>
             </div>
           </div>
@@ -325,7 +325,7 @@ function formatSalary(job) {
                   <i class="bi bi-lightning-charge-fill text-dark"></i>
                 </div>
               </div>
-              <h4 class="val-prop-title text-white mb-2">Real time feedback</h4>
+              <h4 class="val-prop-title text-white mb-2">Real-time feedback</h4>
               <p class="val-prop-desc text-muted mb-0">
                 Don't get ghosted! Get feedback &amp; notifications with every application, so that you're never left wondering.
               </p>
@@ -453,15 +453,15 @@ function formatSalary(job) {
           </div>
 
           <h2 class="cta-banner-title mb-2">
-            Your one stop job shop.
+            Your one-stop job shop.
           </h2>
           <p class="cta-banner-sub mb-4">
-            Join to apply to 100's of the best start up jobs.
+            Join to explore verified tech roles and track every application.
           </p>
 
           <div class="d-flex justify-content-center gap-3 flex-wrap">
             <router-link to="/register" class="btn btn-lime btn-lg px-4 fw-bold">
-              Sign Up Free
+              Sign up free
             </router-link>
             <router-link to="/companies" class="btn btn-white-card btn-lg px-4 fw-bold">
               Join as a company
@@ -475,6 +475,12 @@ function formatSalary(job) {
 </template>
 
 <style scoped>
+.parallel-home {
+  overflow-x: hidden;
+  width: 100%;
+  position: relative;
+}
+
 /* ══════════════════════════════════════════════
    HERO: Parallel Grid & Iridescent Glow
    ══════════════════════════════════════════════ */
@@ -485,6 +491,8 @@ function formatSalary(job) {
   align-items: center;
   position: relative;
   padding: 4rem 0;
+  overflow: hidden;
+  contain: paint;
 }
 
 /* Subtle grid texture */
@@ -502,10 +510,10 @@ function formatSalary(job) {
 /* Iridescent Mesh Gradients at bottom corners */
 .hero-mesh-left {
   position: absolute;
-  width: 550px;
-  height: 450px;
-  bottom: -100px;
-  left: -80px;
+  width: 500px;
+  height: 400px;
+  bottom: 0;
+  left: 0;
   background: radial-gradient(circle, rgba(199, 210, 254, 0.55) 0%, rgba(224, 231, 255, 0.2) 50%, transparent 75%);
   border-radius: 50%;
   filter: blur(40px);
@@ -514,11 +522,11 @@ function formatSalary(job) {
 }
 .hero-mesh-right {
   position: absolute;
-  width: 550px;
-  height: 450px;
-  bottom: -100px;
-  right: -80px;
-  background: radial-gradient(circle, rgba(226, 251, 70, 0.5) 0%, rgba(254, 240, 138, 0.25) 50%, transparent 75%);
+  width: 500px;
+  height: 400px;
+  bottom: 0;
+  right: 0;
+  background: radial-gradient(circle, rgba(226, 251, 70, 0.45) 0%, rgba(254, 240, 138, 0.2) 50%, transparent 75%);
   border-radius: 50%;
   filter: blur(40px);
   pointer-events: none;
@@ -699,6 +707,12 @@ function formatSalary(job) {
 .section-pitch-black {
   background-color: #000000;
   color: #ffffff;
+  position: relative;
+  z-index: 5;
+  width: 100%;
+  margin: 0;
+  overflow: hidden;
+  box-sizing: border-box;
 }
 .val-prop-heading {
   font-size: clamp(2.4rem, 4.5vw, 3.8rem);

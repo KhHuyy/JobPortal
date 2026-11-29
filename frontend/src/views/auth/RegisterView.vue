@@ -3,8 +3,7 @@
     <!-- Left Panel: Pitch Black Neo-Editorial with Parallel Stickers -->
     <div class="auth-left">
       <!-- Floating stickers -->
-      <div class="sticker-coin sticker-top-right">↗</div>
-      <div class="sticker-coin sticker-bot-right">F</div>
+      <router-link to="/" class="sticker-coin sticker-top-right text-decoration-none" title="Back to home">↗</router-link>
 
       <router-link to="/" class="auth-brand">
         <span class="brand-text">jobconnect</span>
@@ -12,7 +11,7 @@
 
       <div class="auth-left-body">
         <div class="auth-pill-tag">
-          <span class="pill-dot"></span> Join 12,000+ top engineers &amp; startups
+          <span class="pill-dot"></span> Direct Tech Hiring &amp; ATS Platform
         </div>
         <h2 class="auth-headline">Discover verified tech roles.<br>Track every step.</h2>
         <p class="auth-subline">Connect directly with leading tech employers and follow your application status in real time&mdash;from submission to offer.</p>
@@ -20,7 +19,7 @@
         <ul class="auth-features">
           <li>
             <i class="bi bi-arrow-up-right-circle-fill"></i>
-            <span><strong>Apply to humans:</strong> 72% skip the line straight to hiring leads.</span>
+            <span><strong>Apply to humans:</strong> Connect directly with verified hiring teams.</span>
           </li>
           <li>
             <i class="bi bi-lightning-charge-fill"></i>
@@ -28,7 +27,7 @@
           </li>
           <li>
             <i class="bi bi-check-all"></i>
-            <span><strong>Real time feedback:</strong> Never get ghosted on your submissions.</span>
+            <span><strong>Real-time feedback:</strong> Track every status update on your applications.</span>
           </li>
         </ul>
       </div>
@@ -522,6 +521,8 @@ function handleQuickDemo(role) {
 .field-eye:hover { color: #000000; }
 
 .auth-submit-btn {
+  background-color: #E2FB46 !important;
+  color: #000000 !important;
   font-weight: 800;
   font-size: 1rem;
   border: 1.5px solid #000000 !important;
@@ -529,6 +530,8 @@ function handleQuickDemo(role) {
   border-radius: 8px !important;
 }
 .auth-submit-btn:hover:not(:disabled) {
+  background-color: #d4f728 !important;
+  color: #000000 !important;
   transform: translate(-1px, -1px);
   box-shadow: 4px 4px 0px #000000 !important;
 }

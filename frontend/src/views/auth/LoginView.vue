@@ -3,8 +3,7 @@
     <!-- Left Panel: Pitch Black Neo-Editorial with Parallel Stickers -->
     <div class="auth-left">
       <!-- Floating stickers -->
-      <div class="sticker-coin sticker-top-right">↗</div>
-      <div class="sticker-coin sticker-bot-right">F</div>
+      <router-link to="/" class="sticker-coin sticker-top-right text-decoration-none" title="Back to home">↗</router-link>
 
       <router-link to="/" class="auth-brand">
         <span class="brand-text">jobconnect</span>
@@ -20,7 +19,7 @@
         <ul class="auth-features">
           <li>
             <i class="bi bi-shield-check"></i>
-            <span><strong>Verified Workspaces:</strong> High-trust verified startups and engineering teams.</span>
+            <span><strong>Verified Workspaces:</strong> High-trust verified companies and engineering teams.</span>
           </li>
           <li>
             <i class="bi bi-kanban"></i>
@@ -431,6 +430,8 @@ function showForgotNotice() {
 .field-eye:hover { color: #000000; }
 
 .auth-submit-btn {
+  background-color: #E2FB46 !important;
+  color: #000000 !important;
   font-weight: 800;
   font-size: 1rem;
   border: 1.5px solid #000000 !important;
@@ -438,6 +439,8 @@ function showForgotNotice() {
   border-radius: 8px !important;
 }
 .auth-submit-btn:hover:not(:disabled) {
+  background-color: #d4f728 !important;
+  color: #000000 !important;
   transform: translate(-1px, -1px);
   box-shadow: 4px 4px 0px #000000 !important;
 }
