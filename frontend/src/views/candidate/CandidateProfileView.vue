@@ -1,4 +1,4 @@
-﻿<template>
+<template>
   <div class="container py-4">
     <!-- Welcome Header Strip -->
     <div class="welcome-header-card p-4 mb-4">

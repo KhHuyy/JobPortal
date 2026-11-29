@@ -24,6 +24,8 @@ const FALLBACK_COMPANIES = [
   { id: 13, name: 'PetroDigital Automation', slug: 'vng-corporation', city: 'Vung Tau', is_verified: true, open_jobs_count: 3, description: 'Specialized industrial automation, maritime logistics software and SCADA monitoring systems provider.', logo: null },
   { id: 14, name: 'Dong Nai Smart Tech', slug: 'techcorp-vietnam', city: 'Bien Hoa', is_verified: true, open_jobs_count: 5, description: 'Smart manufacturing and industrial supply-chain software engineering hub located in Bien Hoa industrial cluster.', logo: null },
   { id: 15, name: 'Webflow Global', slug: 'techcorp-vietnam', city: 'Remote', is_verified: true, open_jobs_count: 12, description: 'Visual web development platform enabling millions of designers and teams worldwide to build production-grade web applications.', logo: null },
+  { id: 16, name: 'Navigos Search Vietnam', slug: 'navigos-search-vietnam', city: 'Ho Chi Minh City', is_verified: true, open_jobs_count: 5, description: 'Vietnams leading executive search and HR solutions provider (part of en world Japan), specializing in tech recruitment, talent acquisition, and HR advisory.', logo: null },
+  { id: 17, name: 'Talentnet Corporation', slug: 'talentnet-corporation', city: 'Hanoi', is_verified: true, open_jobs_count: 4, description: 'Premier HR consulting and workforce management firm providing comprehensive payroll, HR outsourcing, and executive headhunting.', logo: null },
 ]
 
 onMounted(async () => {

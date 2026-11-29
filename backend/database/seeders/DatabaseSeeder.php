@@ -48,6 +48,7 @@ class DatabaseSeeder extends Seeder
             'Flutter', 'React Native', 'Figma', 'SQL', 'Machine Learning',
             'TensorFlow', 'PyTorch', 'Spring Boot', '.NET', 'C#',
             'C++', 'Rust', 'GraphQL', 'REST API', 'Terraform',
+            'Talent Acquisition', 'HR Management', 'Executive Search', 'People Operations',
         ];
         foreach ($skillNames as $name) {
             Skill::firstOrCreate(['slug' => Str::slug($name)], ['name' => $name, 'slug' => Str::slug($name)]);
@@ -262,6 +263,24 @@ class DatabaseSeeder extends Seeder
                     'address'      => 'Softech Park, 15 Le Van Hien Street, Ngu Hanh Son District',
                     'city'         => 'Da Nang',
                     'description'  => "NashTech is a UK-headquartered global technology company with a large Vietnam delivery center. We provide software development, cloud, data, and digital transformation services to clients across the UK, Australia, and Asia-Pacific.",
+                    'is_verified'  => true,
+                ],
+            ],
+            // Index 10 — Specialized HR & Executive Search Leader
+            [
+                'user' => [
+                    'name' => 'Ngoc Thao Vu', 'email' => 'hr@navigossearch.vn',
+                    'phone' => '+84-900-100-011',
+                ],
+                'company' => [
+                    'name'         => 'Navigos Search Vietnam',
+                    'slug'         => 'navigos-search-vietnam',
+                    'tax_code'     => 'NS-2024-88219',
+                    'website'      => 'https://www.navigossearch.com',
+                    'company_size' => '200-500 employees',
+                    'address'      => 'Vinatex Building, 39 Ben Van Don, District 4',
+                    'city'         => 'Ho Chi Minh City',
+                    'description'  => "Navigos Search is Vietnam's leading executive search and HR solutions provider (part of en world Japan). We specialize in IT & Tech recruitment, executive headhunting, RPO (Recruitment Process Outsourcing), and HR operational consulting across Southeast Asia.",
                     'is_verified'  => true,
                 ],
             ],
@@ -525,7 +544,7 @@ class DatabaseSeeder extends Seeder
                 'desc' => "Lead cross-functional teams to deliver complex software projects.\n\n- Full SDLC lifecycle management\n- Coordinate engineering, design, and product\n- Run Agile ceremonies\n- Risk mitigation",
                 'req' => "- 5+ years technical PM\n- PMP/CSM certification preferred\n- Agile/Scrum expert\n- JIRA/Confluence proficiency\n- Technical software background a plus",
                 'ben' => "- Premium salary + quarterly bonuses\n- 20 days leave\n- Health and life insurance\n- Executive leadership training\n- 3 office / 2 remote",
-                'deadline' => 35, 'status' => 'pending', 'views' => 0,
+                'deadline' => 35, 'status' => 'active', 'views' => 125,
                 'skills' => ['agile', 'scrum'],
             ],
             [
@@ -856,6 +875,54 @@ class DatabaseSeeder extends Seeder
                 'deadline' => -20, 'status' => 'closed', 'views' => 145,
                 'skills' => ['agile', 'scrum'],
             ],
+            // Index 34 — Navigos Search (active)
+            [
+                'ci' => 10, 'cat' => 'hr-operations', 'title' => 'Senior IT Talent Acquisition Lead',
+                'slug' => 'senior-it-talent-acquisition-navigos', 'type' => 'full_time', 'level' => 'Senior (5+ Years)',
+                'smin' => 1600, 'smax' => 2800, 'neg' => true, 'loc' => 'Ho Chi Minh City',
+                'addr' => 'Vinatex Building, 39 Ben Van Don, District 4, HCMC', 'vac' => 2,
+                'desc' => "Lead high-volume and executive tech talent acquisition for top tier software and fintech partners.\n\n- Partner with CTOs and Engineering Directors to identify niche technical profiles\n- Oversee full-cycle tech recruitment across Golang, Java, Cloud, and AI engineering\n- Optimize ATS workflows, candidate sourcing strategies, and technical screening pipelines\n- Drive employer branding and tech community engagement",
+                'req' => "- 5+ years experience in technical recruitment or IT headhunting\n- Strong network in Vietnam tech community\n- Excellent knowledge of modern software stacks and engineering roles\n- Fluency in English and Vietnamese\n- Data-driven mindset with ATS metrics proficiency",
+                'ben' => "- Attractive commission & placement bonuses\n- Hybrid work flexibility (2 days WFH)\n- International training programs with en world Japan\n- Premium healthcare for employee & family",
+                'deadline' => 45, 'status' => 'active', 'views' => 210,
+                'skills' => ['talent-acquisition', 'hr-management', 'agile'],
+            ],
+            // Index 35 — Navigos Search (active)
+            [
+                'ci' => 10, 'cat' => 'hr-operations', 'title' => 'HR Operations & People Experience Lead',
+                'slug' => 'hr-operations-people-lead-navigos', 'type' => 'full_time', 'level' => '3-5 Years',
+                'smin' => 1400, 'smax' => 2400, 'neg' => false, 'loc' => 'Ho Chi Minh City',
+                'addr' => 'Vinatex Building, 39 Ben Van Don, District 4, HCMC', 'vac' => 1,
+                'desc' => "Manage end-to-end People Operations, onboarding excellence, and workforce experience.\n\n- Design and execute frictionless onboarding and offboarding workflows\n- Manage HRIS platforms, benefits administration, and labor compliance\n- Coordinate internal culture programs, employee feedback cycles, and wellness initiatives\n- Partner with leadership to refine hybrid work policies",
+                'req' => "- 3-5 years experience in HR operations or People Experience\n- Deep knowledge of Vietnam Labor Code and compliance regulations\n- High empathy and excellent cross-functional communication\n- Experience with modern HR software and self-service portals",
+                'ben' => "- 16 annual leave days\n- Full insurance on gross salary\n- Annual team retreats and wellbeing stipends",
+                'deadline' => 38, 'status' => 'active', 'views' => 165,
+                'skills' => ['hr-management', 'people-operations'],
+            ],
+            // Index 36 — Navigos Search (active)
+            [
+                'ci' => 10, 'cat' => 'hr-operations', 'title' => 'Executive Tech Recruiter & Headhunter',
+                'slug' => 'executive-tech-recruiter-navigos', 'type' => 'full_time', 'level' => 'Senior (5+ Years)',
+                'smin' => 1800, 'smax' => 3200, 'neg' => true, 'loc' => 'Hanoi',
+                'addr' => 'Gelex Tower, 52 Le Dai Hanh, Hai Ba Trung District, Hanoi', 'vac' => 1,
+                'desc' => "Spearhead C-level and Staff/Principal Engineering executive searches across North Vietnam.\n\n- Build relationships with senior engineering leaders (VPs, Heads of Tech, Architects)\n- Provide strategic talent mapping and market intelligence to client boards\n- Manage confidential candidate pipelines and compensation negotiations",
+                'req' => "- 5+ years executive search / tech recruitment experience\n- Track record of successful senior placements (\$50k+ compensation)\n- Outstanding consultative negotiation skills",
+                'ben' => "- Top tier commission structure\n- International travel allowance\n- High autonomy executive practice",
+                'deadline' => 40, 'status' => 'active', 'views' => 195,
+                'skills' => ['talent-acquisition', 'executive-search'],
+            ],
+            // Index 37 — MoMo HRBP (active)
+            [
+                'ci' => 5, 'cat' => 'hr-operations', 'title' => 'HR Business Partner (Fintech & Technology)',
+                'slug' => 'hr-business-partner-tech-momo', 'type' => 'full_time', 'level' => '3-5 Years',
+                'smin' => 1500, 'smax' => 2600, 'neg' => false, 'loc' => 'Ho Chi Minh City',
+                'addr' => 'eTown 2, 364 Cong Hoa Street, Tan Binh District, HCMC', 'vac' => 1,
+                'desc' => "Partner directly with MoMo's Core Banking and Payments engineering teams.\n\n- Align workforce planning with engineering product roadmaps\n- Drive quarterly performance calibration, retention plans, and promotion cycles\n- Address team health, career progression, and technical training budgets",
+                'req' => "- 3+ years HRBP experience in fast-growth tech/fintech companies\n- Deep understanding of software engineering career ladders\n- Strong analytical problem solving and conflict resolution skills",
+                'ben' => "- MoMo financial wellbeing bonuses + stock options\n- 15 days leave + birthday leave\n- State-of-the-art tech campus in Tan Binh",
+                'deadline' => 30, 'status' => 'active', 'views' => 180,
+                'skills' => ['hr-management', 'talent-acquisition'],
+            ],
         ];
 
         $allJobs = [];
@@ -1162,6 +1229,16 @@ class DatabaseSeeder extends Seeder
             ['ji' => 0,  'ci' => 24, 'cv' => 'cvs/dieu_linh_resume.pdf',   'status' => 'pending',
              'note' => null,
              'letter' => "Dear TechCorp,\n\nI apply for the Junior Full-Stack Developer role. My 3 years building Laravel/Node APIs in startup environments has prepared me well for enterprise product development.\n\nBest, Dieu Linh Truong"],
+
+            // Phuong Nam Le (23) — Scrum/PM applied to Navigos TA Lead
+            ['ji' => 34, 'ci' => 23, 'cv' => 'cvs/phuong_nam_resume.pdf',  'status' => 'reviewed',
+             'note' => 'Strong Agile delivery background, transitioning into Technical Recruiting lead.',
+             'letter' => "Dear Navigos Search,\n\nI am excited to apply for the Senior IT Talent Acquisition Lead role. With my technical project background and deep connections in the developer community, I can bridge tech requirements with top talent.\n\nBest regards, Phuong Nam Le"],
+
+            // Quynh Chi Ngo (19) — Marketing/HR applied to MoMo HRBP
+            ['ji' => 37, 'ci' => 19, 'cv' => 'cvs/quynh_chi_resume.pdf',   'status' => 'interview',
+             'note' => 'Excellent communication and tech employer branding track record. Interview scheduled.',
+             'letter' => "Dear MoMo,\n\nI am applying for the HR Business Partner position. My background in talent growth and engineering communication makes me passionate about fostering engineering culture at scale.\n\nBest regards, Quynh Chi Ngo"],
         ];
 
         foreach ($appsData as $app) {

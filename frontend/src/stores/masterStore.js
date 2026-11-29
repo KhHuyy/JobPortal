@@ -11,6 +11,8 @@ const DEFAULT_CATEGORIES = [
   { id: 6, name: 'Mobile Development', slug: 'mobile-development', icon: 'bi-phone' },
   { id: 7, name: 'Cybersecurity', slug: 'cybersecurity', icon: 'bi-lock' },
   { id: 8, name: 'Finance & Banking', slug: 'finance-banking', icon: 'bi-bank' },
+  { id: 9, name: 'Marketing & Growth', slug: 'marketing-growth', icon: 'bi-megaphone' },
+  { id: 10, name: 'HR & Operations', slug: 'hr-operations', icon: 'bi-people' },
 ]
 
 const DEFAULT_SKILLS = [
@@ -54,6 +56,10 @@ const DEFAULT_SKILLS = [
   { id: 38, name: 'GraphQL', slug: 'graphql' },
   { id: 39, name: 'REST API', slug: 'rest-api' },
   { id: 40, name: 'Terraform', slug: 'terraform' },
+  { id: 41, name: 'Talent Acquisition', slug: 'talent-acquisition' },
+  { id: 42, name: 'HR Management', slug: 'hr-management' },
+  { id: 43, name: 'Executive Search', slug: 'executive-search' },
+  { id: 44, name: 'People Operations', slug: 'people-operations' },
 ]
 
 const DEFAULT_CITIES = [
