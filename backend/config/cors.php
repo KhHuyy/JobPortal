@@ -17,7 +17,7 @@ return [
 
     'allowed_methods' => ['*'],
 
-    'allowed_origins' => explode(',', env('FRONTEND_URL', 'http://localhost:5173')),
+    'allowed_origins' => explode(',', env('FRONTEND_URL', 'http://localhost:5173,https://job-portal-jade-iota-88.vercel.app')),
 
     'allowed_origins_patterns' => ['#^https://.*\.vercel\.app$#'],
 
