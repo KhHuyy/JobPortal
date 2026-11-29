@@ -251,7 +251,6 @@ watch(() => route.query, (newQuery) => {
         </nav>
         <div class="d-flex flex-column flex-md-row justify-content-between align-items-md-end gap-3 pb-3 border-bottom">
           <div>
-            <div class="jobs-eyebrow">Positions &amp; Careers</div>
             <h1 class="jobs-title-lg mb-1">Find your next engineering role</h1>
             <p class="jobs-subtitle mb-0">Direct access to verified tech teams — transparent compensation and direct contact.</p>
           </div>

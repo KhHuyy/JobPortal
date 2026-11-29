@@ -210,7 +210,7 @@ a:hover { color: var(--bs-link-hover-color); }
   background-color: #ffffff;
   transition: all 0.18s ease;
 }
-.form-control::placeholder { color: #888888; }
+.form-control::placeholder { color: #71717a; opacity: 1; }
 .form-control:focus,
 .form-select:focus {
   border-color: #000000;
@@ -219,6 +219,33 @@ a:hover { color: var(--bs-link-hover-color); }
   color: #000000;
 }
 .form-label { color: #000000; font-weight: 700; font-size: 0.825rem; }
+
+/* ── Typography & Browser Surface Polish ─ */
+input, textarea, [contenteditable="true"] {
+  caret-color: #000000;
+}
+
+:focus-visible {
+  outline: 2px solid #000000 !important;
+  outline-offset: 2px !important;
+}
+
+.table, .count-num, .stat-value, .salary, .salary-val, .metric-val {
+  font-variant-numeric: tabular-nums;
+}
+
+a {
+  text-underline-offset: 3px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
 
 /* ── Badges & Pills ───────────────────── */
 .badge {

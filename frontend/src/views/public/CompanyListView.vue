@@ -53,7 +53,6 @@ const filteredCompanies = computed(() => {
 
       <div class="d-flex flex-column flex-md-row justify-content-between align-items-md-end gap-3 mb-4 pb-3 border-bottom">
         <div>
-          <div class="companies-eyebrow">Engineering Directory</div>
           <h1 class="companies-title-lg mb-1">Verified Tech Employers</h1>
           <p class="companies-subtitle mb-0">Discover top engineering cultures, verified tech stacks, and open positions.</p>
         </div>
