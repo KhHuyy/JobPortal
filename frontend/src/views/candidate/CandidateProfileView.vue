@@ -1,4 +1,4 @@
-<template>
+﻿<template>
   <div class="container py-4">
     <!-- Welcome Header Strip -->
     <div class="welcome-header-card p-4 mb-4">
@@ -122,36 +122,24 @@
                 </div>
               </div>
 
-              <div class="d-flex gap-2 mt-4">
+              <div class="d-flex align-items-center justify-content-between gap-2 mt-4">
                 <button type="submit" class="btn btn-primary px-4" :disabled="saving">
                   <span v-if="saving" class="spinner-border spinner-border-sm me-2"></span>
                   <i v-else class="bi bi-save me-2"></i>
                   {{ saving ? 'Saving...' : 'Save Profile' }}
                 </button>
+                <button
+                  type="button"
+                  class="btn btn-link text-danger text-decoration-none small px-0"
+                  @click="confirmDeleteAccount"
+                  :disabled="deletingAccount"
+                >
+                  <span v-if="deletingAccount" class="spinner-border spinner-border-sm me-1"></span>
+                  <i v-else class="bi bi-trash3 me-1"></i>
+                  {{ deletingAccount ? 'Deleting...' : 'Delete Account' }}
+                </button>
               </div>
             </form>
-          </div>
-        </div>
-
-        <!-- Danger Zone: Delete Account -->
-        <div class="card border-danger-subtle bg-danger-subtle bg-opacity-10 shadow-sm rounded-4 mt-4">
-          <div class="card-body p-4">
-            <h6 class="fw-bold text-danger mb-2">
-              <i class="bi bi-exclamation-triangle-fill me-2"></i>Danger Zone
-            </h6>
-            <p class="text-muted small mb-3">
-              Once you delete your account, your candidate profile, submitted applications, and saved jobs will be permanently deleted. This action cannot be reversed.
-            </p>
-            <button
-              type="button"
-              class="btn btn-outline-danger btn-sm fw-semibold"
-              @click="confirmDeleteAccount"
-              :disabled="deletingAccount"
-            >
-              <span v-if="deletingAccount" class="spinner-border spinner-border-sm me-1"></span>
-              <i v-else class="bi bi-trash3 me-1"></i>
-              {{ deletingAccount ? 'Deleting...' : 'Delete My Account' }}
-            </button>
           </div>
         </div>
       </div>
@@ -171,8 +159,8 @@
             </div>
             <p class="text-muted small mb-0">
               <strong>{{ completeness }}%</strong> complete
-              <span v-if="completeness < 100" class="ms-1">— keep going!</span>
-              <span v-else class="ms-1 text-success">— great job!</span>
+              <span v-if="completeness < 100" class="ms-1">â€” keep going!</span>
+              <span v-else class="ms-1 text-success">â€” great job!</span>
             </p>
 
             <ul class="list-unstyled mt-3 small">
@@ -371,7 +359,7 @@ onMounted(async () => {
       avatarPreview: avatarPreview.value,
     }))
   } catch {
-    // Graceful offline fallback — keep cached values
+    // Graceful offline fallback â€” keep cached values
     if (!profile.value) {
       profile.value = { user: authStore.user || {} }
     }
@@ -477,22 +465,13 @@ const userInitials = computed(() => {
 const deletingAccount = ref(false)
 
 async function confirmDeleteAccount() {
-  const confirmed = confirm(
-    'Are you sure you want to permanently delete your account?\nAll your profile information, job applications, and saved jobs will be lost forever.'
-  )
-  if (!confirmed) return
-
-  const doubleConfirm = prompt('To confirm permanent deletion, please type "DELETE":')
-  if (doubleConfirm !== 'DELETE') {
-    alert('Account deletion cancelled.')
-    return
-  }
+  if (!window.confirm('Are you sure you want to delete your account?\nThis will permanently remove your profile, applications, and saved jobs.')) return
 
   deletingAccount.value = true
   try {
     await api.delete('/auth/account')
-    await authStore.logout()
-    router.push('/')
+    authStore.clearAuth()
+    router.push('/login')
   } catch (err) {
     alert(err.response?.data?.message || 'Failed to delete account. Please try again.')
   } finally {
