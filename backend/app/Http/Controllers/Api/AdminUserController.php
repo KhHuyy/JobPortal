@@ -16,7 +16,8 @@ class AdminUserController extends Controller
     public function index(Request $request): JsonResponse
     {
         $query = User::with(['candidateProfile', 'company:id,user_id,name,slug,is_verified'])
-            ->orderByDesc('created_at');
+            ->orderByDesc('created_at')
+            ->orderByDesc('id');
 
         if ($request->filled('role')) {
             $query->where('role', $request->role);

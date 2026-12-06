@@ -126,6 +126,62 @@ class AdminManagementTest extends TestCase
             ->assertJsonPath('success', true);
     }
 
+    public function test_admin_users_pagination_returns_all_roles_across_pages(): void
+    {
+        $admin = $this->admin();
+        User::factory()->count(5)->create(['role' => 'recruiter', 'status' => 'active']);
+        User::factory()->count(15)->create(['role' => 'candidate', 'status' => 'active']);
+
+        // Total = 1 admin + 5 recruiters + 15 candidates = 21 users
+        $page1 = $this->actingAs($admin, 'sanctum')
+            ->getJson('/api/admin/users?page=1');
+
+        $page1->assertStatus(200)
+            ->assertJsonPath('data.current_page', 1)
+            ->assertJsonPath('data.last_page', 2)
+            ->assertJsonPath('data.per_page', 15)
+            ->assertJsonPath('data.total', 21)
+            ->assertJsonPath('data.from', 1)
+            ->assertJsonPath('data.to', 15);
+
+        $page2 = $this->actingAs($admin, 'sanctum')
+            ->getJson('/api/admin/users?page=2');
+
+        $page2->assertStatus(200)
+            ->assertJsonPath('data.current_page', 2)
+            ->assertJsonPath('data.from', 16)
+            ->assertJsonPath('data.to', 21);
+
+        $ids1 = collect($page1->json('data.data'))->pluck('id');
+        $ids2 = collect($page2->json('data.data'))->pluck('id');
+        $rolesAll = collect($page1->json('data.data'))
+            ->merge($page2->json('data.data'))
+            ->pluck('role')
+            ->unique()
+            ->values();
+
+        $this->assertCount(15, $ids1);
+        $this->assertCount(6, $ids2);
+        $this->assertTrue($ids1->intersect($ids2)->isEmpty());
+        $this->assertEqualsCanonicalizing(['admin', 'recruiter', 'candidate'], $rolesAll->all());
+    }
+
+    public function test_admin_users_pagination_works_with_role_and_keyword_filters(): void
+    {
+        $admin = $this->admin();
+        User::factory()->create(['name' => 'Alpha Recruiter', 'email' => 'alpha.rec@example.com', 'role' => 'recruiter']);
+        User::factory()->create(['name' => 'Beta Candidate', 'email' => 'alpha.cand@example.com', 'role' => 'candidate']);
+
+        $res = $this->actingAs($admin, 'sanctum')
+            ->getJson('/api/admin/users?role=recruiter&keyword=alpha&page=1');
+
+        $res->assertStatus(200)
+            ->assertJsonPath('data.total', 1)
+            ->assertJsonPath('data.current_page', 1)
+            ->assertJsonCount(1, 'data.data')
+            ->assertJsonPath('data.data.0.email', 'alpha.rec@example.com');
+    }
+
     public function test_admin_can_ban_user(): void
     {
         $admin     = $this->admin();

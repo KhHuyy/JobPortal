@@ -223,21 +223,67 @@
 
       <!-- ── TAB: Users ── -->
       <div v-if="activeTab === 'users'">
-        <div class="row g-2 mb-3">
-          <div class="col-md-4">
-            <select v-model="userRoleFilter" class="form-select form-select-sm" @change="fetchUsers">
+        <div class="row g-2 align-items-center mb-3">
+          <div class="col-md-3 col-sm-6">
+            <select
+              v-model="userRoleFilter"
+              class="form-select form-select-sm"
+              aria-label="Filter users by role"
+              @change="onUserFilterChange"
+            >
               <option value="">All Roles</option>
               <option value="candidate">Candidates</option>
               <option value="recruiter">Recruiters</option>
               <option value="admin">Admins</option>
             </select>
           </div>
-          <div class="col-md-5">
-            <input v-model="userSearch" type="text" class="form-control form-control-sm" placeholder="Search by name or email..." />
+          <div class="col-md-5 col-sm-6">
+            <div class="input-group input-group-sm">
+              <span class="input-group-text bg-white border-end-0">
+                <i class="bi bi-search text-muted"></i>
+              </span>
+              <input
+                v-model="userSearch"
+                type="text"
+                class="form-control border-start-0"
+                placeholder="Search by name or email..."
+                aria-label="Search users by name or email"
+                @keyup.enter="onUserFilterChange"
+              />
+              <button
+                v-if="userSearch"
+                type="button"
+                class="btn btn-outline-secondary"
+                title="Clear search"
+                @click="clearUserSearch"
+              >
+                <i class="bi bi-x-lg"></i>
+              </button>
+            </div>
+          </div>
+          <div class="col-md-4 text-md-end">
+            <span v-if="!tabLoading" class="text-muted small">
+              Total: <strong class="text-dark">{{ userPagination.total }}</strong> users
+            </span>
           </div>
         </div>
         <div v-if="tabLoading" class="text-center py-4"><div class="spinner-border text-primary"></div></div>
-        <div v-else class="card border-0 shadow-sm rounded-4">
+        <div v-else-if="users.length === 0" class="card border-0 shadow-sm rounded-4">
+          <div class="text-center py-5 px-3 text-muted">
+            <i class="bi bi-people fs-1 d-block mb-2"></i>
+            <div class="fw-semibold text-dark mb-1">No matching users found</div>
+            <div class="small mb-3">Try adjusting your role filter or search keyword.</div>
+            <button
+              v-if="userRoleFilter || userSearch"
+              type="button"
+              class="btn btn-outline-secondary btn-sm"
+              @click="resetUserFilters"
+            >
+              Reset filters
+            </button>
+          </div>
+        </div>
+        <div v-else class="card border-0 shadow-sm rounded-4 overflow-hidden">
           <div class="table-responsive">
             <table class="table table-hover align-middle mb-0">
               <thead class="table-light">
@@ -250,7 +296,7 @@
                 </tr>
               </thead>
               <tbody>
-                <tr v-for="u in filteredUsers" :key="u.id">
+                <tr v-for="u in users" :key="u.id">
                   <td class="px-4">
                     <div class="d-flex align-items-center gap-2">
                       <div class="avatar-initials-sm" :style="{ background: avatarColor(u.name) }">
@@ -299,6 +345,55 @@
                 </tr>
               </tbody>
             </table>
+          </div>
+          <div class="card-footer bg-white border-top px-4 py-3 d-flex flex-column flex-md-row align-items-center justify-content-between gap-2">
+            <div class="text-muted small">
+              Showing
+              <strong class="text-dark">{{ userPagination.from }}&ndash;{{ userPagination.to }}</strong>
+              of
+              <strong class="text-dark">{{ userPagination.total }}</strong>
+              users
+            </div>
+            <nav v-if="userPagination.lastPage > 1" aria-label="Users pagination">
+              <ul class="pagination pagination-sm mb-0">
+                <li class="page-item" :class="{ disabled: userPagination.currentPage <= 1 }">
+                  <button
+                    type="button"
+                    class="page-link"
+                    :disabled="userPagination.currentPage <= 1"
+                    @click="goToUsersPage(userPagination.currentPage - 1)"
+                  >
+                    <i class="bi bi-chevron-left me-1"></i>Previous
+                  </button>
+                </li>
+                <li
+                  v-for="(item, idx) in userPageItems"
+                  :key="`${item}-${idx}`"
+                  class="page-item"
+                  :class="{ active: item === userPagination.currentPage, disabled: item === '...' }"
+                >
+                  <span v-if="item === '...'" class="page-link">...</span>
+                  <button
+                    v-else
+                    type="button"
+                    class="page-link"
+                    @click="goToUsersPage(item)"
+                  >
+                    {{ item }}
+                  </button>
+                </li>
+                <li class="page-item" :class="{ disabled: userPagination.currentPage >= userPagination.lastPage }">
+                  <button
+                    type="button"
+                    class="page-link"
+                    :disabled="userPagination.currentPage >= userPagination.lastPage"
+                    @click="goToUsersPage(userPagination.currentPage + 1)"
+                  >
+                    Next<i class="bi bi-chevron-right ms-1"></i>
+                  </button>
+                </li>
+              </ul>
+            </nav>
           </div>
         </div>
       </div>
@@ -421,7 +516,7 @@
 </template>
 
 <script setup>
-import { ref, computed, onMounted, watch } from 'vue'
+import { ref, computed, onMounted, onUnmounted, watch } from 'vue'
 import { Modal } from 'bootstrap'
 import { useRoute, useRouter } from 'vue-router'
 import { useAuthStore } from '@/stores/authStore'
@@ -540,6 +635,33 @@ const pendingJobs = ref([])
 const users = ref([])
 const userRoleFilter = ref('')
 const userSearch = ref('')
+const userPagination = ref({
+  currentPage: 1,
+  lastPage: 1,
+  total: 0,
+  from: 0,
+  to: 0,
+  perPage: 15,
+})
+let userSearchTimer = null
+let userFetchSeq = 0
+let suppressSearchWatch = false
+
+watch(userSearch, () => {
+  if (suppressSearchWatch) {
+    suppressSearchWatch = false
+    return
+  }
+  if (activeTab.value !== 'users') return
+  clearTimeout(userSearchTimer)
+  userSearchTimer = setTimeout(() => {
+    fetchUsers(1)
+  }, 300)
+})
+
+onUnmounted(() => {
+  clearTimeout(userSearchTimer)
+})
 
 // --- Categories ---
 const categories = ref([])
@@ -589,7 +711,7 @@ async function fetchTabData(tab) {
       const list = res.data.data?.data || res.data.data || []
       pendingJobs.value = list
     } else if (tab === 'users') {
-      await fetchUsers()
+      await fetchUsers(1)
     } else if (tab === 'categories') {
       const res = await api.get('/admin/categories')
       const list = res.data.data || []
@@ -603,34 +725,131 @@ async function fetchTabData(tab) {
     if (tab === 'jobs') pendingJobs.value = FALLBACK_PENDING_JOBS
     if (tab === 'categories') categories.value = masterStore.categories
     if (tab === 'skills') skills.value = masterStore.skills
-    if (tab === 'users') users.value = FALLBACK_USERS
+    if (tab === 'users') applyFallbackUsers(1)
   } finally {
     tabLoading.value = false
   }
 }
 
-async function fetchUsers() {
+function applyFallbackUsers(page = 1) {
+  let list = [...FALLBACK_USERS]
+  if (userRoleFilter.value) {
+    list = list.filter(u => u.role === userRoleFilter.value)
+  }
+  const kw = userSearch.value.trim().toLowerCase()
+  if (kw) {
+    list = list.filter(u =>
+      u.name?.toLowerCase().includes(kw) || u.email?.toLowerCase().includes(kw)
+    )
+  }
+  const perPage = 15
+  const total = list.length
+  const lastPage = Math.max(1, Math.ceil(total / perPage))
+  const safePage = Math.min(Math.max(1, page), lastPage)
+  const start = (safePage - 1) * perPage
+  const paged = list.slice(start, start + perPage)
+  users.value = paged
+  userPagination.value = {
+    currentPage: safePage,
+    lastPage,
+    total,
+    from: total === 0 ? 0 : start + 1,
+    to: total === 0 ? 0 : start + paged.length,
+    perPage,
+  }
+}
+
+async function fetchUsers(page = 1) {
+  const seq = ++userFetchSeq
   tabLoading.value = true
   try {
-    const params = userRoleFilter.value ? { role: userRoleFilter.value } : {}
+    const params = { page }
+    if (userRoleFilter.value) params.role = userRoleFilter.value
+    const kw = userSearch.value.trim()
+    if (kw) params.keyword = kw
+
     const res = await api.get('/admin/users', { params })
+    if (seq !== userFetchSeq) return
+
     const payload = res.data.data
-    const list = payload?.data || payload || []
-    users.value = list
+    if (payload && Array.isArray(payload.data)) {
+      users.value = payload.data
+      userPagination.value = {
+        currentPage: payload.current_page ?? page,
+        lastPage: payload.last_page ?? 1,
+        total: payload.total ?? payload.data.length,
+        from: payload.from ?? (payload.data.length ? 1 : 0),
+        to: payload.to ?? payload.data.length,
+        perPage: payload.per_page ?? 15,
+      }
+    } else {
+      const list = Array.isArray(payload) ? payload : []
+      users.value = list
+      userPagination.value = {
+        currentPage: 1,
+        lastPage: 1,
+        total: list.length,
+        from: list.length ? 1 : 0,
+        to: list.length,
+        perPage: list.length || 15,
+      }
+    }
   } catch {
-    users.value = FALLBACK_USERS
+    if (seq !== userFetchSeq) return
+    applyFallbackUsers(page)
   } finally {
-    tabLoading.value = false
+    if (seq === userFetchSeq) tabLoading.value = false
   }
 }
 
-const filteredUsers = computed(() => {
-  const kw = userSearch.value.toLowerCase()
-  if (!kw) return users.value
-  return users.value.filter(u =>
-    u.name?.toLowerCase().includes(kw) || u.email?.toLowerCase().includes(kw)
-  )
+const userPageItems = computed(() => {
+  const total = userPagination.value.lastPage
+  const current = userPagination.value.currentPage
+  if (total <= 7) {
+    return Array.from({ length: total }, (_, i) => i + 1)
+  }
+  const items = [1]
+  if (current > 3) items.push('...')
+  const start = Math.max(2, current - 1)
+  const end = Math.min(total - 1, current + 1)
+  for (let p = start; p <= end; p++) {
+    items.push(p)
+  }
+  if (current < total - 2) items.push('...')
+  items.push(total)
+  return items
 })
+
+function goToUsersPage(page) {
+  if (page < 1 || page > userPagination.value.lastPage || page === userPagination.value.currentPage) {
+    return
+  }
+  fetchUsers(page)
+}
+
+function onUserFilterChange() {
+  clearTimeout(userSearchTimer)
+  fetchUsers(1)
+}
+
+function clearUserSearch() {
+  clearTimeout(userSearchTimer)
+  if (userSearch.value !== '') {
+    suppressSearchWatch = true
+    userSearch.value = ''
+  }
+  fetchUsers(1)
+}
+
+function resetUserFilters() {
+  clearTimeout(userSearchTimer)
+  userRoleFilter.value = ''
+  if (userSearch.value !== '') {
+    suppressSearchWatch = true
+    userSearch.value = ''
+  }
+  fetchUsers(1)
+}
 
 // Job Actions
 async function approveJob(job) {
@@ -671,7 +890,10 @@ async function deleteUser(user) {
   if (!confirm(`Are you sure you want to permanently delete user "${user.name}" (${user.email})? This action cannot be undone.`)) return
   try {
     await api.delete(`/admin/users/${user.id}`)
-    users.value = users.value.filter(u => u.id !== user.id)
+    const nextPage = (users.value.length === 1 && userPagination.value.currentPage > 1)
+      ? userPagination.value.currentPage - 1
+      : userPagination.value.currentPage
+    await fetchUsers(nextPage)
   } catch (err) {
     alert(err.response?.data?.message || 'Failed to delete user.')
   }
@@ -806,6 +1028,28 @@ function formatDate(d) {
   justify-content: center;
   flex-shrink: 0;
   box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+}
+
+.pagination .page-link {
+  cursor: pointer;
+  color: #4f46e5;
+  transition: background-color 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+}
+
+.pagination .page-link:focus-visible {
+  outline: 2px solid #4f46e5;
+  outline-offset: 2px;
+  box-shadow: none;
+}
+
+.pagination .page-item.active .page-link {
+  background-color: #4f46e5;
+  border-color: #4f46e5;
+  color: #ffffff;
+}
+
+.pagination .page-item.disabled .page-link {
+  cursor: default;
 }
 </style>
 
