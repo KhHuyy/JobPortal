@@ -69,7 +69,7 @@ const filteredCompanies = computed(() => {
         </div>
         <div class="search-input-wrap" style="max-width:320px; width:100%;">
           <div class="input-group">
-            <span class="input-group-text filter-addon border-end-0"><i class="bi bi-search text-muted"></i></span>
+            <span class="input-group-text bg-white border-end-0"><i class="bi bi-search text-muted"></i></span>
             <input
               v-model="searchQuery"
               type="text"
@@ -177,12 +177,6 @@ const filteredCompanies = computed(() => {
 .companies-subtitle {
   color: #555555;
   font-size: 0.95rem;
-}
-
-.filter-addon {
-  background-color: #f4f4f5;
-  border: 1.5px solid #000000;
-  color: #000000;
 }
 
 .company-item-card {

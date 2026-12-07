@@ -253,7 +253,7 @@
               <button
                 v-if="userSearch"
                 type="button"
-                class="btn btn-outline-secondary"
+                class="btn btn-outline-secondary border-start-0"
                 title="Clear search"
                 @click="clearUserSearch"
               >

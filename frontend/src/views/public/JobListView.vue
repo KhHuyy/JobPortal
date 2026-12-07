@@ -713,7 +713,7 @@ watch(() => route.query, (newQuery) => {
             <div class="filter-group mb-3">
               <label class="filter-label">Keyword</label>
               <div class="input-group input-group-sm">
-                <span class="input-group-text filter-addon border-end-0"><i class="bi bi-search text-muted"></i></span>
+                <span class="input-group-text bg-white border-end-0"><i class="bi bi-search text-muted"></i></span>
                 <input
                   v-model="filters.keyword"
                   type="text"

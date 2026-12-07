@@ -616,6 +616,9 @@ function formatSalary(job) {
   box-shadow: 4px 4px 0px #000000;
   transform: translate(-1px, -1px);
 }
+.hero-search-box:focus-within .search-icon {
+  color: #000000 !important;
+}
 .search-input-wrap {
   flex: 1;
   display: flex;
@@ -625,6 +628,7 @@ function formatSalary(job) {
 .search-icon {
   font-size: 1.05rem;
   margin-right: 8px;
+  transition: color 0.15s ease;
 }
 .search-input {
   width: 100%;
@@ -634,6 +638,10 @@ function formatSalary(job) {
   font-weight: 500;
   color: #000000;
   background: transparent;
+}
+.search-input:focus,
+.search-input:focus-visible {
+  outline: none;
 }
 .search-input::placeholder {
   color: #888888;

@@ -214,20 +214,104 @@ a:hover { color: var(--bs-link-hover-color); }
 .form-control:focus,
 .form-select:focus {
   border-color: #000000;
-  box-shadow: 2px 2px 0px #000000;
+  box-shadow: 3px 3px 0px #000000;
   background-color: #ffffff;
   color: #000000;
+  outline: none;
 }
 .form-label { color: #000000; font-weight: 700; font-size: 0.825rem; }
+
+/* ── Unified Input Groups (Search & Prefix/Suffix Inputs) ─ */
+.input-group {
+  border-radius: 8px;
+  transition: box-shadow 0.16s ease;
+}
+.input-group-sm {
+  border-radius: 7px;
+}
+.input-group > .input-group-text,
+.input-group > .form-control,
+.input-group > .form-select,
+.input-group > .btn {
+  border: 1.5px solid #000000;
+  transition: background-color 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+}
+.input-group > .input-group-text {
+  background-color: #f8f9fa;
+  color: #555555;
+  font-weight: 700;
+}
+.input-group > :not(:first-child):not(.border-start-0) {
+  margin-left: -1.5px;
+}
+.input-group > :not(:first-child).border-start-0 {
+  margin-left: 0;
+}
+.input-group > :first-child {
+  border-top-left-radius: 8px !important;
+  border-bottom-left-radius: 8px !important;
+}
+.input-group > :last-child {
+  border-top-right-radius: 8px !important;
+  border-bottom-right-radius: 8px !important;
+}
+.input-group-sm > :first-child {
+  border-top-left-radius: 7px !important;
+  border-bottom-left-radius: 7px !important;
+}
+.input-group-sm > :last-child {
+  border-top-right-radius: 7px !important;
+  border-bottom-right-radius: 7px !important;
+}
+.input-group > .btn {
+  background-color: #ffffff;
+  color: #555555;
+  box-shadow: none;
+}
+.input-group > .btn:hover {
+  background-color: #f4f4f5;
+  color: #000000;
+  transform: none;
+  box-shadow: none;
+}
+.input-group-sm > .btn {
+  padding: 0.25rem 0.6rem;
+  font-size: 0.875rem;
+}
+.input-group > .form-control:focus,
+.input-group > .form-select:focus,
+.input-group > .btn:focus,
+.input-group > .form-control:focus-visible,
+.input-group > .form-select:focus-visible,
+.input-group > .btn:focus-visible {
+  box-shadow: none !important;
+  outline: none !important;
+  border-color: #000000;
+  z-index: 1;
+}
+.input-group:focus-within {
+  box-shadow: 3px 3px 0px #000000;
+}
+.input-group:focus-within > .input-group-text,
+.input-group:focus-within > .input-group-text i {
+  color: #000000 !important;
+}
 
 /* ── Typography & Browser Surface Polish ─ */
 input, textarea, [contenteditable="true"] {
   caret-color: #000000;
 }
 
-:focus-visible {
-  outline: 2px solid #000000 !important;
-  outline-offset: 2px !important;
+a:focus-visible,
+button:focus-visible,
+.btn:focus-visible,
+summary:focus-visible,
+[role="button"]:focus-visible,
+.form-check-input:focus-visible,
+input[type="radio"]:focus-visible,
+input[type="checkbox"]:focus-visible {
+  outline: 2px solid #000000;
+  outline-offset: 2px;
 }
 
 .table, .count-num, .stat-value, .salary, .salary-val, .metric-val {
