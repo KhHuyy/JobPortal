@@ -284,6 +284,42 @@ class DatabaseSeeder extends Seeder
                     'is_verified'  => true,
                 ],
             ],
+            // Index 11 — QA & DevTools Leader (Internship & Part-Time Track)
+            [
+                'user' => [
+                    'name' => 'Minh Khoa Tran', 'email' => 'careers@katalon.com',
+                    'phone' => '+84-900-100-012',
+                ],
+                'company' => [
+                    'name'         => 'Katalon Vietnam',
+                    'slug'         => 'katalon-vietnam',
+                    'tax_code'     => 'KT-2024-77410',
+                    'website'      => 'https://katalon.com',
+                    'company_size' => '200-500 employees',
+                    'address'      => '114 Dien Bien Phu, Da Kao Ward, District 1',
+                    'city'         => 'Ho Chi Minh City',
+                    'description'  => "Katalon is an AI-augmented software quality management platform trusted by 100,000+ engineering teams worldwide. Our Ho Chi Minh City R&D center offers structured QA automation internships and flexible part-time contributor opportunities for emerging engineers.",
+                    'is_verified'  => true,
+                ],
+            ],
+            // Index 12 — Enterprise SaaS Platform (Internship & Part-Time Track)
+            [
+                'user' => [
+                    'name' => 'Thuy Linh Hoang', 'email' => 'jobs@base.vn',
+                    'phone' => '+84-900-100-013',
+                ],
+                'company' => [
+                    'name'         => 'Base.vn',
+                    'slug'         => 'base-vn',
+                    'tax_code'     => 'BV-2024-66320',
+                    'website'      => 'https://base.vn',
+                    'company_size' => '200-500 employees',
+                    'address'      => 'Autumn Building, 9 Duy Tan, Cau Giay District',
+                    'city'         => 'Hanoi',
+                    'description'  => "Base.vn is Vietnam's pioneering Enterprise SaaS platform empowering 9,000+ businesses with workflow, HRM, and collaboration products. We run year-round frontend/backend internship programs and flexible part-time engineering roles for university talents.",
+                    'is_verified'  => true,
+                ],
+            ],
         ];
 
         $companies = [];
@@ -923,6 +959,54 @@ class DatabaseSeeder extends Seeder
                 'deadline' => 30, 'status' => 'active', 'views' => 180,
                 'skills' => ['hr-management', 'talent-acquisition'],
             ],
+            // Index 38 — Katalon Vietnam (Internship, active)
+            [
+                'ci' => 11, 'cat' => 'qa-testing', 'title' => 'QA & Test Automation Intern',
+                'slug' => 'qa-test-automation-intern-katalon', 'type' => 'internship', 'level' => 'Entry Level',
+                'smin' => 350, 'smax' => 650, 'neg' => false, 'loc' => 'Ho Chi Minh City',
+                'addr' => '114 Dien Bien Phu, District 1, Ho Chi Minh City', 'vac' => 4,
+                'desc' => "Join Katalon's core quality engineering team for a 6-month hands-on test automation internship.\n\n- Design and maintain end-to-end automated test suites for web and API products\n- Learn Selenium, Playwright, and CI/CD test orchestration under senior QA mentorship\n- Collaborate with product engineers on bug triage and regression verification",
+                'req' => "- 3rd or 4th year Computer Science / Software Engineering student\n- Basic knowledge of JavaScript or Java and Git\n- Analytical mindset with strong attention to detail\n- Available at least 24 hours/week",
+                'ben' => "- Monthly internship allowance \$350-\$650\n- Direct 1-on-1 mentorship from Senior QA Automation Engineers\n- Fast-track full-time offer upon graduation\n- Free snacks, team lunches, and modern District 1 office",
+                'deadline' => 60, 'status' => 'active', 'views' => 145,
+                'skills' => ['javascript', 'java', 'git', 'cicd'],
+            ],
+            // Index 39 — Katalon Vietnam (Part-Time, active)
+            [
+                'ci' => 11, 'cat' => 'qa-testing', 'title' => 'Part-Time QA Automation & API Tester',
+                'slug' => 'part-time-qa-automation-api-tester-katalon', 'type' => 'part_time', 'level' => '1-2 Years',
+                'smin' => 550, 'smax' => 950, 'neg' => false, 'loc' => 'Ho Chi Minh City',
+                'addr' => '114 Dien Bien Phu, District 1, Ho Chi Minh City', 'vac' => 2,
+                'desc' => "Flexible 20-25 hours/week part-time role supporting API contract testing and release quality checks.\n\n- Build automated REST API test suites and Postman/Katalon verification scripts\n- Verify release candidates across staging environments before weekly deployments\n- Document edge cases and reproduce customer-reported issues",
+                'req' => "- 1+ year experience with software testing or backend/frontend QA\n- Solid understanding of HTTP, REST APIs, and JSON assertions\n- Comfortable working 20-25 hours/week with flexible core hours",
+                'ben' => "- Competitive part-time compensation (\$550-\$950/month)\n- Hybrid work flexibility (2 days/week in office)\n- Access to Katalon Academy certifications",
+                'deadline' => 60, 'status' => 'active', 'views' => 118,
+                'skills' => ['javascript', 'rest-api', 'git'],
+            ],
+            // Index 40 — Base.vn (Internship, active)
+            [
+                'ci' => 12, 'cat' => 'software-engineering', 'title' => 'Frontend Developer Intern (Vue.js / TypeScript)',
+                'slug' => 'frontend-developer-intern-base-vn', 'type' => 'internship', 'level' => 'Entry Level',
+                'smin' => 300, 'smax' => 600, 'neg' => false, 'loc' => 'Hanoi',
+                'addr' => 'Autumn Building, 9 Duy Tan, Cau Giay, Hanoi', 'vac' => 3,
+                'desc' => "Build real enterprise SaaS interfaces used daily by thousands of Vietnamese companies.\n\n- Implement reusable Vue.js components and interactive dashboard views\n- Integrate RESTful APIs and optimize page responsiveness across devices\n- Participate in weekly code reviews and sprint demos",
+                'req' => "- Final-year IT student or recent graduate passionate about frontend craft\n- Familiarity with HTML/CSS, JavaScript/TypeScript, and Vue.js or React\n- Eager to learn clean architecture and modern UI patterns",
+                'ben' => "- Monthly allowance \$300-\$600\n- Mentorship from Tech Leads building large-scale SaaS\n- Opportunity to convert to Junior Frontend Engineer",
+                'deadline' => 60, 'status' => 'active', 'views' => 162,
+                'skills' => ['vuejs', 'typescript', 'javascript', 'git'],
+            ],
+            // Index 41 — Base.vn (Part-Time, active)
+            [
+                'ci' => 12, 'cat' => 'software-engineering', 'title' => 'Part-Time Backend Developer (PHP / Laravel)',
+                'slug' => 'part-time-backend-developer-php-base-vn', 'type' => 'part_time', 'level' => '1-3 Years',
+                'smin' => 600, 'smax' => 1100, 'neg' => false, 'loc' => 'Hanoi',
+                'addr' => 'Autumn Building, 9 Duy Tan, Cau Giay, Hanoi', 'vac' => 2,
+                'desc' => "Flexible part-time backend engineering role contributing to Base.vn's workflow and HRM microservices.\n\n- Develop clean Laravel REST APIs and background queue workers\n- Optimize MySQL queries and write automated PHPUnit feature tests\n- Collaborate asynchronously with product squads on a 20h/week schedule",
+                'req' => "- 1+ year experience with PHP/Laravel and relational databases (MySQL)\n- Understanding of RESTful API conventions, authentication, and Git workflows\n- Available 20-25 hours/week during business hours overlap",
+                'ben' => "- Competitive part-time salary (\$600-\$1,100/month)\n- Flexible schedule tailored around academic or personal commitments\n- Company laptop and full team benefits",
+                'deadline' => 60, 'status' => 'active', 'views' => 134,
+                'skills' => ['php', 'laravel', 'mysql', 'rest-api'],
+            ],
         ];
 
         $allJobs = [];
@@ -933,26 +1017,28 @@ class DatabaseSeeder extends Seeder
             $catSlug = $jd['cat'];
             $days = $jd['deadline'];
 
-            $job = Job::create([
-                'company_id'       => $companies[$ci]->id,
-                'category_id'      => $categories[$catSlug],
-                'title'            => $jd['title'],
-                'slug'             => $jd['slug'],
-                'job_type'         => $jd['type'],
-                'experience_level' => $jd['level'],
-                'salary_min'       => $jd['smin'],
-                'salary_max'       => $jd['smax'],
-                'is_negotiable'    => $jd['neg'],
-                'location'         => $jd['loc'],
-                'work_address'     => $jd['addr'],
-                'vacancies'        => $jd['vac'],
-                'description'      => $jd['desc'],
-                'requirements'     => $jd['req'],
-                'benefits'         => $jd['ben'],
-                'deadline'         => now()->addDays($days)->toDateString(),
-                'status'           => $jd['status'],
-                'views_count'      => $jd['views'],
-            ]);
+            $job = Job::firstOrCreate(
+                ['slug' => $jd['slug']],
+                [
+                    'company_id'       => $companies[$ci]->id,
+                    'category_id'      => $categories[$catSlug],
+                    'title'            => $jd['title'],
+                    'job_type'         => $jd['type'],
+                    'experience_level' => $jd['level'],
+                    'salary_min'       => $jd['smin'],
+                    'salary_max'       => $jd['smax'],
+                    'is_negotiable'    => $jd['neg'],
+                    'location'         => $jd['loc'],
+                    'work_address'     => $jd['addr'],
+                    'vacancies'        => $jd['vac'],
+                    'description'      => $jd['desc'],
+                    'requirements'     => $jd['req'],
+                    'benefits'         => $jd['ben'],
+                    'deadline'         => now()->addDays($days)->toDateString(),
+                    'status'           => $jd['status'],
+                    'views_count'      => $jd['views'],
+                ]
+            );
 
             $skillIds = [];
             foreach ($skillSlugs as $slug) {
@@ -961,7 +1047,7 @@ class DatabaseSeeder extends Seeder
                 }
             }
             if (!empty($skillIds)) {
-                $job->skills()->attach($skillIds);
+                $job->skills()->syncWithoutDetaching($skillIds);
             }
 
             $allJobs[] = $job;

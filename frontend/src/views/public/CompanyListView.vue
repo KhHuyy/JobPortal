@@ -26,6 +26,8 @@ const FALLBACK_COMPANIES = [
   { id: 15, name: 'Webflow Global', slug: 'techcorp-vietnam', city: 'Remote', is_verified: true, open_jobs_count: 12, description: 'Visual web development platform enabling millions of designers and teams worldwide to build production-grade web applications.', logo: null },
   { id: 16, name: 'Navigos Search Vietnam', slug: 'navigos-search-vietnam', city: 'Ho Chi Minh City', is_verified: true, open_jobs_count: 5, description: 'Vietnams leading executive search and HR solutions provider (part of en world Japan), specializing in tech recruitment, talent acquisition, and HR advisory.', logo: null },
   { id: 17, name: 'Talentnet Corporation', slug: 'talentnet-corporation', city: 'Hanoi', is_verified: true, open_jobs_count: 4, description: 'Premier HR consulting and workforce management firm providing comprehensive payroll, HR outsourcing, and executive headhunting.', logo: null },
+  { id: 18, name: 'Katalon Vietnam', slug: 'katalon-vietnam', city: 'Ho Chi Minh City', is_verified: true, open_jobs_count: 2, description: 'AI-augmented software quality management platform offering structured QA automation internships and flexible part-time engineering roles.', logo: null },
+  { id: 19, name: 'Base.vn', slug: 'base-vn', city: 'Hanoi', is_verified: true, open_jobs_count: 2, description: 'Vietnams pioneering Enterprise SaaS platform empowering 9,000+ businesses with year-round internship programs and flexible part-time tech roles.', logo: null },
 ]
 
 onMounted(async () => {
